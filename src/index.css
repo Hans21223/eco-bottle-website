@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand & Surface Palette — Sunlit Eco-Tech Editorial */
+  --color-eco-canvas: #F7FAF8;
+  --color-eco-surface: #FFFFFF;
+  --color-eco-mint: #EBF6F1;
+  --color-eco-mint-deep: #D4EDE2;
+  --color-eco-border: #DDE9E3;
+  --color-eco-border-strong: #C2D9CE;
+
+  --color-eco-primary: #0B4F3A;
+  --color-eco-primary-hover: #083D2D;
+  --color-eco-accent: #10B981;
+  --color-eco-accent-dark: #059669;
+  --color-eco-amber: #EAB308;
+  --color-eco-amber-soft: #FEF9C3;
+  --color-eco-amber-ink: #854D0E;
+  --color-eco-line: #06C755;
+  --color-eco-line-soft: #E8FAEE;
+
+  --color-eco-ink: #0F172A;
+  --color-eco-muted: #475569;
+  --color-eco-subtle: #64748B;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', 'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Shadows */
+  --shadow-eco-card: 0 1px 2px rgba(11, 79, 58, 0.04), 0 8px 24px -12px rgba(11, 79, 58, 0.09);
+  --shadow-eco-card-hover: 0 4px 12px rgba(11, 79, 58, 0.07), 0 18px 36px -14px rgba(11, 79, 58, 0.14);
+  --shadow-eco-float: 0 20px 50px -15px rgba(11, 79, 58, 0.22), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-eco-canvas);
+    color: var(--color-eco-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-eco-canvas);
+    color: var(--color-eco-ink);
+    overflow-x: hidden;
+  }
+
+  /* Ensure sticky header does not cover anchored sections */
+  section[id],
+  [data-section-anchor] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-eco-accent);
+    outline-offset: 2px;
+  }
+
+  /* Subtle custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #EFF5F2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #BCD3C8;
+    border-radius: 9999px;
+    border: 2px solid #EFF5F2;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0B4F3A;
+  }
+}
+
+/* Editorial Utility Surfaces */
+.eco-card {
+  background-color: var(--color-eco-surface);
+  border: 1px solid var(--color-eco-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-eco-card);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.eco-card-interactive:hover {
+  border-color: var(--color-eco-border-strong);
+  box-shadow: var(--shadow-eco-card-hover);
+  transform: translateY(-2px);
+}
+
+.bg-eco-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(11, 79, 58, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.bg-eco-hero {
+  background:
+    radial-gradient(900px 460px at 88% 8%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(640px 400px at 10% 18%, rgba(234, 179, 8, 0.09), transparent 62%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7FAF8 100%);
+}
+
+/* Subtle Animations */
+@keyframes eco-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-eco-fade-up {
+  animation: eco-fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes eco-search-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  40% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.eco-jump-highlight {
+  border-radius: 1rem;
+  animation: eco-search-highlight 1.6s ease-out;
+}
+
+/* Presentation mode active bottom spacing so HUD never blocks content */
+body.presentation-active {
+  padding-bottom: 7rem;
+}
+
+/* Clean Academic Print Stylesheet */
+@media print {
+  @page {
+    margin: 1.4cm;
+    size: A4;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 10.5pt;
+    padding-bottom: 0 !important;
+  }
+
+  .no-print,
+  nav,
+  [data-presentation-bar],
+  [data-modal-overlay] {
+    display: none !important;
+  }
+
+  .eco-card {
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+    break-inside: avoid;
+  }
+
+  section {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #475569;
+  }
+}
