@@ -104,9 +104,9 @@ export const GALLERY_CODE_STRINGS = {
       jp: '学生研究からバンキエン・ソイ9地域への実社会展開へ',
     },
     description: {
-      th: 'ผลงานได้รับทุนสนับสนุนพัฒนาต้นแบบ 30,000 บาท พร้อมรางวัลรองชนะเลิศอันดับ 2 อีก 3,000 บาท (รวม 33,000 บาท) ได้รับการเผยแพร่ผ่านสื่อระดับประเทศ และติดตั้งนำร่องจริง ณ ร้านของชำป้าเพ็ญ ชุมชนบางเคียน ซอย 9',
-      en: 'Awarded a 30,000 THB prototype development grant plus a 3,000 THB 2nd Runner-Up pitch prize (33,000 THB total), featured on national television, and piloted directly at Pa Phen Grocery Store in Bang Khian Soi 9.',
-      jp: '開発助成金30,000バーツおよび準優秀賞3,000バーツ（計33,000バーツ）を獲得。全国テレビ報道で紹介され、バンキエン・ソイ9地域の地域商店（パーペン商店）にてパイロット運用を実施しました。',
+      th: 'ผลงานได้รับทุนสนับสนุนพัฒนาต้นแบบ 30,000 บาท พร้อมรางวัลชมเชยอีก 3,000 บาท (รวม 33,000 บาท) ได้รับการเผยแพร่ผ่านสื่อระดับประเทศ และติดตั้งนำร่องจริง ณ ร้านของชำป้าเพ็ญ ชุมชนบางเคียน ซอย 9',
+      en: 'Awarded a 30,000 THB prototype development grant plus a 3,000 THB Honorable Mention Award (33,000 THB total), featured on national television, and piloted directly at Pa Phen Grocery Store in Bang Khian Soi 9.',
+      jp: '開発助成金30,000バーツおよび奨励賞3,000バーツ（計33,000バーツ）を獲得。全国テレビ報道で紹介され、バンキエン・ソイ9地域の地域商店（パーペン商店）にてパイロット運用を実施しました。',
     },
     portfolioCta: {
       th: 'ชมพอร์ตโฟลิโอต้นฉบับ',
@@ -307,9 +307,9 @@ export const ACHIEVEMENT_HIGHLIGHTS: AchievementHighlight[] = [
       jp: '3,000 THB',
     },
     title: {
-      th: 'รางวัลรองชนะเลิศอันดับ 2',
-      en: '2nd Runner-Up Pitch Award',
-      jp: 'ピッチコンテスト第3位受賞',
+      th: 'รางวัลชมเชย',
+      en: 'Honorable Mention Award',
+      jp: '奨励賞受賞',
     },
     detail: {
       th: 'รวมเงินสนับสนุนทั้งสิ้น 33,000 บาท',
@@ -485,19 +485,19 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     bentoSpan: 'lg:col-span-4',
     aspectClass: 'aspect-[4/5]',
     badgeText: {
-      th: 'รางวัล 3,000 บาท',
-      en: '3,000 THB Award',
-      jp: '賞金 3,000 THB',
+      th: 'รางวัลชมเชย 3,000 บาท',
+      en: '3,000 THB Honorable Mention',
+      jp: '奨励賞 3,000 THB',
     },
     title: {
-      th: 'ทีมผู้พัฒนาครบทั้ง 3 คน พร้อมรางวัลสนับสนุน 3,000 บาท',
-      en: 'Full 3-Member Team Holding the 3,000 THB Support Award',
-      jp: '開発メンバー3名全員と支援賞 3,000バーツ',
+      th: 'ทีมผู้พัฒนาครบทั้ง 3 คน พร้อมรางวัลชมเชย 3,000 บาท',
+      en: 'Full 3-Member Team Holding the 3,000 THB Honorable Mention Award',
+      jp: '開発メンバー3名全員と奨励賞 3,000バーツ',
     },
     caption: {
-      th: 'นายธนัญกฤดิ ไชยชนะ, นายภัทรชัย อ่วมพันธ์ และนายกานต์ ไชยวิเศษสกุล ถ่ายภาพร่วมกับตู้รับขวดอัจฉริยะและป้ายเงินรางวัลสนับสนุน 3,000 บาท รางวัลรองชนะเลิศอันดับ 2 บนเวทีประกวด',
-      en: 'Thanankrid Chaichana, Phattharachai Ouampan, and Kan Chaiwisetsakul on stage with the Smart Eco-Bottle Bin holding the 3,000 THB 2nd Runner-Up support award plaque.',
-      jp: 'タナンクリット、パッタラチャイ、カンの開発者3名全員が、スマートエコボトル回収機および3,000バーツの支援賞パネルと共にステージ上で記念撮影。',
+      th: 'นายธนัญกฤดิ ไชยชนะ, นายภัทรชัย อ่วมพันธ์ และนายกานต์ ไชยวิเศษสกุล ถ่ายภาพร่วมกับตู้รับขวดอัจฉริยะและป้ายเงินรางวัลสนับสนุน 3,000 บาท รางวัลชมเชยบนเวทีประกวด',
+      en: 'Thanankrid Chaichana, Phattharachai Ouampan, and Kan Chaiwisetsakul on stage with the Smart Eco-Bottle Bin holding the 3,000 THB Honorable Mention Award plaque.',
+      jp: 'タナンクリット、パッタラチャイ、カンの開発者3名全員が、スマートエコボトル回収機および奨励賞（3,000バーツ）パネルと共にステージ上で記念撮影。',
     },
     sourceLabel: {
       th: 'พอร์ตโฟลิโอธนัญกฤดิ',
@@ -1301,16 +1301,16 @@ export const GALLERY_CODE_SEARCH_ITEMS: SearchItem[] = [
     sectionId: 'gallery-code',
     category: { th: 'คลังภาพ & รางวัล', en: 'Gallery & Awards', jp: '実績・写真' },
     title: {
-      th: 'ทุนสนับสนุน 30,000 บาท + รางวัล 3,000 บาท และข่าวช่อง Amarin TV',
-      en: '30,000 THB Grant, 3,000 THB Award & Amarin TV National News',
-      jp: '30,000バーツ助成金・3,000バーツ受賞・Amarin TV全国報道',
+      th: 'ทุนสนับสนุน 30,000 บาท + รางวัลชมเชย 3,000 บาท และข่าวช่อง Amarin TV',
+      en: '30,000 THB Grant, 3,000 THB Honorable Mention Award & Amarin TV News',
+      jp: '30,000バーツ助成金・奨励賞3,000バーツ・Amarin TV全国報道',
     },
     snippet: {
       th: 'ภาพถ่ายผลงานจริง 9 ภาพ จากนิทรรศการ VRU, เวทีนำเสนอ, การประกอบท่อ PVC และข่าว Amarin TV 34 HD',
       en: '9 real project photos covering VRU Sustainability Showcase, stage pitch, faculty advisors, PVC chute build, and Amarin TV.',
       jp: 'VRU展示会、ステージ発表、指導教員、PVC投入口製作、Amarin TV取材を含む全9枚の実機写真ギャラリー。',
     },
-    keywords: ['30,000', '3,000', '33,000', 'Amarin TV', 'grant', 'award', 'portfolio', 'VRU Showcase', 'ป้าเพ็ญ'],
+    keywords: ['30,000', '3,000', '33,000', 'รางวัลชมเชย', 'Honorable Mention', '奨励賞', 'Amarin TV', 'grant', 'award', 'portfolio', 'VRU Showcase', 'ป้าเพ็ญ'],
   },
   {
     id: 'code-repos-hans21223',
