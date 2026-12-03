@@ -14,13 +14,11 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ image, onClose }) 
   const [zoomed, setZoomed] = useState(false);
   const [imgError, setImgError] = useState(false);
 
-  // Reset zoom & error whenever a new image opens
   useEffect(() => {
     setZoomed(false);
     setImgError(false);
   }, [image?.src]);
 
-  // Lock body scroll & listen for Escape / +/- keys
   useEffect(() => {
     if (!image) return;
     const prevOverflow = document.body.style.overflow;
@@ -50,7 +48,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ image, onClose }) 
       role="dialog"
       aria-modal="true"
       aria-label={t(image.caption)}
-      className="no-print fixed inset-0 z-50 flex flex-col bg-[#071A14]/90 p-3 backdrop-blur-sm sm:p-6"
+      className="no-print fixed inset-0 z-50 flex flex-col bg-[#05120E]/92 p-3 backdrop-blur-sm sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -59,7 +57,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ image, onClose }) 
       <div className="mx-auto mb-3 flex w-full max-w-6xl items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {image.figureNo && (
-            <span className="rounded-full border border-[#10B981]/50 bg-[#0B4F3A] px-3 py-1 font-mono text-xs font-bold text-white">
+            <span className="rounded-full border border-[#34D399]/50 bg-[#0B4F3A] px-3 py-1 font-mono text-xs font-bold text-white">
               {image.figureNo}
             </span>
           )}
@@ -94,9 +92,9 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ image, onClose }) 
         </div>
       </div>
 
-      {/* Main Zoomable Canvas */}
+      {/* Main Zoomable Canvas — crisp light figure plate ensures dark-ink diagrams remain 100% legible in Dark Mode */}
       <div
-        className="mx-auto flex w-full max-w-6xl flex-1 items-center justify-center overflow-auto rounded-2xl border border-white/15 bg-white/98 p-3 shadow-2xl sm:p-5"
+        className="mx-auto flex w-full max-w-6xl flex-1 items-center justify-center overflow-auto rounded-2xl border border-white/15 bg-white p-3 shadow-2xl sm:p-5"
         onMouseDown={(e) => {
           if (e.target === e.currentTarget && !zoomed) onClose();
         }}
@@ -122,8 +120,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ image, onClose }) 
       </div>
 
       {/* Caption Bar */}
-      <div className="mx-auto mt-3 w-full max-w-4xl rounded-xl border border-white/15 bg-[#0B4F3A]/90 px-4 py-3 text-center">
-        <p className="text-xs sm:text-sm font-medium leading-relaxed text-white">
+      <div className="mx-auto mt-3 w-full max-w-4xl rounded-xl border border-[#34D399]/25 bg-[#0E1C18]/95 px-4 py-3 text-center">
+        <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#ECFDF5]">
           {t(image.caption)}
         </p>
       </div>

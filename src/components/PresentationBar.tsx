@@ -36,7 +36,6 @@ export const PresentationBar: React.FC<PresentationBarProps> = ({
   const activeSlide = slides[safeIndex];
   const progressPct = slides.length > 0 ? ((safeIndex + 1) / slides.length) * 100 : 0;
 
-  // Toggle body spacing class while presentation HUD is mounted
   useEffect(() => {
     if (isOpen) {
       document.body.classList.add('presentation-active');
@@ -46,7 +45,6 @@ export const PresentationBar: React.FC<PresentationBarProps> = ({
     return () => document.body.classList.remove('presentation-active');
   }, [isOpen]);
 
-  // Left / Right arrow keyboard navigation
   useEffect(() => {
     if (!isOpen || keyboardDisabled || slides.length === 0) return;
 
@@ -91,13 +89,13 @@ export const PresentationBar: React.FC<PresentationBarProps> = ({
     >
       {/* Collapsible Presenter Talking Points Panel */}
       {notesExpanded && (
-        <div className="mb-2 rounded-2xl border border-[#C2D9CE] bg-white/96 p-4 shadow-[0_14px_38px_-12px_rgba(11,79,58,0.28)] backdrop-blur-md">
+        <div className="mb-2 rounded-2xl border border-[#C2D9CE] dark:border-[#2E5649] bg-white/96 dark:bg-[#0E1C18]/96 p-4 shadow-[0_14px_38px_-12px_rgba(11,79,58,0.28)] dark:shadow-[0_16px_42px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
-              <Sparkles className="h-3.5 w-3.5 text-[#EAB308]" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
+              <Sparkles className="h-3.5 w-3.5 text-[#EAB308] dark:text-[#FBBF24]" />
               <span>{t(UI_STRINGS.presentation.showNotes)}</span>
             </div>
-            <span className="hidden sm:inline text-[11px] font-medium text-[#64748B]">
+            <span className="hidden sm:inline text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
               {t(UI_STRINGS.presentation.keyHint)}
             </span>
           </div>
@@ -106,9 +104,9 @@ export const PresentationBar: React.FC<PresentationBarProps> = ({
             {activeSlide.talkingPoints.map((point, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-[#0F172A]"
+                className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-[#0F172A] dark:text-[#ECFDF5]"
               >
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981] dark:bg-[#34D399]" />
                 <span>{t(point)}</span>
               </li>
             ))}
@@ -117,11 +115,11 @@ export const PresentationBar: React.FC<PresentationBarProps> = ({
       )}
 
       {/* Main Docked Presentation Control HUD */}
-      <div className="overflow-hidden rounded-2xl border border-[#10B981]/35 bg-[#0B4F3A] text-white shadow-[0_20px_50px_-12px_rgba(11,79,58,0.45)]">
+      <div className="overflow-hidden rounded-2xl border border-[#10B981]/35 dark:border-[#34D399]/40 bg-[#0B4F3A] dark:bg-[#0D2A21] text-white shadow-[0_20px_50px_-12px_rgba(11,79,58,0.45)] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.85)]">
         {/* Top Progress Hairline */}
         <div className="h-1 w-full bg-white/15">
           <div
-            className="h-full bg-[#EAB308] transition-all duration-300"
+            className="h-full bg-[#EAB308] dark:bg-[#FBBF24] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -129,7 +127,7 @@ export const PresentationBar: React.FC<PresentationBarProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
           {/* Slide Identity */}
           <div className="flex min-w-0 flex-1 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#EAB308]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-[#EAB308] dark:text-[#FBBF24]">
               <Presentation className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0">

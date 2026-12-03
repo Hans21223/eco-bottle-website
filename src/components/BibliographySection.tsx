@@ -132,19 +132,23 @@ const CATEGORY_STYLE: Record<
   { badge: string; icon: React.ComponentType<{ className?: string }> }
 > = {
   government: {
-    badge: 'border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A]',
+    badge:
+      'border-[#C2D9CE] dark:border-[#34D399]/35 bg-[#EBF6F1] dark:bg-[#10B981]/15 text-[#0B4F3A] dark:text-[#34D399]',
     icon: Landmark,
   },
   journal: {
-    badge: 'border-sky-200 bg-sky-50 text-sky-900',
+    badge:
+      'border-sky-200 dark:border-sky-500/35 bg-sky-50 dark:bg-sky-500/15 text-sky-900 dark:text-sky-300',
     icon: GraduationCap,
   },
   theory: {
-    badge: 'border-[#FDE047] bg-[#FEF9C3] text-[#854D0E]',
+    badge:
+      'border-[#FDE047] dark:border-[#FBBF24]/35 bg-[#FEF9C3] dark:bg-[#FBBF24]/15 text-[#854D0E] dark:text-[#FDE68A]',
     icon: BookOpen,
   },
   technical: {
-    badge: 'border-teal-200 bg-teal-50 text-teal-900',
+    badge:
+      'border-teal-200 dark:border-teal-500/35 bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-300',
     icon: Wrench,
   },
 };
@@ -265,10 +269,26 @@ export const BibliographySection: React.FC = () => {
 
   const categoryButtons: { id: CategoryFilter; label: LocalizedText; count: number }[] = [
     { id: 'all', label: BIB_UI.categoryAllShort, count: counts.total },
-    { id: 'government', label: bibliographyMeta.categoryLabels.government, count: counts.byCategory.government },
-    { id: 'journal', label: bibliographyMeta.categoryLabels.journal, count: counts.byCategory.journal },
-    { id: 'theory', label: bibliographyMeta.categoryLabels.theory, count: counts.byCategory.theory },
-    { id: 'technical', label: bibliographyMeta.categoryLabels.technical, count: counts.byCategory.technical },
+    {
+      id: 'government',
+      label: bibliographyMeta.categoryLabels.government,
+      count: counts.byCategory.government,
+    },
+    {
+      id: 'journal',
+      label: bibliographyMeta.categoryLabels.journal,
+      count: counts.byCategory.journal,
+    },
+    {
+      id: 'theory',
+      label: bibliographyMeta.categoryLabels.theory,
+      count: counts.byCategory.theory,
+    },
+    {
+      id: 'technical',
+      label: bibliographyMeta.categoryLabels.technical,
+      count: counts.byCategory.technical,
+    },
   ];
 
   return (
@@ -285,26 +305,34 @@ export const BibliographySection: React.FC = () => {
       {/* Quick Academic Overview Counters */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="eco-card p-4">
-          <div className="text-[11px] font-bold text-[#64748B]">{t(BIB_UI.statTotal)}</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-[#0B4F3A]">
+          <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            {t(BIB_UI.statTotal)}
+          </div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
             {counts.total}
           </div>
         </div>
         <div className="eco-card p-4">
-          <div className="text-[11px] font-bold text-[#64748B]">{t(BIB_UI.statThai)}</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-[#059669]">
+          <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            {t(BIB_UI.statThai)}
+          </div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-[#059669] dark:text-[#6EE7B7]">
             {counts.thai}
           </div>
         </div>
         <div className="eco-card p-4">
-          <div className="text-[11px] font-bold text-[#64748B]">{t(BIB_UI.statEnglish)}</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+          <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            {t(BIB_UI.statEnglish)}
+          </div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
             {counts.english}
           </div>
         </div>
         <div className="eco-card p-4">
-          <div className="text-[11px] font-bold text-[#64748B]">{t(BIB_UI.statLinks)}</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-[#854D0E]">
+          <div className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
+            {t(BIB_UI.statLinks)}
+          </div>
+          <div className="mt-1 font-mono text-2xl font-extrabold text-[#854D0E] dark:text-[#FBBF24]">
             {counts.withUrl}
           </div>
         </div>
@@ -315,21 +343,21 @@ export const BibliographySection: React.FC = () => {
         {/* Search Input + Actions */}
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B] dark:text-[#94A3B8]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t(BIB_UI.searchPlaceholder)}
               aria-label={t(BIB_UI.searchPlaceholder)}
-              className="w-full rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] py-2.5 pl-10 pr-10 text-sm text-[#0F172A] placeholder:text-[#64748B] transition-colors focus:border-[#0B4F3A] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] py-2.5 pl-10 pr-10 text-sm text-[#0F172A] dark:text-[#ECFDF5] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] transition-colors focus:border-[#0B4F3A] dark:focus:border-[#34D399] focus:bg-white dark:focus:bg-[#0A1612] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={t(BIB_UI.clearSearch)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] hover:bg-slate-200/70 hover:text-[#0F172A] cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] dark:text-[#94A3B8] hover:bg-slate-200/70 dark:hover:bg-[#1F3B32] hover:text-[#0F172A] dark:hover:text-[#ECFDF5] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -341,7 +369,7 @@ export const BibliographySection: React.FC = () => {
               type="button"
               onClick={handleCopyAllFiltered}
               disabled={filteredReferences.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#C2D9CE] bg-[#EBF6F1] px-3.5 py-2.5 text-xs font-bold text-[#0B4F3A] transition-colors hover:bg-[#0B4F3A] hover:text-white disabled:opacity-40 cursor-pointer"
+              className="eco-accent-pill inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-colors hover:opacity-90 disabled:opacity-40 cursor-pointer"
             >
               {copiedId === '__all__' ? (
                 <>
@@ -360,7 +388,7 @@ export const BibliographySection: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DDE9E3] bg-white px-3.5 py-2.5 text-xs font-bold text-[#475569] transition-colors hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] px-3.5 py-2.5 text-xs font-bold text-[#475569] dark:text-[#CBD5E1] transition-colors hover:border-[#0F172A] dark:hover:border-[#34D399] hover:text-[#0F172A] dark:hover:text-[#ECFDF5] cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>{t(BIB_UI.resetFilters)}</span>
@@ -370,10 +398,14 @@ export const BibliographySection: React.FC = () => {
         </div>
 
         {/* Language & Category Pill Rows */}
-        <div className="flex flex-col gap-3 border-t border-[#DDE9E3]/80 pt-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 border-t border-[#DDE9E3]/80 dark:border-[#1F3B32] pt-3.5 lg:flex-row lg:items-center lg:justify-between">
           {/* Language Pills */}
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t(BIB_UI.langGroupLabel)}>
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#64748B] mr-1">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={t(BIB_UI.langGroupLabel)}
+          >
+            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mr-1">
               <Globe className="h-3.5 w-3.5" />
               {t(BIB_UI.langGroupLabel)}:
             </span>
@@ -393,14 +425,16 @@ export const BibliographySection: React.FC = () => {
                   onClick={() => setLangFilter(pill.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-2xs'
-                      : 'border-[#DDE9E3] bg-white text-[#475569] hover:border-[#0B4F3A] hover:text-[#0B4F3A]'
+                      ? 'eco-accent-btn border-transparent shadow-2xs'
+                      : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] text-[#475569] dark:text-[#CBD5E1] hover:border-[#0B4F3A] dark:hover:border-[#34D399] hover:text-[#0B4F3A] dark:hover:text-[#34D399]'
                   }`}
                 >
                   <span>{t(pill.label)}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-[#F7FAF8] text-[#0B4F3A]'
+                      isSelected
+                        ? 'bg-black/15 dark:bg-black/25 text-current'
+                        : 'bg-[#F7FAF8] dark:bg-[#0E1C18] text-[#0B4F3A] dark:text-[#34D399]'
                     }`}
                   >
                     {pill.count}
@@ -411,8 +445,12 @@ export const BibliographySection: React.FC = () => {
           </div>
 
           {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t(BIB_UI.categoryGroupLabel)}>
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#64748B] mr-1">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={t(BIB_UI.categoryGroupLabel)}
+          >
+            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mr-1">
               <BookMarked className="h-3.5 w-3.5" />
               {t(BIB_UI.categoryGroupLabel)}:
             </span>
@@ -426,14 +464,16 @@ export const BibliographySection: React.FC = () => {
                   onClick={() => setCategoryFilter(cat.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#0F172A] bg-[#0F172A] text-white shadow-2xs'
-                      : 'border-[#DDE9E3] bg-white text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]'
+                      ? 'border-[#0F172A] dark:border-[#ECFDF5] bg-[#0F172A] dark:bg-[#ECFDF5] text-white dark:text-[#07120F] shadow-2xs'
+                      : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] text-[#475569] dark:text-[#CBD5E1] hover:border-[#0F172A] dark:hover:border-[#34D399] hover:text-[#0F172A] dark:hover:text-[#ECFDF5]'
                   }`}
                 >
                   <span>{t(cat.label)}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'
+                      isSelected
+                        ? 'bg-white/20 dark:bg-black/15 text-current'
+                        : 'bg-slate-100 dark:bg-[#0E1C18] text-slate-700 dark:text-[#CBD5E1]'
                     }`}
                   >
                     {cat.count}
@@ -445,12 +485,16 @@ export const BibliographySection: React.FC = () => {
         </div>
 
         {/* Live Count Line */}
-        <div className="flex items-center justify-between text-xs text-[#64748B]">
+        <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-[#94A3B8]">
           <span>
             {t(BIB_UI.showingPrefix)}{' '}
-            <strong className="font-mono text-[#0B4F3A]">{filteredReferences.length}</strong>{' '}
+            <strong className="font-mono text-[#0B4F3A] dark:text-[#34D399]">
+              {filteredReferences.length}
+            </strong>{' '}
             {t(BIB_UI.showingOf)}{' '}
-            <strong className="font-mono text-[#0F172A]">{counts.total}</strong>{' '}
+            <strong className="font-mono text-[#0F172A] dark:text-[#ECFDF5]">
+              {counts.total}
+            </strong>{' '}
             {t(BIB_UI.citationsUnit)}
           </span>
         </div>
@@ -460,14 +504,16 @@ export const BibliographySection: React.FC = () => {
       {filteredReferences.length === 0 ? (
         <div className="eco-card flex flex-col items-center justify-center p-12 text-center">
           <BookOpen className="h-9 w-9 text-[#94A3B8]" />
-          <h3 className="mt-3 text-base font-extrabold text-[#0F172A]">
+          <h3 className="mt-3 text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
             {t(BIB_UI.emptyTitle)}
           </h3>
-          <p className="mt-1 max-w-md text-xs text-[#64748B]">{t(BIB_UI.emptySubtitle)}</p>
+          <p className="mt-1 max-w-md text-xs text-[#64748B] dark:text-[#94A3B8]">
+            {t(BIB_UI.emptySubtitle)}
+          </p>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#0B4F3A] px-4 py-2 text-xs font-bold text-white hover:bg-[#083D2D] cursor-pointer"
+            className="eco-accent-btn mt-4 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{t(BIB_UI.resetFilters)}</span>
@@ -488,7 +534,7 @@ export const BibliographySection: React.FC = () => {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   {/* Left: Index + Badges + APA Citation + Summary */}
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F7FAF8] border border-[#DDE9E3] font-mono text-xs font-extrabold text-[#0B4F3A]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F7FAF8] dark:bg-[#142721] border border-[#DDE9E3] dark:border-[#1F3B32] font-mono text-xs font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
                       {String(item.order).padStart(2, '0')}
                     </span>
 
@@ -498,8 +544,8 @@ export const BibliographySection: React.FC = () => {
                         <span
                           className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[10px] font-extrabold ${
                             item.langGroup === 'th'
-                              ? 'bg-[#0B4F3A] text-white'
-                              : 'bg-slate-800 text-white'
+                              ? 'eco-accent-btn'
+                              : 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900'
                           }`}
                         >
                           {t(BIB_UI.langBadge[item.langGroup])}
@@ -512,18 +558,18 @@ export const BibliographySection: React.FC = () => {
                           <span>{t(bibliographyMeta.categoryLabels[item.category])}</span>
                         </span>
 
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-bold text-[#475569]">
+                        <span className="rounded-md bg-slate-100 dark:bg-[#142721] px-2 py-0.5 font-mono text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">
                           {item.year}
                         </span>
                       </div>
 
                       {/* Official APA Citation */}
-                      <p className="text-sm leading-relaxed text-[#0F172A] break-words sm:pl-6 sm:-indent-6">
+                      <p className="text-sm leading-relaxed text-[#0F172A] dark:text-[#ECFDF5] break-words sm:pl-6 sm:-indent-6">
                         {item.citation}
                       </p>
 
                       {/* Trilingual 1-line relevance summary */}
-                      <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                         {t(item.summary)}
                       </p>
                     </div>
@@ -536,13 +582,13 @@ export const BibliographySection: React.FC = () => {
                       onClick={() => handleCopySingle(item)}
                       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                         isCopied
-                          ? 'border-[#10B981] bg-[#E8FAEE] text-[#057A34]'
-                          : 'border-[#DDE9E3] bg-white text-[#334155] hover:border-[#0B4F3A] hover:bg-[#EBF6F1] hover:text-[#0B4F3A]'
+                          ? 'border-[#10B981] dark:border-[#34D399] bg-[#E8FAEE] dark:bg-[#06C755]/20 text-[#057A34] dark:text-[#4ADE80]'
+                          : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] text-[#334155] dark:text-[#CBD5E1] hover:border-[#0B4F3A] dark:hover:border-[#34D399] hover:bg-[#EBF6F1] dark:hover:bg-[#19322A] hover:text-[#0B4F3A] dark:hover:text-[#34D399]'
                       }`}
                     >
                       {isCopied ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                          <Check className="h-3.5 w-3.5 text-[#10B981] dark:text-[#4ADE80]" />
                           <span>{t(BIB_UI.copied)}</span>
                         </>
                       ) : (
@@ -560,7 +606,7 @@ export const BibliographySection: React.FC = () => {
                         rel="noopener noreferrer"
                         title={`${t(BIB_UI.openSource)}: ${item.url}`}
                         aria-label={`${t(BIB_UI.openSource)} (${getDisplayHost(item.url)})`}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#C2D9CE] bg-[#F7FAF8] px-3 py-1.5 text-xs font-semibold text-[#0B4F3A] transition-colors hover:border-[#0B4F3A] hover:bg-[#EBF6F1]"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#142721] px-3 py-1.5 text-xs font-semibold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:border-[#0B4F3A] dark:hover:border-[#34D399] hover:bg-[#EBF6F1] dark:hover:bg-[#19322A]"
                       >
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                         <span className="max-w-[140px] truncate">{getDisplayHost(item.url)}</span>
@@ -579,9 +625,9 @@ export const BibliographySection: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="no-print animate-eco-fade-up fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl border border-[#10B981] bg-[#0F172A] px-4 py-3 text-xs font-bold text-white shadow-xl"
+          className="no-print animate-eco-fade-up fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl border border-[#10B981] dark:border-[#34D399] bg-[#0F172A] dark:bg-[#142721] px-4 py-3 text-xs font-bold text-white shadow-xl"
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#10B981] text-[#0F172A]">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#10B981] dark:bg-[#34D399] text-[#0F172A] dark:text-[#052219]">
             <Check className="h-3.5 w-3.5" />
           </span>
           <span>{toastMessage}</span>

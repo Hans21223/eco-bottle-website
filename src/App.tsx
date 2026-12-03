@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { LightboxImage } from './types/content';
+import { useSettings } from './context/SettingsContext';
 import { PRESENTATION_SLIDES } from './i18n/uiStrings';
 import { SEARCH_INDEX } from './data/searchIndex';
 import { Navbar } from './components/Navbar';
@@ -13,6 +14,7 @@ import { BibliographySection } from './components/BibliographySection';
 import { SearchModal } from './components/SearchModal';
 import { LightboxModal } from './components/LightboxModal';
 import { PresentationBar } from './components/PresentationBar';
+import { SettingsDrawer } from './components/SettingsDrawer';
 import { Footer } from './components/Footer';
 
 const OBSERVED_SECTION_IDS = [
@@ -33,8 +35,10 @@ function resolveParentNavSection(sectionId: string): string {
 }
 
 export const App: React.FC = () => {
+  const { settings } = useSettings();
   const [activeSection, setActiveSection] = useState<string>('overview');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const [isPresenting, setIsPresenting] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -70,6 +74,7 @@ export const App: React.FC = () => {
     const handleGlobalKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setSettingsOpen(false);
         setSearchOpen((prev) => !prev);
       }
     };
@@ -77,27 +82,33 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleGlobalKey);
   }, []);
 
-  // Smooth scroll + highlight jump helper
-  const handleNavigate = useCallback((sectionId: string, highlight = false) => {
-    let target = document.getElementById(sectionId);
-    if (!target) {
-      const parentId = resolveParentNavSection(sectionId);
-      target = document.getElementById(parentId);
-    }
-    if (!target) return;
+  // Smooth scroll + highlight jump helper (respects Reduce Motion setting)
+  const handleNavigate = useCallback(
+    (sectionId: string, highlight = false) => {
+      let target = document.getElementById(sectionId);
+      if (!target) {
+        const parentId = resolveParentNavSection(sectionId);
+        target = document.getElementById(parentId);
+      }
+      if (!target) return;
 
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setActiveSection(resolveParentNavSection(sectionId));
+      target.scrollIntoView({
+        behavior: settings.reduceMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      setActiveSection(resolveParentNavSection(sectionId));
 
-    if (highlight) {
-      target.classList.remove('eco-jump-highlight');
-      void target.offsetWidth;
-      target.classList.add('eco-jump-highlight');
-      window.setTimeout(() => {
-        target?.classList.remove('eco-jump-highlight');
-      }, 1700);
-    }
-  }, []);
+      if (highlight && !settings.reduceMotion) {
+        target.classList.remove('eco-jump-highlight');
+        void target.offsetWidth;
+        target.classList.add('eco-jump-highlight');
+        window.setTimeout(() => {
+          target?.classList.remove('eco-jump-highlight');
+        }, 1700);
+      }
+    },
+    [settings.reduceMotion]
+  );
 
   const handleOpenLightbox = useCallback((image: LightboxImage) => {
     setLightboxImage(image);
@@ -135,11 +146,18 @@ export const App: React.FC = () => {
   }, [handleNavigate]);
 
   return (
-    <div className="min-h-screen bg-[#F7FAF8] text-[#0F172A]">
+    <div className="min-h-screen bg-[var(--color-eco-canvas)] text-[var(--color-eco-ink)] transition-colors duration-200">
       <Navbar
         activeSection={activeSection}
         onNavigate={(id) => handleNavigate(id, false)}
-        onOpenSearch={() => setSearchOpen(true)}
+        onOpenSearch={() => {
+          setSettingsOpen(false);
+          setSearchOpen(true);
+        }}
+        onOpenSettings={() => {
+          setSearchOpen(false);
+          setSettingsOpen(true);
+        }}
         isPresenting={isPresenting}
         onTogglePresent={handleTogglePresent}
       />
@@ -167,7 +185,7 @@ export const App: React.FC = () => {
         currentIndex={slideIndex}
         onChangeSlide={handleChangeSlide}
         onClose={() => setIsPresenting(false)}
-        keyboardDisabled={searchOpen || lightboxImage !== null}
+        keyboardDisabled={searchOpen || settingsOpen || lightboxImage !== null}
       />
 
       <SearchModal
@@ -175,6 +193,11 @@ export const App: React.FC = () => {
         onClose={() => setSearchOpen(false)}
         items={SEARCH_INDEX}
         onSelectSection={(sectionId) => handleNavigate(sectionId, true)}
+      />
+
+      <SettingsDrawer
+        isOpen={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
       />
 
       <LightboxModal

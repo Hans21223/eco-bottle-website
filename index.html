@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-font-scale="md" data-accent="emerald" data-contrast="normal" data-motion="normal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +10,35 @@
     />
     <title>Smart Eco-Bottle Bin | ตู้รับขวดอัจฉริยะ ชุมชนบางเคียน — VRU 2569</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('eco-bottle-settings-v1');
+          var s = raw ? JSON.parse(raw) : {};
+          var root = document.documentElement;
+          var theme = s.theme === 'dark' || s.theme === 'light' || s.theme === 'system' ? s.theme : 'light';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = theme === 'dark' || (theme === 'system' && prefersDark);
+          if (isDark) {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var fontScale = s.fontScale === 'sm' || s.fontScale === 'md' || s.fontScale === 'lg' || s.fontScale === 'xl' ? s.fontScale : 'md';
+          var accent = s.accent === 'emerald' || s.accent === 'teal' || s.accent === 'amber' ? s.accent : 'emerald';
+          root.setAttribute('data-font-scale', fontScale);
+          root.setAttribute('data-accent', accent);
+          root.setAttribute('data-contrast', s.highContrast ? 'high' : 'normal');
+          root.setAttribute('data-motion', s.reduceMotion ? 'reduced' : 'normal');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#07120F' : '#0B4F3A');
+          }
+        } catch (e) {
+          // Non-fatal in restricted storage contexts
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,7 +46,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F7FAF8] text-[#0F172A] antialiased selection:bg-[#10B981]/20 selection:text-[#0B4F3A]">
+  <body class="antialiased selection:bg-[#10B981]/25 selection:text-[#0B4F3A] dark:selection:bg-[#34D399]/30 dark:selection:text-[#ECFDF5]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -276,6 +276,26 @@ export const GALLERY_CODE_STRINGS = {
       en: 'I2S DAC (MAX98357A) Pinout: LRC=GPIO4 • BCLK=GPIO5 • DOUT=GPIO6',
       jp: 'I2S DAC（MAX98357A）ピン配置：LRC=GPIO4・BCLK=GPIO5・DOUT=GPIO6',
     },
+    soundOnChip: {
+      th: 'เสียงเปิดอยู่',
+      en: 'Audio On',
+      jp: '音声オン',
+    },
+    soundOffChip: {
+      th: 'ปิดเสียงอยู่',
+      en: 'Muted',
+      jp: 'ミュート中',
+    },
+    soundMutedNotice: {
+      th: 'ระบบเสียงถูกปิดไว้ในการตั้งค่า — กดปุ่มเปิดเสียงเพื่อทดลองฟังไฟล์ MP3 จริง',
+      en: 'Global sound is muted in Settings — unmute to preview the real ESP32 MP3 voice prompts.',
+      jp: '設定で音声がミュートになっています — ミュート解除して実機MP3音声を試聴できます。',
+    },
+    unmuteBtn: {
+      th: 'เปิดเสียง',
+      en: 'Unmute Audio',
+      jp: '音声をオンにする',
+    },
   },
 };
 

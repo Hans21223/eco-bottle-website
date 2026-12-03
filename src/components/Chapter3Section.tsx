@@ -113,8 +113,8 @@ export const Chapter3Section: React.FC<Chapter3SectionProps> = ({ onOpenLightbox
         />
 
         {/* Chapter 3 Quick Sub-Section Jump Bar */}
-        <div className="no-print rounded-2xl border border-[#DDE9E3] bg-white p-4 shadow-2xs">
-          <div className="mb-3 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+        <div className="no-print rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4 shadow-2xs">
+          <div className="mb-3 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
             {t(QUICK_JUMP_LABEL)}
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -125,19 +125,21 @@ export const Chapter3Section: React.FC<Chapter3SectionProps> = ({ onOpenLightbox
                   key={item.id}
                   type="button"
                   onClick={() => handleJump(item.id)}
-                  className="group flex items-center gap-3 rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] px-3.5 py-2.5 text-left transition-all hover:border-[#0B4F3A] hover:bg-[#EBF6F1]"
+                  className="group flex items-center gap-3 rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] px-3.5 py-2.5 text-left transition-all hover:border-[#0B4F3A] dark:hover:border-[#34D399] hover:bg-[#EBF6F1] dark:hover:bg-[#19332A]"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#0B4F3A] shadow-2xs transition-colors group-hover:bg-[#0B4F3A] group-hover:text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white dark:bg-[#0E1C18] text-[#0B4F3A] dark:text-[#34D399] shadow-2xs transition-colors group-hover:bg-[#0B4F3A] dark:group-hover:bg-[#10B981] group-hover:text-white dark:group-hover:text-[#052219]">
                     <Icon className="h-4.5 w-4.5" />
                   </span>
                   <div className="min-w-0">
-                    <div className="font-mono text-[10px] font-bold text-[#059669]">
+                    <div className="font-mono text-[10px] font-bold text-[#059669] dark:text-[#34D399]">
                       {item.range}
                     </div>
-                    <div className="truncate text-xs font-extrabold text-[#0F172A]">
+                    <div className="truncate text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                       {t(item.label)}
                     </div>
-                    <div className="truncate text-[10px] text-[#64748B]">{t(item.meta)}</div>
+                    <div className="truncate text-[10px] text-[#64748B] dark:text-[#94A3B8]">
+                      {t(item.meta)}
+                    </div>
                   </div>
                 </button>
               );

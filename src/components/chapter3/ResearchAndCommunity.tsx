@@ -161,18 +161,18 @@ const TOOL_SHORT_LABELS: LocalizedText[] = [
 const INSTRUMENT_ICONS = [Compass, Wrench, Users, Store, ClipboardList];
 
 const LIKERT_BADGE_STYLES: Record<number, string> = {
-  5: 'bg-[#0B4F3A] text-white border-[#0B4F3A]',
-  4: 'bg-[#10B981] text-white border-[#10B981]',
-  3: 'bg-[#EAB308] text-[#0F172A] border-[#EAB308]',
-  2: 'bg-orange-100 text-orange-800 border-orange-300',
-  1: 'bg-rose-100 text-rose-800 border-rose-300',
+  5: 'bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219] border-[#0B4F3A] dark:border-[#10B981]',
+  4: 'bg-[#10B981] dark:bg-[#34D399]/25 text-white dark:text-[#6EE7B7] border-[#10B981] dark:border-[#34D399]/50',
+  3: 'bg-[#EAB308] dark:bg-[#FBBF24]/25 text-[#0F172A] dark:text-[#FDE68A] border-[#EAB308] dark:border-[#FBBF24]/50',
+  2: 'bg-orange-100 dark:bg-orange-500/20 text-orange-800 dark:text-orange-200 border-orange-300 dark:border-orange-400/40',
+  1: 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-400/40',
 };
 
 const MEAN_BAR_WIDTHS = ['100%', '84%', '66%', '46%', '28%'];
 const MEAN_BAR_COLORS = [
-  'bg-[#0B4F3A]',
+  'bg-[#0B4F3A] dark:bg-[#34D399]',
   'bg-[#10B981]',
-  'bg-[#EAB308]',
+  'bg-[#EAB308] dark:bg-[#FBBF24]',
   'bg-orange-400',
   'bg-rose-400',
 ];
@@ -195,18 +195,18 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       case 'map':
         return (
           <div className="space-y-4">
-            <div className="rounded-xl border border-[#C2D9CE] bg-[#F7FAF8] p-4">
-              <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
-                <MapPin className="h-4 w-4 text-[#10B981]" />
+            <div className="rounded-xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#142721] p-4">
+              <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
+                <MapPin className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
                 <span>{t(LABELS.landmarksTitle)}</span>
               </div>
               <ul className="space-y-2">
                 {extra.landmarks.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 rounded-lg border border-[#DDE9E3] bg-white px-3 py-2 text-xs leading-relaxed text-[#0F172A]"
+                    className="flex items-start gap-2.5 rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-2 text-xs leading-relaxed text-[#0F172A] dark:text-[#ECFDF5]"
                   >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF6F1] font-mono text-[10px] font-bold text-[#0B4F3A]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF6F1] dark:bg-[#10B981]/20 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                       {idx + 1}
                     </span>
                     <span>{t(item)}</span>
@@ -215,18 +215,18 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
               </ul>
             </div>
 
-            <div className="rounded-xl border border-[#FDE047] bg-[#FEF9C3]/45 p-4">
-              <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#854D0E]">
-                <AlertTriangle className="h-4 w-4 text-[#EAB308]" />
+            <div className="rounded-xl border border-[#FDE047] dark:border-[#FBBF24]/35 bg-[#FEF9C3]/45 dark:bg-[#FBBF24]/10 p-4">
+              <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#854D0E] dark:text-[#FDE68A]">
+                <AlertTriangle className="h-4 w-4 text-[#EAB308] dark:text-[#FBBF24]" />
                 <span>{t(LABELS.riskZonesTitle)}</span>
               </div>
               <ul className="space-y-2">
                 {extra.riskZones.map((zone, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2 rounded-lg border border-[#FDE047]/80 bg-white/90 px-3 py-2 text-xs font-medium leading-relaxed text-[#713F12]"
+                    className="flex items-start gap-2 rounded-lg border border-[#FDE047]/80 dark:border-[#FBBF24]/30 bg-white/90 dark:bg-[#0E1C18] px-3 py-2 text-xs font-medium leading-relaxed text-[#713F12] dark:text-[#FDE68A]"
                   >
-                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#EAB308]" />
+                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#EAB308] dark:bg-[#FBBF24]" />
                     <span>{t(zone)}</span>
                   </li>
                 ))}
@@ -238,44 +238,50 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       case 'timeline':
         return (
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
-              <History className="h-4 w-4 text-[#10B981]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
+              <History className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
               <span>{t(LABELS.timelineTitle)}</span>
             </div>
-            <div className="relative space-y-2.5 pl-5 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-0.5 before:bg-[#C2D9CE]">
+            <div className="relative space-y-2.5 pl-5 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-0.5 before:bg-[#C2D9CE] dark:before:bg-[#2E5649]">
               {extra.eras.map((era, idx) => (
                 <div
                   key={idx}
                   className={`relative rounded-xl border p-3 transition-colors ${
                     era.isTurningPoint
-                      ? 'border-[#EAB308] bg-[#FEF9C3]/55 shadow-2xs'
-                      : 'border-[#DDE9E3] bg-[#F7FAF8]/90'
+                      ? 'border-[#EAB308] dark:border-[#FBBF24]/60 bg-[#FEF9C3]/55 dark:bg-[#FBBF24]/15 shadow-2xs'
+                      : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8]/90 dark:bg-[#142721]'
                   }`}
                 >
                   <span
-                    className={`absolute -left-[21px] top-3.5 h-3 w-3 rounded-full border-2 border-white ${
-                      era.isTurningPoint ? 'bg-[#EAB308] ring-4 ring-[#FEF08A]' : 'bg-[#10B981]'
+                    className={`absolute -left-[21px] top-3.5 h-3 w-3 rounded-full border-2 border-white dark:border-[#0E1C18] ${
+                      era.isTurningPoint
+                        ? 'bg-[#EAB308] dark:bg-[#FBBF24] ring-4 ring-[#FEF08A] dark:ring-[#FBBF24]/25'
+                        : 'bg-[#10B981] dark:bg-[#34D399]'
                     }`}
                   />
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
                         era.isTurningPoint
-                          ? 'bg-[#854D0E] text-white'
-                          : 'bg-[#0B4F3A] text-white'
+                          ? 'bg-[#854D0E] dark:bg-[#FBBF24] text-white dark:text-[#0F172A]'
+                          : 'bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219]'
                       }`}
                     >
                       {t(era.year)}
                     </span>
                     {era.isTurningPoint && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EAB308] px-2 py-0.5 text-[10px] font-bold text-[#0F172A]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EAB308] dark:bg-[#FBBF24] px-2 py-0.5 text-[10px] font-bold text-[#0F172A]">
                         <Sparkles className="h-3 w-3" />
                         {t(LABELS.turningPointBadge)}
                       </span>
                     )}
                   </div>
-                  <div className="mt-1.5 text-xs font-bold text-[#0F172A]">{t(era.title)}</div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">{t(era.detail)}</p>
+                  <div className="mt-1.5 text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                    {t(era.title)}
+                  </div>
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                    {t(era.detail)}
+                  </p>
                 </div>
               ))}
             </div>
@@ -285,27 +291,29 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       case 'org':
         return (
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
-              <Network className="h-4 w-4 text-[#10B981]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
+              <Network className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
               <span>{t(LABELS.orgTitle)}</span>
             </div>
             <div className="space-y-3">
               {extra.tiers.map((tier, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3.5"
+                  className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3.5"
                 >
                   <div className="mb-2 flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#0B4F3A] font-mono text-xs font-bold text-white">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] font-mono text-xs font-bold text-white dark:text-[#052219]">
                       L{idx + 1}
                     </span>
-                    <span className="text-xs font-bold text-[#0B4F3A]">{t(tier.level)}</span>
+                    <span className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                      {t(tier.level)}
+                    </span>
                   </div>
                   <div className="space-y-1.5 pl-1">
                     {tier.members.map((member, mIdx) => (
                       <div
                         key={mIdx}
-                        className="rounded-lg border border-[#DDE9E3] bg-white px-3 py-2 text-xs leading-relaxed text-[#0F172A]"
+                        className="rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-2 text-xs leading-relaxed text-[#0F172A] dark:text-[#ECFDF5]"
                       >
                         {t(member)}
                       </div>
@@ -320,15 +328,18 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       case 'health':
         return (
           <div className="space-y-4">
-            <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-3.5">
-              <div className="mb-2 flex items-center gap-2 text-xs font-bold text-rose-800">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+            <div className="rounded-xl border border-rose-200 dark:border-rose-400/35 bg-rose-50/80 dark:bg-rose-500/15 p-3.5">
+              <div className="mb-2 flex items-center gap-2 text-xs font-bold text-rose-800 dark:text-rose-200">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
                 <span>{t(extra.threat)}</span>
               </div>
               <ul className="space-y-1.5">
                 {extra.threatPoints.map((pt, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs text-rose-900/90">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2 text-xs text-rose-900/90 dark:text-rose-100/90"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500 dark:bg-rose-400" />
                     <span>{t(pt)}</span>
                   </li>
                 ))}
@@ -336,18 +347,20 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
             </div>
 
             <div>
-              <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
-                <HeartPulse className="h-4 w-4 text-[#10B981]" />
+              <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
+                <HeartPulse className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
                 <span>{t(LABELS.healthPillarsTitle)}</span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
                 {extra.pillars.map((pillar, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3"
+                    className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3"
                   >
-                    <div className="text-xs font-bold text-[#0B4F3A]">{t(pillar.name)}</div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">
+                    <div className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                      {t(pillar.name)}
+                    </div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                       {t(pillar.detail)}
                     </p>
                   </div>
@@ -360,29 +373,35 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       case 'calendar':
         return (
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
-              <CalendarDays className="h-4 w-4 text-[#10B981]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
+              <CalendarDays className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
               <span>{t(LABELS.calendarTitle)}</span>
             </div>
             {extra.categories.map((cat, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3.5"
+                className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3.5"
               >
-                <div className="mb-2 text-xs font-bold text-[#0B4F3A]">{t(cat.group)}</div>
+                <div className="mb-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                  {t(cat.group)}
+                </div>
                 <div className="space-y-2">
                   {cat.events.map((ev, eIdx) => (
                     <div
                       key={eIdx}
-                      className="rounded-lg border border-[#DDE9E3] bg-white p-2.5"
+                      className="rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-2.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#0F172A]">{t(ev.name)}</span>
-                        <span className="rounded-full bg-[#EBF6F1] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A]">
+                        <span className="text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                          {t(ev.name)}
+                        </span>
+                        <span className="rounded-full bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                           {t(ev.months)}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-[#64748B]">{t(ev.note)}</p>
+                      <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                        {t(ev.note)}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -394,15 +413,15 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       case 'fishbone':
         return (
           <div className="space-y-3">
-            <div className="rounded-xl border border-[#0B4F3A] bg-[#0B4F3A] px-3.5 py-2.5 text-white">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+            <div className="rounded-xl border border-[#0B4F3A] dark:border-[#10B981]/50 bg-[#0B4F3A] dark:bg-[#122F25] px-3.5 py-2.5 text-white">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-200 dark:text-[#34D399]">
                 {t(LABELS.fishboneEffectLabel)}
               </div>
               <div className="mt-0.5 text-xs sm:text-sm font-extrabold">{t(extra.effect)}</div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
-              <GitFork className="h-4 w-4 text-[#10B981]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
+              <GitFork className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
               <span>{t(LABELS.fishboneCausesTitle)}</span>
             </div>
 
@@ -410,21 +429,23 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
               {extra.branches.map((branch, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3"
+                  className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3"
                 >
                   <div className="mb-1.5 flex items-center gap-1.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#EBF6F1] font-mono text-[10px] font-bold text-[#0B4F3A]">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#EBF6F1] dark:bg-[#10B981]/20 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                       {idx + 1}
                     </span>
-                    <span className="text-xs font-bold text-[#0B4F3A]">{t(branch.category)}</span>
+                    <span className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                      {t(branch.category)}
+                    </span>
                   </div>
                   <ul className="space-y-1">
                     {branch.causes.map((cause, cIdx) => (
                       <li
                         key={cIdx}
-                        className="flex items-start gap-1.5 text-[11px] leading-relaxed text-[#475569]"
+                        className="flex items-start gap-1.5 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]"
                       >
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981] dark:bg-[#34D399]" />
                         <span>{t(cause)}</span>
                       </li>
                     ))}
@@ -440,13 +461,13 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
   return (
     <div id="chapter-3-community" data-section-anchor className="scroll-mt-24 space-y-8">
       {/* Sub-anchor Editorial Divider */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] pb-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-3 py-1 text-xs font-bold text-[#0B4F3A]">
-          <Users className="h-3.5 w-3.5 text-[#10B981]" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] dark:border-[#1F3B32] pb-3">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#122922] px-3 py-1 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+          <Users className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
           {t(LABELS.subBadge)}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
-          <MapPin className="h-3.5 w-3.5 text-[#0B4F3A]" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+          <MapPin className="h-3.5 w-3.5 text-[#0B4F3A] dark:text-[#34D399]" />
           {t(LABELS.locationTag)}
         </span>
       </div>
@@ -455,7 +476,7 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
           3.1 POPULATION & PURPOSIVE SAMPLE BANNER
          ==================================================================== */}
       <div className="eco-card overflow-hidden">
-        <div className="border-b border-[#DDE9E3] bg-gradient-to-r from-[#0B4F3A] via-[#0E5E46] to-[#0B4F3A] px-5 py-5 text-white sm:px-7">
+        <div className="border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-gradient-to-r from-[#0B4F3A] via-[#0E5E46] to-[#0B4F3A] dark:from-[#0C2920] dark:via-[#12382B] dark:to-[#0A221B] px-5 py-5 text-white sm:px-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-white/10 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-200">
@@ -473,7 +494,7 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
 
             {/* Total 33 Participants Hero Pill */}
             <div className="flex items-center gap-3 rounded-2xl border border-[#EAB308]/50 bg-[#FEF9C3]/15 px-4 py-3 backdrop-blur-xs">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAB308] font-mono text-xl font-black text-[#0F172A] shadow-sm">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAB308] dark:bg-[#FBBF24] font-mono text-xl font-black text-[#0F172A] shadow-sm">
                 {populationSample.totalSample}
               </div>
               <div>
@@ -491,20 +512,20 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
         <div className="grid grid-cols-1 gap-5 p-5 sm:p-6 lg:grid-cols-12">
           {/* Population & Purposive Sampling Text */}
           <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-4">
-              <div className="text-xs font-bold uppercase tracking-wide text-[#0B4F3A]">
+            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-4">
+              <div className="text-xs font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
                 {t(LABELS.populationHeading)}
               </div>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(populationSample.population)}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#DDE9E3] bg-white p-4">
-              <div className="text-xs font-bold text-[#0B4F3A]">
+            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0A1612] p-4">
+              <div className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                 {t(populationSample.samplingMethod.name)}
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(populationSample.samplingMethod.description)}
               </p>
             </div>
@@ -521,33 +542,39 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                     key={grp.id}
                     className={`rounded-2xl border p-4 transition-all ${
                       isShop
-                        ? 'border-[#FDE047] bg-[#FEF9C3]/30'
-                        : 'border-[#C2D9CE] bg-[#EBF6F1]/55'
+                        ? 'border-[#FDE047] dark:border-[#FBBF24]/35 bg-[#FEF9C3]/30 dark:bg-[#FBBF24]/10'
+                        : 'border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1]/55 dark:bg-[#142721]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-baseline gap-2">
                         <span
                           className={`font-mono text-3xl font-black ${
-                            isShop ? 'text-[#854D0E]' : 'text-[#0B4F3A]'
+                            isShop
+                              ? 'text-[#854D0E] dark:text-[#FBBF24]'
+                              : 'text-[#0B4F3A] dark:text-[#34D399]'
                           }`}
                         >
                           {grp.count}
                         </span>
-                        <span className="text-xs font-bold text-[#475569]">{t(grp.unit)}</span>
+                        <span className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">
+                          {t(grp.unit)}
+                        </span>
                       </div>
                       <span
                         className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                           isShop
-                            ? 'bg-[#FEF9C3] text-[#854D0E]'
-                            : 'bg-[#0B4F3A] text-white'
+                            ? 'bg-[#FEF9C3] dark:bg-[#FBBF24]/20 text-[#854D0E] dark:text-[#FBBF24]'
+                            : 'bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219]'
                         }`}
                       >
                         <Icon className="h-4.5 w-4.5" />
                       </span>
                     </div>
-                    <div className="mt-2.5 text-sm font-bold text-[#0F172A]">{t(grp.label)}</div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                    <div className="mt-2.5 text-sm font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                      {t(grp.label)}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                       {t(grp.description)}
                     </p>
                   </div>
@@ -556,20 +583,20 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
             </div>
 
             {/* Visual Ratio Bar */}
-            <div className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] px-4 py-3">
-              <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-[#475569]">
+            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] px-4 py-3">
+              <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-[#475569] dark:text-[#CBD5E1]">
                 <span>{t(LABELS.samplingRatio)}</span>
-                <span className="font-mono font-bold text-[#0B4F3A]">
+                <span className="font-mono font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   30 (90.9%) + 3 (9.1%) = 33 (100%)
                 </span>
               </div>
-              <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#DDE9E3]">
+              <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#DDE9E3] dark:bg-[#0A1612]">
                 <div
-                  className="h-full bg-[#0B4F3A] transition-all"
+                  className="h-full bg-[#0B4F3A] dark:bg-[#10B981] transition-all"
                   style={{ width: `${(30 / 33) * 100}%` }}
                 />
                 <div
-                  className="h-full bg-[#EAB308] transition-all"
+                  className="h-full bg-[#EAB308] dark:bg-[#FBBF24] transition-all"
                   style={{ width: `${(3 / 33) * 100}%` }}
                 />
               </div>
@@ -584,14 +611,14 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       <div className="eco-card p-5 sm:p-7 space-y-7">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+            <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
               {researchInstruments.sectionNo}
             </span>
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
               {t(researchInstruments.title)}
             </h3>
           </div>
-          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569]">
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
             {t(researchInstruments.intro)}
           </p>
         </div>
@@ -603,18 +630,20 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
             return (
               <div
                 key={item.id}
-                className="flex flex-col rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3.5 transition-colors hover:border-[#10B981]"
+                className="flex flex-col rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3.5 transition-colors hover:border-[#10B981] dark:hover:border-[#34D399]"
               >
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold text-[#0B4F3A]">
+                  <span className="font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                     {item.number}
                   </span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EBF6F1] text-[#0B4F3A]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EBF6F1] dark:bg-[#0E1C18] text-[#0B4F3A] dark:text-[#34D399]">
                     <Icon className="h-4 w-4" />
                   </span>
                 </div>
-                <div className="text-xs font-bold text-[#0F172A] leading-snug">{t(item.title)}</div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#475569]">
+                <div className="text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
+                  {t(item.title)}
+                </div>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(item.description)}
                 </p>
               </div>
@@ -623,31 +652,32 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
         </div>
 
         {/* 3.2.5.1 Interview Form Design & Interactive 9-Step Flowchart (Fig 3.1) */}
-        <div className="rounded-2xl border border-[#DDE9E3] bg-[#F7FAF8]/70 p-4 sm:p-5 space-y-5">
+        <div className="rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8]/70 dark:bg-[#0A1612] p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#EBF6F1] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A]">
+                <span className="rounded-md bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   {researchInstruments.interviewDesign.sectionNo}
                 </span>
-                <h4 className="text-base font-bold text-[#0F172A]">
+                <h4 className="text-base font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(researchInstruments.interviewDesign.title)}
                 </h4>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(researchInstruments.interviewDesign.format)}
               </p>
             </div>
 
             {/* Expert IOC Validation Pill */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/50 bg-[#EBF6F1] px-3 py-1 text-xs font-bold text-[#0B4F3A]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/50 bg-[#EBF6F1] dark:bg-[#10B981]/15 px-3 py-1 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
                 <span>
-                  {t(LABELS.iocLabel)}: <span className="font-mono">{researchInstruments.interviewDesign.iocRange}</span>
+                  {t(LABELS.iocLabel)}:{' '}
+                  <span className="font-mono">{researchInstruments.interviewDesign.iocRange}</span>
                 </span>
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE047] bg-[#FEF9C3] px-3 py-1 text-xs font-bold text-[#854D0E]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE047] dark:border-[#FBBF24]/40 bg-[#FEF9C3] dark:bg-[#FBBF24]/15 px-3 py-1 text-xs font-bold text-[#854D0E] dark:text-[#FDE68A]">
                 <Award className="h-3.5 w-3.5" />
                 <span>
                   {researchInstruments.interviewDesign.expertsCount} {t(LABELS.expertsUnit)}
@@ -661,13 +691,17 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
             {researchInstruments.interviewDesign.sets.map((s) => (
               <div
                 key={s.id}
-                className="flex items-start justify-between gap-3 rounded-xl border border-[#DDE9E3] bg-white p-3.5"
+                className="flex items-start justify-between gap-3 rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3.5"
               >
                 <div>
-                  <div className="text-xs font-bold text-[#0F172A]">{t(s.name)}</div>
-                  <p className="mt-1 text-[11px] text-[#475569]">{t(s.target)}</p>
+                  <div className="text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                    {t(s.name)}
+                  </div>
+                  <p className="mt-1 text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                    {t(s.target)}
+                  </p>
                 </div>
-                <span className="shrink-0 rounded-lg bg-[#EBF6F1] px-2.5 py-1 font-mono text-xs font-bold text-[#0B4F3A]">
+                <span className="shrink-0 rounded-lg bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2.5 py-1 font-mono text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   {s.partsCount} {t(LABELS.partsUnit)}
                 </span>
               </div>
@@ -677,7 +711,7 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
           {/* Side-by-side Interactive 9-step Flowchart + Zoomable Fig 3.1 */}
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
             <div className="space-y-3 lg:col-span-7">
-              <div className="text-xs font-bold text-[#0B4F3A]">
+              <div className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                 {t(LABELS.interactiveFlowTitle)}
               </div>
 
@@ -694,39 +728,39 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                       className={`group flex flex-col rounded-xl border p-3 text-left transition-all ${
                         isActive
                           ? isDecision
-                            ? 'border-[#EAB308] bg-[#FEF9C3]/70 shadow-sm ring-2 ring-[#EAB308]/30'
-                            : 'border-[#0B4F3A] bg-[#EBF6F1] shadow-sm ring-2 ring-[#10B981]/30'
-                          : 'border-[#DDE9E3] bg-white hover:border-[#10B981]/60'
+                            ? 'border-[#EAB308] dark:border-[#FBBF24] bg-[#FEF9C3]/70 dark:bg-[#FBBF24]/15 shadow-sm ring-2 ring-[#EAB308]/30'
+                            : 'border-[#0B4F3A] dark:border-[#34D399] bg-[#EBF6F1] dark:bg-[#142721] shadow-sm ring-2 ring-[#10B981]/30'
+                          : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] hover:border-[#10B981]/60 dark:hover:border-[#34D399]/60'
                       } ${isDecision ? 'sm:col-span-2' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`inline-flex items-center rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                             isDecision
-                              ? 'bg-[#EAB308] text-[#0F172A]'
+                              ? 'bg-[#EAB308] dark:bg-[#FBBF24] text-[#0F172A]'
                               : isTerminal
-                                ? 'bg-[#0B4F3A] text-white'
-                                : 'bg-[#EBF6F1] text-[#0B4F3A]'
+                                ? 'bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219]'
+                                : 'bg-[#EBF6F1] dark:bg-[#10B981]/20 text-[#0B4F3A] dark:text-[#34D399]'
                           }`}
                         >
                           {t(LABELS.stepType[stepObj.type])}
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-[#64748B]">
+                        <span className="font-mono text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                           #{stepObj.step}/9
                         </span>
                       </div>
-                      <div className="mt-1.5 text-xs font-bold text-[#0F172A]">
+                      <div className="mt-1.5 text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                         {t(stepObj.label)}
                       </div>
                       {isDecision && (stepObj.branchYes || stepObj.branchNo) && (
                         <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                           {stepObj.branchYes && (
-                            <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-[#0B4F3A]">
+                            <div className="rounded-lg border border-emerald-300 dark:border-emerald-400/40 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-[#0B4F3A] dark:text-emerald-200">
                               ✓ {t(stepObj.branchYes)}
                             </div>
                           )}
                           {stepObj.branchNo && (
-                            <div className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-800">
+                            <div className="rounded-lg border border-rose-200 dark:border-rose-400/40 bg-rose-50 dark:bg-rose-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-rose-800 dark:text-rose-200">
                               ↺ {t(stepObj.branchNo)}
                             </div>
                           )}
@@ -738,14 +772,17 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
               </div>
 
               {/* 4 Construction Procedures */}
-              <div className="rounded-xl border border-[#DDE9E3] bg-white p-3.5">
-                <div className="mb-2 text-xs font-bold text-[#0B4F3A]">
+              <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3.5">
+                <div className="mb-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   {t(LABELS.devStepsTitle)}
                 </div>
                 <ol className="space-y-1.5">
                   {researchInstruments.interviewDesign.developmentSteps.map((st, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed text-[#475569]">
-                      <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#EBF6F1] font-mono text-[10px] font-bold text-[#0B4F3A]">
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]"
+                    >
+                      <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#EBF6F1] dark:bg-[#10B981]/20 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                         {idx + 1}
                       </span>
                       <span>{t(st)}</span>
@@ -768,37 +805,37 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
         </div>
 
         {/* 3.2.5.2 Likert 5-Level Satisfaction Scale & Table 3.1 */}
-        <div className="rounded-2xl border border-[#DDE9E3] bg-white p-4 sm:p-5 space-y-5">
+        <div className="rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0A1612] p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#EBF6F1] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A]">
+                <span className="rounded-md bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   {researchInstruments.satisfactionScale.sectionNo}
                 </span>
-                <h4 className="text-base font-bold text-[#0F172A]">
+                <h4 className="text-base font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(researchInstruments.satisfactionScale.title)}
                 </h4>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(researchInstruments.satisfactionScale.reference)}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-3 py-1 font-mono text-xs font-bold text-[#0B4F3A]">
-              IOC {researchInstruments.satisfactionScale.iocRange} ({researchInstruments.satisfactionScale.expertsCount}{' '}
-              {t(LABELS.expertsUnit)})
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#122922] px-3 py-1 font-mono text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+              IOC {researchInstruments.satisfactionScale.iocRange} (
+              {researchInstruments.satisfactionScale.expertsCount} {t(LABELS.expertsUnit)})
             </span>
           </div>
 
           {/* 5-Level Likert Visual Strip */}
           <div>
-            <div className="mb-2 text-xs font-bold text-[#0B4F3A]">
+            <div className="mb-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
               {t(LABELS.likertLevelsTitle)}
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
               {researchInstruments.satisfactionScale.levels.map((lvl) => (
                 <div
                   key={lvl.score}
-                  className="flex flex-col items-center justify-center rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3 text-center"
+                  className="flex flex-col items-center justify-center rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3 text-center"
                 >
                   <span
                     className={`flex h-9 w-9 items-center justify-center rounded-full border font-mono text-base font-black ${
@@ -807,10 +844,10 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                   >
                     {lvl.score}
                   </span>
-                  <span className="mt-1.5 text-[11px] font-bold text-[#0F172A] leading-tight">
+                  <span className="mt-1.5 text-[11px] font-bold text-[#0F172A] dark:text-[#ECFDF5] leading-tight">
                     {t(lvl.label)}
                   </span>
-                  <span className="mt-0.5 font-mono text-[10px] text-[#64748B]">
+                  <span className="mt-0.5 font-mono text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                     {lvl.score} {t(LABELS.pointsLabel)}
                   </span>
                 </div>
@@ -819,19 +856,21 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
           </div>
 
           {/* Table 3.1: 3 Evaluation Dimensions */}
-          <div className="overflow-hidden rounded-xl border border-[#DDE9E3]">
-            <div className="flex items-center justify-between border-b border-[#DDE9E3] bg-[#EBF6F1]/75 px-4 py-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A]">
-                <span className="rounded-md bg-[#0B4F3A] px-2 py-0.5 font-mono text-[11px] text-white">
+          <div className="overflow-hidden rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32]">
+            <div className="flex items-center justify-between border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#EBF6F1]/75 dark:bg-[#122922] px-4 py-2.5">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                <span className="rounded-md bg-[#0B4F3A] dark:bg-[#10B981] px-2 py-0.5 font-mono text-[11px] text-white dark:text-[#052219]">
                   {t(researchInstruments.satisfactionScale.tableNo)}
                 </span>
                 <span>{t(researchInstruments.satisfactionScale.tableTitle)}</span>
               </div>
-              <span className="font-mono text-[11px] font-semibold text-[#475569]">5 • 4 • 3 • 2 • 1</span>
+              <span className="font-mono text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8]">
+                5 • 4 • 3 • 2 • 1
+              </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#DDE9E3] bg-[#F7FAF8] text-[11px] font-bold uppercase tracking-wide text-[#475569]">
+                <thead className="border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] text-[11px] font-bold uppercase tracking-wide text-[#475569] dark:text-[#94A3B8]">
                   <tr>
                     <th className="w-12 px-4 py-2.5 text-center">{t(LABELS.colNo)}</th>
                     <th className="px-4 py-2.5">{t(LABELS.colDimension)}</th>
@@ -839,14 +878,16 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                     <th className="px-4 py-2.5 text-center">{t(LABELS.colScale)}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DDE9E3]/70 bg-white">
+                <tbody className="divide-y divide-[#DDE9E3]/70 dark:divide-[#1F3B32] bg-white dark:bg-[#0E1C18]">
                   {researchInstruments.satisfactionScale.criteria.map((row) => (
-                    <tr key={row.no} className="hover:bg-[#F7FAF8]/80">
-                      <td className="px-4 py-3 text-center font-mono font-bold text-[#0B4F3A]">
+                    <tr key={row.no} className="hover:bg-[#F7FAF8]/80 dark:hover:bg-[#142721]/60">
+                      <td className="px-4 py-3 text-center font-mono font-bold text-[#0B4F3A] dark:text-[#34D399]">
                         {row.no}
                       </td>
-                      <td className="px-4 py-3 font-bold text-[#0F172A]">{t(row.aspect)}</td>
-                      <td className="px-4 py-3 leading-relaxed text-[#475569]">
+                      <td className="px-4 py-3 font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                        {t(row.aspect)}
+                      </td>
+                      <td className="px-4 py-3 leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                         {t(row.description)}
                       </td>
                       <td className="px-4 py-3">
@@ -854,7 +895,7 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                           {[5, 4, 3, 2, 1].map((n) => (
                             <span
                               key={n}
-                              className="flex h-6 w-6 items-center justify-center rounded-md border border-[#C2D9CE] bg-[#F7FAF8] font-mono text-[10px] font-bold text-[#0B4F3A]"
+                              className="flex h-6 w-6 items-center justify-center rounded-md border border-[#C2D9CE] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#142721] font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]"
                             >
                               {n}
                             </span>
@@ -876,14 +917,14 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
       <div className="eco-card p-5 sm:p-7 space-y-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+            <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
               {dataCollectionPhases.sectionNo}
             </span>
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
               {t(dataCollectionPhases.title)}
             </h3>
           </div>
-          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569]">
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
             {t(dataCollectionPhases.intro)}
           </p>
         </div>
@@ -920,15 +961,15 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                 onClick={() => setActivePhase(phase.num)}
                 className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition-all ${
                   isSelected
-                    ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-md'
-                    : 'border-[#DDE9E3] bg-[#F7FAF8] text-[#0F172A] hover:border-[#10B981]'
+                    ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#12362A] text-white shadow-md'
+                    : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399]'
                 }`}
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-black ${
                     isSelected
-                      ? 'bg-[#EAB308] text-[#0F172A]'
-                      : 'bg-[#EBF6F1] text-[#0B4F3A]'
+                      ? 'bg-[#EAB308] dark:bg-[#FBBF24] text-[#0F172A]'
+                      : 'bg-[#EBF6F1] dark:bg-[#0E1C18] text-[#0B4F3A] dark:text-[#34D399]'
                   }`}
                 >
                   0{phase.num}
@@ -936,7 +977,9 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                 <div className="min-w-0">
                   <div
                     className={`font-mono text-[11px] font-bold ${
-                      isSelected ? 'text-emerald-200' : 'text-[#059669]'
+                      isSelected
+                        ? 'text-emerald-200 dark:text-[#6EE7B7]'
+                        : 'text-[#059669] dark:text-[#34D399]'
                     }`}
                   >
                     {t(LABELS.phaseLabel)} {phase.num} • {phase.sec}
@@ -952,22 +995,26 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
 
         {/* Active Phase Detail Panel (Compact Phase 1 / 2 / 3 Summary) */}
         {activePhase === 1 && (
-          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#C2D9CE] bg-[#EBF6F1]/40 p-4 md:grid-cols-2">
-            <div className="rounded-xl border border-[#DDE9E3] bg-white p-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A]">
-                <span className="font-mono">{dataCollectionPhases.phase1.interviewExecution.sectionNo}</span>
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1]/40 dark:bg-[#142721]/60 p-4 md:grid-cols-2">
+            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                <span className="font-mono">
+                  {dataCollectionPhases.phase1.interviewExecution.sectionNo}
+                </span>
                 <span>{t(dataCollectionPhases.phase1.interviewExecution.title)}</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(dataCollectionPhases.phase1.interviewExecution.description)}
               </p>
             </div>
-            <div className="rounded-xl border border-[#DDE9E3] bg-white p-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A]">
-                <span className="font-mono">{dataCollectionPhases.phase1.analysisMethod.sectionNo}</span>
+            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                <span className="font-mono">
+                  {dataCollectionPhases.phase1.analysisMethod.sectionNo}
+                </span>
                 <span>{t(dataCollectionPhases.phase1.analysisMethod.title)}</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(dataCollectionPhases.phase1.analysisMethod.description)}
               </p>
             </div>
@@ -975,32 +1022,34 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
         )}
 
         {activePhase === 2 && (
-          <div className="rounded-2xl border border-[#C2D9CE] bg-[#EBF6F1]/40 p-5 space-y-4">
+          <div className="rounded-2xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1]/40 dark:bg-[#142721]/60 p-5 space-y-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-[#0B4F3A] px-2 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-md bg-[#0B4F3A] dark:bg-[#10B981] px-2 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {dataCollectionPhases.phase2.sectionNo}
                 </span>
-                <h4 className="text-base font-bold text-[#0F172A]">
+                <h4 className="text-base font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(dataCollectionPhases.phase2.title)}
                 </h4>
               </div>
-              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569]">
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(dataCollectionPhases.phase2.description)}
               </p>
             </div>
             <div>
-              <div className="mb-2 text-xs font-bold text-[#0B4F3A]">
+              <div className="mb-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                 {t(LABELS.phase2MilestonesTitle)}
               </div>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 {dataCollectionPhases.phase2.milestones.map((ms, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 rounded-xl border border-[#DDE9E3] bg-white p-3.5"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3.5"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                    <span className="text-xs leading-relaxed text-[#0F172A]">{t(ms)}</span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981] dark:text-[#34D399]" />
+                    <span className="text-xs leading-relaxed text-[#0F172A] dark:text-[#ECFDF5]">
+                      {t(ms)}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -1009,28 +1058,32 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
         )}
 
         {activePhase === 3 && (
-          <div className="rounded-2xl border border-[#C2D9CE] bg-[#EBF6F1]/40 p-5 space-y-4">
+          <div className="rounded-2xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1]/40 dark:bg-[#142721]/60 p-5 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[#0B4F3A] px-2 py-0.5 font-mono text-xs font-bold text-white">
+              <span className="rounded-md bg-[#0B4F3A] dark:bg-[#10B981] px-2 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                 {dataCollectionPhases.phase3.sectionNo}
               </span>
-              <h4 className="text-base font-bold text-[#0F172A]">
+              <h4 className="text-base font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                 {t(dataCollectionPhases.phase3.title)}
               </h4>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-[#DDE9E3] bg-white p-4">
-                <div className="text-xs font-bold text-[#0B4F3A]">{t(LABELS.workshopTitle)}</div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4">
+                <div className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                  {t(LABELS.workshopTitle)}
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(dataCollectionPhases.phase3.workshopDescription)}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#DDE9E3] bg-white p-4">
-                <div className="text-xs font-bold text-[#0B4F3A]">{t(LABELS.evalTitle)}</div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4">
+                <div className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                  {t(LABELS.evalTitle)}
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(dataCollectionPhases.phase3.evaluationDescription)}
                 </p>
-                <p className="mt-2 rounded-lg bg-[#F7FAF8] p-2.5 text-[11px] leading-relaxed text-[#475569]">
+                <p className="mt-2 rounded-lg bg-[#F7FAF8] dark:bg-[#142721] p-2.5 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(dataCollectionPhases.phase3.statisticalSummary)}
                 </p>
               </div>
@@ -1039,12 +1092,14 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
         )}
 
         {/* CENTERPIECE: Interactive 6-Tool Community Analysis Explorer (Always Accessible!) */}
-        <div className="rounded-2xl border border-[#C2D9CE] bg-[#F7FAF8] p-4 sm:p-6 space-y-5">
+        <div className="rounded-2xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#0A1612] p-4 sm:p-6 space-y-5">
           <div>
-            <h4 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+            <h4 className="text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
               {t(LABELS.sixToolsTitle)}
             </h4>
-            <p className="mt-1 text-xs text-[#475569]">{t(LABELS.sixToolsSub)}</p>
+            <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
+              {t(LABELS.sixToolsSub)}
+            </p>
           </div>
 
           {/* 6 Tool Pill Switcher */}
@@ -1061,17 +1116,23 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                   onClick={() => setActiveToolIdx(idx)}
                   className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
                     isSelected
-                      ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-sm'
-                      : 'border-[#DDE9E3] bg-white text-[#0F172A] hover:border-[#10B981] hover:bg-[#EBF6F1]/70'
+                      ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219] shadow-sm'
+                      : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399] hover:bg-[#EBF6F1]/70 dark:hover:bg-[#142721]'
                   }`}
                 >
                   <Icon
-                    className={`h-3.5 w-3.5 ${isSelected ? 'text-[#EAB308]' : 'text-[#059669]'}`}
+                    className={`h-3.5 w-3.5 ${
+                      isSelected
+                        ? 'text-[#EAB308] dark:text-[#052219]'
+                        : 'text-[#059669] dark:text-[#34D399]'
+                    }`}
                   />
                   <span>{t(TOOL_SHORT_LABELS[idx] ?? tool.title)}</span>
                   <span
                     className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
-                      isSelected ? 'bg-white/15 text-emerald-100' : 'bg-[#F7FAF8] text-[#64748B]'
+                      isSelected
+                        ? 'bg-white/15 dark:bg-black/15 text-emerald-100 dark:text-[#052219]'
+                        : 'bg-[#F7FAF8] dark:bg-[#142721] text-[#64748B] dark:text-[#94A3B8]'
                     }`}
                   >
                     {t(tool.figureNo)}
@@ -1093,30 +1154,30 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
                 maxHeightClass="max-h-[420px]"
               />
 
-              <div className="rounded-xl border border-[#DDE9E3] bg-white p-4 space-y-3">
+              <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4 space-y-3">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#059669]">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#059669] dark:text-[#34D399]">
                     {t(LABELS.toolPurpose)}
                   </span>
-                  <h5 className="mt-0.5 text-sm sm:text-base font-extrabold text-[#0F172A]">
+                  <h5 className="mt-0.5 text-sm sm:text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                     {t(selectedTool.title)}
                   </h5>
-                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                     {t(selectedTool.purpose)}
                   </p>
                 </div>
 
-                <div className="border-t border-[#DDE9E3]/70 pt-3">
-                  <div className="mb-2 text-xs font-bold text-[#0B4F3A]">
+                <div className="border-t border-[#DDE9E3]/70 dark:border-[#1F3B32] pt-3">
+                  <div className="mb-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                     {t(LABELS.keyFindings)}
                   </div>
                   <ul className="space-y-2">
                     {selectedTool.keyFindings.map((finding, fIdx) => (
                       <li
                         key={fIdx}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-[#334155]"
+                        className="flex items-start gap-2 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981] dark:text-[#34D399]" />
                         <span>{t(finding)}</span>
                       </li>
                     ))}
@@ -1126,39 +1187,43 @@ export const ResearchAndCommunity: React.FC<ResearchAndCommunityProps> = ({ onOp
             </div>
 
             {/* Right: Rich Structured Data Renderer */}
-            <div className="rounded-2xl border border-[#DDE9E3] bg-white p-4 sm:p-5 lg:col-span-5">
+            <div className="rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4 sm:p-5 lg:col-span-5">
               {renderStructuredPanel(selectedTool)}
             </div>
           </div>
         </div>
 
         {/* 5-Tier Mean Score Interpretation Table (Always visible at bottom of 3.3!) */}
-        <div className="overflow-hidden rounded-2xl border border-[#DDE9E3] bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] bg-[#F7FAF8] px-4 py-3">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B4F3A]">
-              <BarChart3 className="h-4 w-4 text-[#10B981]" />
+        <div className="overflow-hidden rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] px-4 py-3">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B4F3A] dark:text-[#34D399]">
+              <BarChart3 className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
               <span>{t(LABELS.meanTableTitle)}</span>
             </div>
-            <span className="font-mono text-[11px] font-bold text-[#64748B]">
+            <span className="font-mono text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
               {dataCollectionPhases.phase3.sectionNo} • N = {populationSample.totalSample}
             </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DDE9E3] bg-white text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+              <thead className="border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0A1612] text-[11px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">
                 <tr>
                   <th className="px-4 py-2.5">{t(LABELS.meanColRange)}</th>
                   <th className="px-4 py-2.5">{t(LABELS.meanColMeaning)}</th>
                   <th className="w-44 px-4 py-2.5">{t(LABELS.meanColVisual)}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE9E3]/70">
+              <tbody className="divide-y divide-[#DDE9E3]/70 dark:divide-[#1F3B32]">
                 {dataCollectionPhases.phase3.meanInterpretation.map((row, idx) => (
-                  <tr key={row.range} className="hover:bg-[#F7FAF8]/70">
-                    <td className="px-4 py-2.5 font-mono font-bold text-[#0B4F3A]">{row.range}</td>
-                    <td className="px-4 py-2.5 font-semibold text-[#0F172A]">{t(row.meaning)}</td>
+                  <tr key={row.range} className="hover:bg-[#F7FAF8]/70 dark:hover:bg-[#142721]/60">
+                    <td className="px-4 py-2.5 font-mono font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                      {row.range}
+                    </td>
+                    <td className="px-4 py-2.5 font-semibold text-[#0F172A] dark:text-[#ECFDF5]">
+                      {t(row.meaning)}
+                    </td>
                     <td className="px-4 py-2.5">
-                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EBF6F1]">
+                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EBF6F1] dark:bg-[#142721]">
                         <div
                           className={`h-full rounded-full ${MEAN_BAR_COLORS[idx] ?? 'bg-[#10B981]'}`}
                           style={{ width: MEAN_BAR_WIDTHS[idx] ?? '50%' }}

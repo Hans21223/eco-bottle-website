@@ -241,46 +241,52 @@ const PHASE_BAR_STYLES: Record<
   { bar: string; badge: string; soft: string; border: string; dot: string }
 > = {
   1: {
-    bar: 'bg-gradient-to-r from-[#0B4F3A] to-[#0F6E50] text-white',
-    badge: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE]',
-    soft: 'bg-[#EBF6F1]/70',
-    border: 'border-[#0B4F3A]/30',
-    dot: 'bg-[#0B4F3A]',
+    bar: 'bg-gradient-to-r from-[#0B4F3A] to-[#0F6E50] dark:from-[#059669] dark:to-[#10B981] text-white',
+    badge:
+      'bg-[#EBF6F1] dark:bg-[#10B981]/15 text-[#0B4F3A] dark:text-[#34D399] border-[#C2D9CE] dark:border-[#34D399]/35',
+    soft: 'bg-[#EBF6F1]/70 dark:bg-[#122922]',
+    border: 'border-[#0B4F3A]/30 dark:border-[#34D399]/40',
+    dot: 'bg-[#0B4F3A] dark:bg-[#34D399]',
   },
   2: {
-    bar: 'bg-gradient-to-r from-[#059669] to-[#10B981] text-white',
-    badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    soft: 'bg-emerald-50/60',
-    border: 'border-emerald-300',
+    bar: 'bg-gradient-to-r from-[#059669] to-[#10B981] dark:from-[#10B981] dark:to-[#34D399] text-white dark:text-[#052219]',
+    badge:
+      'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/35',
+    soft: 'bg-emerald-50/60 dark:bg-[#112720]',
+    border: 'border-emerald-300 dark:border-emerald-500/40',
     dot: 'bg-[#10B981]',
   },
   3: {
     bar: 'bg-gradient-to-r from-[#0D9488] to-[#14B8A6] text-white',
-    badge: 'bg-teal-50 text-teal-800 border-teal-200',
-    soft: 'bg-teal-50/60',
-    border: 'border-teal-300',
-    dot: 'bg-teal-600',
+    badge:
+      'bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-500/35',
+    soft: 'bg-teal-50/60 dark:bg-[#102624]',
+    border: 'border-teal-300 dark:border-teal-500/40',
+    dot: 'bg-teal-600 dark:bg-teal-400',
   },
   4: {
-    bar: 'bg-gradient-to-r from-[#D97706] to-[#EAB308] text-[#0F172A]',
-    badge: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
-    soft: 'bg-[#FEF9C3]/50',
-    border: 'border-[#EAB308]/50',
-    dot: 'bg-[#EAB308]',
+    bar: 'bg-gradient-to-r from-[#D97706] to-[#EAB308] dark:from-[#F59E0B] dark:to-[#FBBF24] text-[#0F172A]',
+    badge:
+      'bg-[#FEF9C3] dark:bg-[#FBBF24]/15 text-[#854D0E] dark:text-[#FDE68A] border-[#FDE047] dark:border-[#FBBF24]/35',
+    soft: 'bg-[#FEF9C3]/50 dark:bg-[#231F12]',
+    border: 'border-[#EAB308]/50 dark:border-[#FBBF24]/45',
+    dot: 'bg-[#EAB308] dark:bg-[#FBBF24]',
   },
   5: {
     bar: 'bg-gradient-to-r from-[#06C755] to-[#16A34A] text-white',
-    badge: 'bg-[#E8FAEE] text-[#057A34] border-[#9AE6B4]',
-    soft: 'bg-[#E8FAEE]/60',
-    border: 'border-[#06C755]/40',
+    badge:
+      'bg-[#E8FAEE] dark:bg-[#06C755]/15 text-[#057A34] dark:text-[#4ADE80] border-[#9AE6B4] dark:border-[#06C755]/40',
+    soft: 'bg-[#E8FAEE]/60 dark:bg-[#0F261A]',
+    border: 'border-[#06C755]/40 dark:border-[#4ADE80]/40',
     dot: 'bg-[#06C755]',
   },
   6: {
-    bar: 'bg-gradient-to-r from-[#334155] to-[#475569] text-white',
-    badge: 'bg-slate-100 text-slate-700 border-slate-300',
-    soft: 'bg-slate-100/70',
-    border: 'border-slate-300',
-    dot: 'bg-slate-600',
+    bar: 'bg-gradient-to-r from-[#334155] to-[#475569] dark:from-slate-500 dark:to-slate-400 text-white dark:text-slate-950',
+    badge:
+      'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600',
+    soft: 'bg-slate-100/70 dark:bg-slate-800/50',
+    border: 'border-slate-300 dark:border-slate-600',
+    dot: 'bg-slate-600 dark:bg-slate-400',
   },
 };
 
@@ -429,7 +435,9 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
   const formatDuration = (start: number, end: number) => {
     const count = end - start + 1;
     if (count === 1) return t(CH1_UI.ganttMonthUnit.singular);
-    return lang === 'jp' ? `${count}${CH1_UI.ganttMonthUnit.plural.jp}` : `${count} ${t(CH1_UI.ganttMonthUnit.plural)}`;
+    return lang === 'jp'
+      ? `${count}${CH1_UI.ganttMonthUnit.plural.jp}`
+      : `${count} ${t(CH1_UI.ganttMonthUnit.plural)}`;
   };
 
   const handleToggleGlossary = (id: string) => {
@@ -506,24 +514,28 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
 
   const OBJECTIVE_STYLES = [
     {
-      ring: 'border-t-4 border-t-[#0B4F3A]',
-      badge: 'bg-[#0B4F3A] text-white',
-      iconBox: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE]',
+      ring: 'border-t-4 border-t-[#0B4F3A] dark:border-t-[#34D399]',
+      badge: 'eco-accent-btn',
+      iconBox:
+        'bg-[#EBF6F1] dark:bg-[#142721] text-[#0B4F3A] dark:text-[#34D399] border-[#C2D9CE] dark:border-[#2E5649]',
     },
     {
       ring: 'border-t-4 border-t-[#10B981]',
-      badge: 'bg-[#10B981] text-white',
-      iconBox: 'bg-emerald-50 text-[#059669] border-emerald-200',
+      badge: 'bg-[#10B981] text-white dark:text-[#052219]',
+      iconBox:
+        'bg-emerald-50 dark:bg-emerald-500/15 text-[#059669] dark:text-[#34D399] border-emerald-200 dark:border-emerald-500/35',
     },
     {
-      ring: 'border-t-4 border-t-[#EAB308]',
-      badge: 'bg-[#EAB308] text-[#0F172A]',
-      iconBox: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
+      ring: 'border-t-4 border-t-[#EAB308] dark:border-t-[#FBBF24]',
+      badge: 'bg-[#EAB308] dark:bg-[#FBBF24] text-[#0F172A]',
+      iconBox:
+        'bg-[#FEF9C3] dark:bg-[#FBBF24]/15 text-[#854D0E] dark:text-[#FDE68A] border-[#FDE047] dark:border-[#FBBF24]/35',
     },
     {
       ring: 'border-t-4 border-t-[#06C755]',
       badge: 'bg-[#06C755] text-white',
-      iconBox: 'bg-[#E8FAEE] text-[#057A34] border-[#9AE6B4]',
+      iconBox:
+        'bg-[#E8FAEE] dark:bg-[#06C755]/15 text-[#057A34] dark:text-[#4ADE80] border-[#9AE6B4] dark:border-[#06C755]/40',
     },
   ];
 
@@ -532,25 +544,33 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
     { activeTab: string; badge: string; panelBorder: string; checkBg: string; highlightBg: string }
   > = {
     user: {
-      activeTab: 'bg-[#0B4F3A] text-white border-[#0B4F3A] shadow-sm',
-      badge: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE]',
-      panelBorder: 'border-[#C2D9CE]',
-      checkBg: 'bg-[#EBF6F1] text-[#0B4F3A]',
-      highlightBg: 'bg-[#EBF6F1]/80 border-[#C2D9CE] text-[#0B4F3A]',
+      activeTab: 'eco-accent-btn border-transparent shadow-sm',
+      badge:
+        'bg-[#EBF6F1] dark:bg-[#10B981]/15 text-[#0B4F3A] dark:text-[#34D399] border-[#C2D9CE] dark:border-[#34D399]/35',
+      panelBorder: 'border-[#C2D9CE] dark:border-[#2E5649]',
+      checkBg: 'bg-[#EBF6F1] dark:bg-[#10B981]/20 text-[#0B4F3A] dark:text-[#34D399]',
+      highlightBg:
+        'bg-[#EBF6F1]/80 dark:bg-[#10B981]/15 border-[#C2D9CE] dark:border-[#34D399]/35 text-[#0B4F3A] dark:text-[#6EE7B7]',
     },
     partner: {
-      activeTab: 'bg-[#854D0E] text-white border-[#854D0E] shadow-sm',
-      badge: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
-      panelBorder: 'border-[#FDE047]',
-      checkBg: 'bg-[#FEF9C3] text-[#854D0E]',
-      highlightBg: 'bg-[#FEF9C3]/70 border-[#FDE047] text-[#854D0E]',
+      activeTab:
+        'bg-[#854D0E] dark:bg-[#FBBF24] text-white dark:text-[#1C1003] border-[#854D0E] dark:border-[#FBBF24] shadow-sm',
+      badge:
+        'bg-[#FEF9C3] dark:bg-[#FBBF24]/15 text-[#854D0E] dark:text-[#FDE68A] border-[#FDE047] dark:border-[#FBBF24]/35',
+      panelBorder: 'border-[#FDE047] dark:border-[#FBBF24]/35',
+      checkBg: 'bg-[#FEF9C3] dark:bg-[#FBBF24]/20 text-[#854D0E] dark:text-[#FDE68A]',
+      highlightBg:
+        'bg-[#FEF9C3]/70 dark:bg-[#FBBF24]/15 border-[#FDE047] dark:border-[#FBBF24]/35 text-[#854D0E] dark:text-[#FDE68A]',
     },
     admin: {
-      activeTab: 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm',
-      badge: 'bg-teal-50 text-teal-900 border-teal-200',
-      panelBorder: 'border-teal-200',
-      checkBg: 'bg-teal-50 text-teal-800',
-      highlightBg: 'bg-teal-50/80 border-teal-200 text-teal-900',
+      activeTab:
+        'bg-[#0F172A] dark:bg-[#14B8A6] text-white dark:text-[#042024] border-[#0F172A] dark:border-[#14B8A6] shadow-sm',
+      badge:
+        'bg-teal-50 dark:bg-teal-500/15 text-teal-900 dark:text-teal-300 border-teal-200 dark:border-teal-500/35',
+      panelBorder: 'border-teal-200 dark:border-teal-500/35',
+      checkBg: 'bg-teal-50 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300',
+      highlightBg:
+        'bg-teal-50/80 dark:bg-teal-500/15 border-teal-200 dark:border-teal-500/35 text-teal-900 dark:text-teal-200',
     },
   };
 
@@ -575,9 +595,11 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE9E3] bg-white px-3 py-1.5 text-xs font-semibold text-[#475569] shadow-2xs transition-colors hover:border-[#0B4F3A] hover:bg-[#EBF6F1] hover:text-[#0B4F3A]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-1.5 text-xs font-semibold text-[#475569] dark:text-[#CBD5E1] shadow-2xs transition-colors hover:border-[#0B4F3A] dark:hover:border-[#34D399] hover:bg-[#EBF6F1] dark:hover:bg-[#142721] hover:text-[#0B4F3A] dark:hover:text-[#34D399]"
             >
-              <span className="font-mono text-[11px] font-bold text-[#10B981]">{item.code}</span>
+              <span className="font-mono text-[11px] font-bold text-[#10B981] dark:text-[#34D399]">
+                {item.code}
+              </span>
               <span>{t(item.label)}</span>
             </a>
           ))}
@@ -589,10 +611,10 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
          ==================================================================== */}
       <div id="ch1-background" data-section-anchor className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center rounded-lg bg-[#0B4F3A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+          <span className="eco-accent-btn inline-flex items-center rounded-lg px-2.5 py-1 font-mono text-xs font-bold">
             {chapter1Data.background.sectionCode}
           </span>
-          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#ECFDF5]">
             {t(chapter1Data.background.title)}
           </h3>
         </div>
@@ -604,26 +626,30 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
             const toneStyles =
               stat.tone === 'forest'
                 ? {
-                    val: 'text-[#0B4F3A]',
-                    iconBg: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE]',
-                    topBar: 'bg-[#0B4F3A]',
+                    val: 'text-[#0B4F3A] dark:text-[#34D399]',
+                    iconBg:
+                      'bg-[#EBF6F1] dark:bg-[#142721] text-[#0B4F3A] dark:text-[#34D399] border-[#C2D9CE] dark:border-[#2E5649]',
+                    topBar: 'bg-[#0B4F3A] dark:bg-[#34D399]',
                   }
                 : stat.tone === 'emerald'
                   ? {
-                      val: 'text-[#059669]',
-                      iconBg: 'bg-emerald-50 text-[#059669] border-emerald-200',
+                      val: 'text-[#059669] dark:text-[#6EE7B7]',
+                      iconBg:
+                        'bg-emerald-50 dark:bg-emerald-500/15 text-[#059669] dark:text-[#34D399] border-emerald-200 dark:border-emerald-500/35',
                       topBar: 'bg-[#10B981]',
                     }
                   : stat.tone === 'amber'
                     ? {
-                        val: 'text-[#A16207]',
-                        iconBg: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
-                        topBar: 'bg-[#EAB308]',
+                        val: 'text-[#A16207] dark:text-[#FBBF24]',
+                        iconBg:
+                          'bg-[#FEF9C3] dark:bg-[#FBBF24]/15 text-[#854D0E] dark:text-[#FDE68A] border-[#FDE047] dark:border-[#FBBF24]/35',
+                        topBar: 'bg-[#EAB308] dark:bg-[#FBBF24]',
                       }
                     : {
-                        val: 'text-rose-700',
-                        iconBg: 'bg-rose-50 text-rose-700 border-rose-200',
-                        topBar: 'bg-rose-600',
+                        val: 'text-rose-700 dark:text-rose-400',
+                        iconBg:
+                          'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/35',
+                        topBar: 'bg-rose-600 dark:bg-rose-500',
                       };
 
             return (
@@ -633,7 +659,9 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
               >
                 <div className={`absolute inset-x-0 top-0 h-1 ${toneStyles.topBar}`} />
                 <div className="flex items-start justify-between gap-3 pt-1">
-                  <div className={`font-mono text-2xl sm:text-[1.6rem] font-extrabold tracking-tight leading-tight ${toneStyles.val}`}>
+                  <div
+                    className={`font-mono text-2xl sm:text-[1.6rem] font-extrabold tracking-tight leading-tight ${toneStyles.val}`}
+                  >
                     {t(stat.value)}
                   </div>
                   <span
@@ -642,11 +670,11 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                     <Icon className="h-5 w-5" />
                   </span>
                 </div>
-                <div className="mt-4 border-t border-[#DDE9E3]/70 pt-3">
-                  <div className="text-sm font-bold text-[#0F172A] leading-snug">
+                <div className="mt-4 border-t border-[#DDE9E3]/70 dark:border-[#1F3B32] pt-3">
+                  <div className="text-sm font-bold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
                     {t(stat.label)}
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                     {t(stat.detail)}
                   </p>
                 </div>
@@ -657,27 +685,27 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
 
         {/* Reward Rule Solution Highlight Ribbon (preserves chapter1Data.background.stats[3]) */}
         {rewardRuleStat && (
-          <div className="rounded-2xl border border-[#B5F0C8] bg-gradient-to-r from-[#EBF6F1] via-white to-[#E8FAEE] px-5 py-4 shadow-2xs">
+          <div className="rounded-2xl border border-[#B5F0C8] dark:border-[#06C755]/35 bg-gradient-to-r from-[#EBF6F1] via-white to-[#E8FAEE] dark:from-[#0E1F19] dark:via-[#0E1C18] dark:to-[#0C2217] px-5 py-4 shadow-2xs">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#06C755] text-white shadow-xs">
                   <Sparkles className="h-5 w-5" />
                 </span>
                 <div>
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#057A34]">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#057A34] dark:text-[#4ADE80]">
                     {t(CH1_UI.rewardBannerTag)}
                   </span>
                   <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                    <span className="font-mono text-lg font-extrabold text-[#0B4F3A]">
+                    <span className="font-mono text-lg font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
                       {t(rewardRuleStat.value)}
                     </span>
-                    <span className="text-sm font-bold text-[#0F172A]">
+                    <span className="text-sm font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                       • {t(rewardRuleStat.label)}
                     </span>
                   </div>
                 </div>
               </div>
-              <p className="max-w-md text-xs leading-relaxed text-[#475569]">
+              <p className="max-w-md text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(rewardRuleStat.detail)}
               </p>
             </div>
@@ -690,20 +718,23 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
             const accent =
               idx === 0
                 ? {
-                    badge: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE]',
-                    icon: 'bg-[#0B4F3A] text-white',
-                    check: 'text-[#0B4F3A]',
+                    badge:
+                      'bg-[#EBF6F1] dark:bg-[#10B981]/15 text-[#0B4F3A] dark:text-[#34D399] border-[#C2D9CE] dark:border-[#34D399]/35',
+                    icon: 'bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219]',
+                    check: 'text-[#0B4F3A] dark:text-[#34D399]',
                   }
                 : idx === 1
                   ? {
-                      badge: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
-                      icon: 'bg-[#EAB308] text-[#0F172A]',
-                      check: 'text-[#854D0E]',
+                      badge:
+                        'bg-[#FEF9C3] dark:bg-[#FBBF24]/15 text-[#854D0E] dark:text-[#FDE68A] border-[#FDE047] dark:border-[#FBBF24]/35',
+                      icon: 'bg-[#EAB308] dark:bg-[#FBBF24] text-[#0F172A]',
+                      check: 'text-[#854D0E] dark:text-[#FBBF24]',
                     }
                   : {
-                      badge: 'bg-[#E8FAEE] text-[#057A34] border-[#9AE6B4]',
+                      badge:
+                        'bg-[#E8FAEE] dark:bg-[#06C755]/15 text-[#057A34] dark:text-[#4ADE80] border-[#9AE6B4] dark:border-[#06C755]/40',
                       icon: 'bg-[#06C755] text-white',
-                      check: 'text-[#057A34]',
+                      check: 'text-[#057A34] dark:text-[#4ADE80]',
                     };
 
             return (
@@ -724,17 +755,20 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                       {renderThemeIcon(theme.icon)}
                     </span>
                   </div>
-                  <h4 className="mt-4 text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">
+                  <h4 className="mt-4 text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
                     {t(theme.title)}
                   </h4>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                     {t(theme.body)}
                   </p>
                 </div>
 
-                <ul className="mt-5 space-y-2 border-t border-[#DDE9E3]/80 pt-4">
+                <ul className="mt-5 space-y-2 border-t border-[#DDE9E3]/80 dark:border-[#1F3B32] pt-4">
                   {theme.highlights.map((hl, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs font-semibold text-[#0F172A]">
+                    <li
+                      key={i}
+                      className="flex items-start gap-2 text-xs font-semibold text-[#0F172A] dark:text-[#ECFDF5]"
+                    >
                       <CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 ${accent.check}`} />
                       <span className="leading-snug">{t(hl)}</span>
                     </li>
@@ -751,22 +785,22 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
             type="button"
             onClick={() => setPrefaceOpen((prev) => !prev)}
             aria-expanded={prefaceOpen}
-            className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-[#F7FAF8]"
+            className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-[#F7FAF8] dark:hover:bg-[#142721] cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF6F1] text-[#0B4F3A] border border-[#C2D9CE]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF6F1] dark:bg-[#142721] text-[#0B4F3A] dark:text-[#34D399] border border-[#C2D9CE] dark:border-[#2E5649]">
                 <BookOpen className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <div className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                <div className="text-sm sm:text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(CH1_UI.prefaceHeading)}
                 </div>
-                <div className="truncate text-xs text-[#475569]">
+                <div className="truncate text-xs text-[#475569] dark:text-[#94A3B8]">
                   {t(projectMeta.university)} • {t(projectMeta.academicYear)}
                 </div>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#DDE9E3] bg-white px-3 py-1.5 text-xs font-bold text-[#0B4F3A]">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] px-3 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
               <span className="hidden sm:inline">
                 {prefaceOpen ? t(CH1_UI.prefaceToggleHide) : t(CH1_UI.prefaceToggleShow)}
               </span>
@@ -775,28 +809,28 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
           </button>
 
           {prefaceOpen && (
-            <div className="animate-eco-fade-up border-t border-[#DDE9E3] bg-[#FCFDFC] px-6 py-6">
+            <div className="animate-eco-fade-up border-t border-[#DDE9E3] dark:border-[#1F3B32] bg-[#FCFDFC] dark:bg-[#0A1612] px-6 py-6">
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 {/* Left: Preface Text & Institutional Info */}
                 <div className="lg:col-span-8 space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF6F1] px-3 py-1 font-bold text-[#0B4F3A]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF6F1] dark:bg-[#142721] border border-transparent dark:border-[#2E5649] px-3 py-1 font-bold text-[#0B4F3A] dark:text-[#34D399]">
                       <GraduationCap className="h-3.5 w-3.5" />
                       {t(projectMeta.program)}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 font-semibold text-[#475569]">
-                      <MapPin className="h-3.5 w-3.5 text-[#10B981]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-[#142721] px-3 py-1 font-semibold text-[#475569] dark:text-[#CBD5E1]">
+                      <MapPin className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
                       {t(projectMeta.location)}
                     </span>
                   </div>
 
-                  <p className="text-xs font-semibold text-[#64748B]">
+                  <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
                     {t(projectMeta.degree)} • {t(projectMeta.faculty)}
                   </p>
 
-                  <div className="space-y-3 border-l-2 border-[#10B981] pl-4">
+                  <div className="space-y-3 border-l-2 border-[#10B981] dark:border-[#34D399] pl-4">
                     {projectMeta.preface.map((para, idx) => (
-                      <p key={idx} className="text-sm leading-relaxed text-[#334155]">
+                      <p key={idx} className="text-sm leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
                         {t(para)}
                       </p>
                     ))}
@@ -804,20 +838,24 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
 
                   {/* Authors Strip */}
                   <div className="pt-2">
-                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                       {t(CH1_UI.authorsLabel)}
                     </div>
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                       {projectMeta.authors.map((author) => (
                         <div
                           key={author.id}
-                          className="rounded-xl border border-[#DDE9E3] bg-white px-3.5 py-2.5"
+                          className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3.5 py-2.5"
                         >
-                          <div className="text-xs font-bold text-[#0F172A]">{t(author.name)}</div>
-                          <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#0B4F3A]">
+                          <div className="text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                            {t(author.name)}
+                          </div>
+                          <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#0B4F3A] dark:text-[#34D399]">
                             {author.studentId}
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#64748B]">{t(author.role)}</div>
+                          <div className="mt-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+                            {t(author.role)}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -826,7 +864,7 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
 
                 {/* Right: Clickable Prototype Photo Card opening Lightbox */}
                 <div className="lg:col-span-4 flex flex-col justify-between">
-                  <div className="rounded-xl border border-[#DDE9E3] bg-white p-2.5 shadow-2xs">
+                  <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-2.5 shadow-2xs">
                     {!protoImgError ? (
                       <button
                         type="button"
@@ -837,7 +875,7 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                             caption: CH1_UI.prefacePrototypeCaption,
                           })
                         }
-                        className="group relative block w-full overflow-hidden rounded-lg bg-[#EBF6F1] text-left"
+                        className="group relative block w-full overflow-hidden rounded-lg bg-[#EBF6F1] dark:bg-[#142721] text-left cursor-pointer"
                       >
                         <img
                           src="assets/portfolio/portfolio-4.jpg"
@@ -845,20 +883,20 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                           onError={() => setProtoImgError(true)}
                           className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                         />
-                        <span className="no-print absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-[#0F172A]/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs group-hover:bg-[#0B4F3A]">
+                        <span className="no-print absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-[#0F172A]/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs group-hover:bg-[#0B4F3A]">
                           <Maximize2 className="h-3 w-3" />
                           {t(CH1_UI.prefaceZoomHint)}
                         </span>
                       </button>
                     ) : (
-                      <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-lg bg-[#EBF6F1] p-4 text-center">
-                        <Recycle className="h-8 w-8 text-[#0B4F3A]" />
-                        <span className="mt-2 text-xs font-bold text-[#0B4F3A]">
+                      <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-lg bg-[#EBF6F1] dark:bg-[#142721] p-4 text-center">
+                        <Recycle className="h-8 w-8 text-[#0B4F3A] dark:text-[#34D399]" />
+                        <span className="mt-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                           {t(projectMeta.shortName)}
                         </span>
                       </div>
                     )}
-                    <p className="mt-2.5 px-1 text-[11px] leading-relaxed text-[#475569]">
+                    <p className="mt-2.5 px-1 text-[11px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                       {t(CH1_UI.prefacePrototypeCaption)}
                     </p>
                   </div>
@@ -874,10 +912,10 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
          ==================================================================== */}
       <div id="ch1-objectives" data-section-anchor className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center rounded-lg bg-[#0B4F3A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+          <span className="eco-accent-btn inline-flex items-center rounded-lg px-2.5 py-1 font-mono text-xs font-bold">
             {chapter1Data.objectives.sectionCode}
           </span>
-          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#ECFDF5]">
             {t(chapter1Data.objectives.title)}
           </h3>
         </div>
@@ -897,7 +935,7 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                     >
                       {obj.code}
                     </span>
-                    <span className="font-mono text-xs font-bold text-[#64748B]">
+                    <span className="font-mono text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
                       0{idx + 1} / 04
                     </span>
                   </div>
@@ -907,10 +945,10 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                     {renderObjectiveIcon(obj.icon)}
                   </span>
                 </div>
-                <h4 className="mt-4 text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">
+                <h4 className="mt-4 text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
                   {t(obj.shortTitle)}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(obj.description)}
                 </p>
               </div>
@@ -924,10 +962,10 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
          ==================================================================== */}
       <div id="ch1-scope" data-section-anchor className="scroll-mt-24 space-y-7">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center rounded-lg bg-[#0B4F3A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+          <span className="eco-accent-btn inline-flex items-center rounded-lg px-2.5 py-1 font-mono text-xs font-bold">
             {chapter1Data.scope.sectionCode}
           </span>
-          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#ECFDF5]">
             {t(chapter1Data.scope.title)}
           </h3>
         </div>
@@ -937,28 +975,31 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
           {chapter1Data.scope.pillars.map((pillar) => (
             <div key={pillar.code} className="eco-card eco-card-interactive p-6">
               <div className="flex items-start gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] text-[#0B4F3A] dark:text-[#34D399]">
                   {renderPillarIcon(pillar.code)}
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-[#EBF6F1] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A]">
+                    <span className="rounded-md bg-[#EBF6F1] dark:bg-[#142721] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                       {pillar.code}
                     </span>
-                    <h4 className="text-base font-extrabold text-[#0F172A]">
+                    <h4 className="text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                       {t(pillar.title)}
                     </h4>
                   </div>
-                  <p className="mt-2 text-sm font-semibold text-[#1E293B] leading-snug">
+                  <p className="mt-2 text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0] leading-snug">
                     {t(pillar.summary)}
                   </p>
                 </div>
               </div>
 
-              <ul className="mt-4 space-y-2 border-t border-[#DDE9E3]/70 pt-3.5">
+              <ul className="mt-4 space-y-2 border-t border-[#DDE9E3]/70 dark:border-[#1F3B32] pt-3.5">
                 {pillar.details.map((detail, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed text-[#475569]">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]" />
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981] dark:bg-[#34D399]" />
                     <span>{t(detail)}</span>
                   </li>
                 ))}
@@ -971,10 +1012,10 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
         <div className="eco-card overflow-hidden p-6 sm:p-7">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h4 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+              <h4 className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                 {t(CH1_UI.roleExplorerTitle)}
               </h4>
-              <p className="mt-1 text-sm text-[#475569]">
+              <p className="mt-1 text-sm text-[#475569] dark:text-[#CBD5E1]">
                 {t(CH1_UI.roleExplorerSubtitle)}
               </p>
             </div>
@@ -1000,14 +1041,16 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                     className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                       isActive
                         ? theme.activeTab
-                        : 'border-[#DDE9E3] bg-[#F7FAF8] text-[#334155] hover:border-[#C2D9CE] hover:bg-white'
+                        : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] text-[#334155] dark:text-[#CBD5E1] hover:border-[#C2D9CE] dark:hover:border-[#34D399] hover:bg-white dark:hover:bg-[#19322A]'
                     }`}
                   >
                     {renderRoleIcon(role.id)}
                     <span>{t(CH1_UI.roleTabShort[role.id])}</span>
                     <span
                       className={`inline-flex items-center justify-center rounded-full px-2 py-0.5 font-mono text-[11px] font-extrabold ${
-                        isActive ? 'bg-white/20 text-white' : 'bg-white text-[#0B4F3A] border border-[#DDE9E3]'
+                        isActive
+                          ? 'bg-black/15 dark:bg-black/25 text-current'
+                          : 'bg-white dark:bg-[#0E1C18] text-[#0B4F3A] dark:text-[#34D399] border border-[#DDE9E3] dark:border-[#1F3B32]'
                       }`}
                     >
                       {role.capabilities.length}
@@ -1024,10 +1067,10 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
             id={`role-panel-${activeRole.id}`}
             role="tabpanel"
             aria-labelledby={`role-tab-${activeRole.id}`}
-            className={`animate-eco-fade-up mt-6 rounded-2xl border bg-[#FCFDFC] p-5 sm:p-6 ${ROLE_THEME[activeRole.id].panelBorder}`}
+            className={`animate-eco-fade-up mt-6 rounded-2xl border bg-[#FCFDFC] dark:bg-[#0A1612] p-5 sm:p-6 ${ROLE_THEME[activeRole.id].panelBorder}`}
           >
             {/* Role Header Bar */}
-            <div className="flex flex-col gap-3 border-b border-[#DDE9E3] pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-b border-[#DDE9E3] dark:border-[#1F3B32] pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border font-bold text-base ${ROLE_THEME[activeRole.id].badge}`}
@@ -1035,17 +1078,23 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                   {activeRole.thaiOrder}
                 </span>
                 <div>
-                  <h5 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                  <h5 className="text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                     {t(activeRole.title)}
                   </h5>
-                  <p className="text-xs sm:text-sm text-[#475569]">{t(activeRole.subtitle)}</p>
+                  <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8]">
+                    {t(activeRole.subtitle)}
+                  </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155]">
-                  <span className="text-[#64748B]">{t(CH1_UI.channelLabel)}:</span>
-                  <span className="font-bold text-[#0F172A]">{t(activeRole.channel)}</span>
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-1.5 text-xs font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                  <span className="text-[#64748B] dark:text-[#94A3B8]">
+                    {t(CH1_UI.channelLabel)}:
+                  </span>
+                  <span className="font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                    {t(activeRole.channel)}
+                  </span>
                 </span>
                 <span
                   className={`inline-flex items-center rounded-lg border px-2.5 py-1.5 font-mono text-xs font-extrabold ${ROLE_THEME[activeRole.id].badge}`}
@@ -1061,14 +1110,16 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                 <div
                   key={`${activeRole.id}-${idx}`}
                   style={{ animationDelay: `${idx * 35}ms` }}
-                  className="animate-eco-fade-up flex items-start gap-3 rounded-xl border border-[#DDE9E3]/90 bg-white p-3.5 transition-colors hover:border-[#10B981]"
+                  className="animate-eco-fade-up flex items-start gap-3 rounded-xl border border-[#DDE9E3]/90 dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3.5 transition-colors hover:border-[#10B981] dark:hover:border-[#34D399]"
                 >
                   <span
                     className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-extrabold ${ROLE_THEME[activeRole.id].checkBg}`}
                   >
                     {idx + 1}
                   </span>
-                  <span className="text-sm leading-relaxed text-[#1E293B]">{t(cap)}</span>
+                  <span className="text-sm leading-relaxed text-[#1E293B] dark:text-[#E2E8F0]">
+                    {t(cap)}
+                  </span>
                 </div>
               ))}
             </div>
@@ -1090,27 +1141,34 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
       <div id="ch1-gantt" data-section-anchor className="scroll-mt-24 space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center rounded-lg bg-[#0B4F3A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+            <span className="eco-accent-btn inline-flex items-center rounded-lg px-2.5 py-1 font-mono text-xs font-bold">
               {chapter1Data.ganttPlan.sectionCode}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-0.5 font-mono text-xs font-bold text-[#0B4F3A]">
+            <span className="eco-accent-pill inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-xs font-bold">
               <Calendar className="h-3.5 w-3.5" />
               {t(chapter1Data.ganttPlan.tableNo)}
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#ECFDF5]">
               {t(chapter1Data.ganttPlan.title)}
             </h3>
           </div>
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#DDE9E3] bg-white px-3 py-1 font-mono text-xs font-bold text-[#0B4F3A]">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-1 font-mono text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
             {leafTaskCount} {t(CH1_UI.ganttTasksShown)}
           </span>
         </div>
 
         {/* Phase Filter Pills */}
-        <div className="no-print flex flex-wrap items-center gap-2" role="group" aria-label={t(CH1_UI.ganttFilterAria)}>
+        <div
+          className="no-print flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label={t(CH1_UI.ganttFilterAria)}
+        >
           {CH1_UI.ganttPhases.map((phase) => {
             const isSelected = selectedPhase === phase.id;
-            const dotClass = phase.id === 0 ? 'bg-[#0B4F3A]' : PHASE_BAR_STYLES[phase.id]?.dot ?? 'bg-[#0B4F3A]';
+            const dotClass =
+              phase.id === 0
+                ? 'bg-[#0B4F3A] dark:bg-[#34D399]'
+                : PHASE_BAR_STYLES[phase.id]?.dot ?? 'bg-[#0B4F3A]';
             return (
               <button
                 key={phase.id}
@@ -1122,12 +1180,12 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                 }}
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-xs'
-                    : 'border-[#DDE9E3] bg-white text-[#475569] hover:border-[#0B4F3A]/50 hover:bg-[#EBF6F1] hover:text-[#0B4F3A]'
+                    ? 'eco-accent-btn border-transparent shadow-xs'
+                    : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] text-[#475569] dark:text-[#CBD5E1] hover:border-[#0B4F3A]/50 dark:hover:border-[#34D399] hover:bg-[#EBF6F1] dark:hover:bg-[#142721] hover:text-[#0B4F3A] dark:hover:text-[#34D399]'
                 }`}
               >
                 <span
-                  className={`h-2 w-2 rounded-full ${isSelected ? 'bg-[#EAB308]' : dotClass}`}
+                  className={`h-2 w-2 rounded-full ${isSelected ? 'bg-[#EAB308] dark:bg-[#052219]' : dotClass}`}
                 />
                 <span>{t(phase.label)}</span>
               </button>
@@ -1137,9 +1195,9 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
 
         {/* Responsive Gantt Chart Card */}
         <div className="eco-card overflow-hidden">
-          <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3] bg-[#F7FAF8] px-4 py-2.5 text-[11px] font-semibold text-[#475569]">
+          <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#0A1612] px-4 py-2.5 text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8]">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#0B4F3A]" />
+              <Clock className="h-3.5 w-3.5 text-[#0B4F3A] dark:text-[#34D399]" />
               {t(CH1_UI.ganttScrollHint)}
             </span>
           </div>
@@ -1147,14 +1205,14 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
           <div className="overflow-x-auto">
             <div className="min-w-[820px]">
               {/* Header Row */}
-              <div className="grid grid-cols-[minmax(280px,1.8fr)_repeat(10,minmax(44px,1fr))_88px] border-b border-[#DDE9E3] bg-[#EBF6F1]/70 text-xs font-extrabold text-[#0B4F3A]">
-                <div className="sticky left-0 z-10 border-r border-[#DDE9E3] bg-[#EBF6F1] px-4 py-3">
+              <div className="grid grid-cols-[minmax(280px,1.8fr)_repeat(10,minmax(44px,1fr))_88px] border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#EBF6F1]/70 dark:bg-[#122922] text-xs font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
+                <div className="sticky left-0 z-10 border-r border-[#DDE9E3] dark:border-[#1F3B32] bg-[#EBF6F1] dark:bg-[#122922] px-4 py-3">
                   {t(CH1_UI.ganttActivityCol)}
                 </div>
                 {chapter1Data.ganttPlan.months.map((m) => (
                   <div
                     key={m.number}
-                    className="flex flex-col items-center justify-center border-r border-[#DDE9E3]/70 px-1 py-2.5 text-center"
+                    className="flex flex-col items-center justify-center border-r border-[#DDE9E3]/70 dark:border-[#1F3B32]/80 px-1 py-2.5 text-center"
                     title={t(m.label)}
                   >
                     <span className="font-mono text-[11px] font-extrabold">{t(m.shortLabel)}</span>
@@ -1166,7 +1224,7 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
               </div>
 
               {/* Gantt Rows */}
-              <div className="divide-y divide-[#DDE9E3]/70">
+              <div className="divide-y divide-[#DDE9E3]/70 dark:divide-[#1F3B32]/80">
                 {filteredGanttRows.map((row, rowIndex) => {
                   const style = PHASE_BAR_STYLES[row.phaseGroup] ?? PHASE_BAR_STYLES[1];
                   const isActiveRow = activeGanttRow?.id === row.id;
@@ -1178,14 +1236,14 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                         key={row.id}
                         className={`grid grid-cols-[minmax(280px,1.8fr)_repeat(10,minmax(44px,1fr))_88px] items-center ${style.soft}`}
                       >
-                        <div className="sticky left-0 z-10 border-r border-[#DDE9E3] bg-[#F2F8F5] px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#0B4F3A]">
+                        <div className="sticky left-0 z-10 border-r border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F2F8F5] dark:bg-[#11241E] px-4 py-2.5 text-xs sm:text-[13px] font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
                           {t(row.title)}
                         </div>
                         <div className="relative col-span-10 grid grid-cols-10 h-full items-center py-2">
                           {Array.from({ length: 10 }).map((_, i) => (
                             <div
                               key={i}
-                              className="h-full border-r border-[#DDE9E3]/40 last:border-r-0"
+                              className="h-full border-r border-[#DDE9E3]/40 dark:border-[#1F3B32]/50 last:border-r-0"
                             />
                           ))}
                           {span && (
@@ -1193,11 +1251,11 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                               style={{
                                 gridColumn: `${span.start} / ${span.end + 1}`,
                               }}
-                              className={`pointer-events-none absolute inset-y-2.5 left-1 right-1 rounded-full border border-dashed ${style.border} bg-white/50`}
+                              className={`pointer-events-none absolute inset-y-2.5 left-1 right-1 rounded-full border border-dashed ${style.border} bg-white/50 dark:bg-white/5`}
                             />
                           )}
                         </div>
-                        <div className="px-2 py-2 text-center font-mono text-[11px] font-bold text-[#0B4F3A]">
+                        <div className="px-2 py-2 text-center font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                           {span ? formatDuration(span.start, span.end) : '—'}
                         </div>
                       </div>
@@ -1219,16 +1277,18 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                       onFocus={() => setActiveGanttRow(row)}
                       onClick={() => setActiveGanttRow(row)}
                       className={`group grid grid-cols-[minmax(280px,1.8fr)_repeat(10,minmax(44px,1fr))_88px] items-center transition-colors cursor-pointer ${
-                        isActiveRow ? 'bg-[#EBF6F1]/55' : 'bg-white hover:bg-[#F7FAF8]'
+                        isActiveRow
+                          ? 'bg-[#EBF6F1]/55 dark:bg-[#142C24]'
+                          : 'bg-white dark:bg-[#0E1C18] hover:bg-[#F7FAF8] dark:hover:bg-[#132620]'
                       }`}
                     >
                       {/* Activity Label */}
                       <div
-                        className={`sticky left-0 z-10 border-r border-[#DDE9E3] px-4 py-2.5 text-xs leading-snug transition-colors ${
+                        className={`sticky left-0 z-10 border-r border-[#DDE9E3] dark:border-[#1F3B32] px-4 py-2.5 text-xs leading-snug transition-colors ${
                           isActiveRow
-                            ? 'bg-[#EBF6F1] font-bold text-[#0B4F3A]'
-                            : 'bg-white group-hover:bg-[#F7FAF8] text-[#1E293B]'
-                        } ${isIndented ? 'pl-7' : 'font-bold text-[#0F172A]'}`}
+                            ? 'bg-[#EBF6F1] dark:bg-[#142C24] font-bold text-[#0B4F3A] dark:text-[#34D399]'
+                            : 'bg-white dark:bg-[#0E1C18] group-hover:bg-[#F7FAF8] dark:group-hover:bg-[#132620] text-[#1E293B] dark:text-[#CBD5E1]'
+                        } ${isIndented ? 'pl-7' : 'font-bold text-[#0F172A] dark:text-[#ECFDF5]'}`}
                       >
                         {t(row.title)}
                       </div>
@@ -1238,7 +1298,7 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                         {Array.from({ length: 10 }).map((_, idx) => (
                           <div
                             key={idx}
-                            className="h-10 border-r border-[#DDE9E3]/50 last:border-r-0"
+                            className="h-10 border-r border-[#DDE9E3]/50 dark:border-[#1F3B32]/60 last:border-r-0"
                           />
                         ))}
 
@@ -1252,7 +1312,9 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                         >
                           <div
                             className={`relative flex h-6 items-center justify-center rounded-full px-2 font-mono text-[10px] font-extrabold shadow-2xs transition-transform duration-200 ${style.bar} ${
-                              isActiveRow ? 'scale-[1.03] ring-2 ring-[#0B4F3A]/30' : 'group-hover:scale-[1.02]'
+                              isActiveRow
+                                ? 'scale-[1.03] ring-2 ring-[#0B4F3A]/30 dark:ring-[#34D399]/50'
+                                : 'group-hover:scale-[1.02]'
                             }`}
                           >
                             <span className="truncate">
@@ -1263,9 +1325,9 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
 
                             {/* Hover Tooltip Bubble (edge-aware so never clipped) */}
                             <div
-                              className={`pointer-events-none invisible absolute z-30 whitespace-nowrap rounded-lg bg-[#0F172A] px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 ${tooltipVertical} ${tooltipHorizontal}`}
+                              className={`pointer-events-none invisible absolute z-30 whitespace-nowrap rounded-lg bg-[#0F172A] dark:bg-[#142721] dark:border dark:border-[#34D399]/40 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100 group-focus:visible group-focus:opacity-100 ${tooltipVertical} ${tooltipHorizontal}`}
                             >
-                              <span className="font-mono text-[#10B981]">{row.code}</span>
+                              <span className="font-mono text-[#34D399]">{row.code}</span>
                               {' • '}
                               {formatMonthSpan(start, end)} ({formatDuration(start, end)})
                             </div>
@@ -1274,7 +1336,7 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                       </div>
 
                       {/* Duration Column */}
-                      <div className="px-2 py-2 text-center font-mono text-[11px] font-semibold text-[#475569]">
+                      <div className="px-2 py-2 text-center font-mono text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8]">
                         {formatDuration(start, end)}
                       </div>
                     </div>
@@ -1285,7 +1347,7 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
           </div>
 
           {/* Pinned Interactive Inspector Bar (accessible on mobile & desktop) */}
-          <div className="border-t border-[#DDE9E3] bg-[#F7FAF8] px-4 py-3 text-xs">
+          <div className="border-t border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#0A1612] px-4 py-3 text-xs">
             {activeGanttRow && activeGanttRow.startMonth && activeGanttRow.endMonth ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -1296,17 +1358,21 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                   >
                     {activeGanttRow.code}
                   </span>
-                  <span className="font-bold text-[#0F172A]">{t(activeGanttRow.title)}</span>
+                  <span className="font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                    {t(activeGanttRow.title)}
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 font-mono font-bold text-[#0B4F3A]">
+                <div className="flex items-center gap-2 font-mono font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   <span>{formatMonthSpan(activeGanttRow.startMonth, activeGanttRow.endMonth)}</span>
-                  <span className="rounded-full bg-[#EBF6F1] px-2.5 py-0.5 text-[11px]">
+                  <span className="rounded-full bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-0.5 text-[11px]">
                     {formatDuration(activeGanttRow.startMonth, activeGanttRow.endMonth)}
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="text-[#64748B]">{t(CH1_UI.ganttSelectedPrompt)}</div>
+              <div className="text-[#64748B] dark:text-[#94A3B8]">
+                {t(CH1_UI.ganttSelectedPrompt)}
+              </div>
             )}
           </div>
         </div>
@@ -1317,10 +1383,10 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
          ==================================================================== */}
       <div id="ch1-outcomes" data-section-anchor className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center rounded-lg bg-[#0B4F3A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+          <span className="eco-accent-btn inline-flex items-center rounded-lg px-2.5 py-1 font-mono text-xs font-bold">
             {chapter1Data.expectedOutcomes.sectionCode}
           </span>
-          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#ECFDF5]">
             {t(chapter1Data.expectedOutcomes.title)}
           </h3>
         </div>
@@ -1333,27 +1399,27 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-lg bg-[#EBF6F1] px-2.5 py-1 font-mono text-xs font-extrabold text-[#0B4F3A]">
+                  <span className="inline-flex items-center rounded-lg bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-1 font-mono text-xs font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
                     {item.code}
                   </span>
                   <span
                     className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                       idx % 2 === 0
-                        ? 'bg-[#0B4F3A] text-white'
-                        : 'bg-[#10B981] text-white'
+                        ? 'eco-accent-btn'
+                        : 'bg-[#10B981] text-white dark:text-[#052219]'
                     }`}
                   >
                     {renderOutcomeIcon(item.icon)}
                   </span>
                 </div>
-                <h4 className="mt-4 text-base font-extrabold text-[#0F172A] leading-snug">
+                <h4 className="mt-4 text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
                   {t(item.title)}
                 </h4>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(item.description)}
                 </p>
               </div>
-              <div className="mt-4 h-1 w-12 rounded-full bg-gradient-to-r from-[#0B4F3A] to-[#10B981]" />
+              <div className="mt-4 h-1 w-12 rounded-full eco-accent-bar" />
             </div>
           ))}
         </div>
@@ -1365,36 +1431,37 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
       <div id="ch1-glossary" data-section-anchor className="scroll-mt-24 space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center rounded-lg bg-[#0B4F3A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+            <span className="eco-accent-btn inline-flex items-center rounded-lg px-2.5 py-1 font-mono text-xs font-bold">
               {chapter1Data.glossary.sectionCode}
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#ECFDF5]">
               {t(chapter1Data.glossary.title)}
             </h3>
           </div>
-          <span className="inline-flex w-fit items-center rounded-full border border-[#DDE9E3] bg-white px-3 py-1 font-mono text-xs font-bold text-[#0B4F3A]">
-            {filteredGlossary.length} / {chapter1Data.glossary.items.length} {t(CH1_UI.glossaryCountLabel)}
+          <span className="inline-flex w-fit items-center rounded-full border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-1 font-mono text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+            {filteredGlossary.length} / {chapter1Data.glossary.items.length}{' '}
+            {t(CH1_UI.glossaryCountLabel)}
           </span>
         </div>
 
         {/* Search & Expand/Collapse Controls */}
         <div className="no-print flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-xl">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B] dark:text-[#94A3B8]" />
             <input
               type="text"
               value={glossaryQuery}
               onChange={(e) => setGlossaryQuery(e.target.value)}
               placeholder={t(CH1_UI.glossarySearchPlaceholder)}
               aria-label={t(CH1_UI.glossarySearchPlaceholder)}
-              className="w-full rounded-xl border border-[#DDE9E3] bg-white py-2.5 pl-10 pr-10 text-sm text-[#0F172A] placeholder:text-[#64748B] shadow-2xs transition-colors focus:border-[#0B4F3A] focus:outline-none"
+              className="w-full rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] py-2.5 pl-10 pr-10 text-sm text-[#0F172A] dark:text-[#ECFDF5] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] shadow-2xs transition-colors focus:border-[#0B4F3A] dark:focus:border-[#34D399] focus:outline-none"
             />
             {glossaryQuery && (
               <button
                 type="button"
                 onClick={() => setGlossaryQuery('')}
                 aria-label={t(CH1_UI.glossaryClear)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] dark:text-[#94A3B8] hover:bg-slate-100 dark:hover:bg-[#142721] hover:text-[#0F172A] dark:hover:text-[#ECFDF5] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1405,14 +1472,14 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
             <button
               type="button"
               onClick={() => handleExpandAllGlossary(true)}
-              className="rounded-lg border border-[#DDE9E3] bg-white px-3 py-2 text-xs font-bold text-[#0B4F3A] transition-colors hover:bg-[#EBF6F1] cursor-pointer"
+              className="rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:bg-[#EBF6F1] dark:hover:bg-[#142721] cursor-pointer"
             >
               {t(CH1_UI.glossaryExpandAll)}
             </button>
             <button
               type="button"
               onClick={() => handleExpandAllGlossary(false)}
-              className="rounded-lg border border-[#DDE9E3] bg-white px-3 py-2 text-xs font-bold text-[#475569] transition-colors hover:bg-slate-100 cursor-pointer"
+              className="rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3 py-2 text-xs font-bold text-[#475569] dark:text-[#CBD5E1] transition-colors hover:bg-slate-100 dark:hover:bg-[#142721] cursor-pointer"
             >
               {t(CH1_UI.glossaryCollapseAll)}
             </button>
@@ -1423,13 +1490,13 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
         {filteredGlossary.length === 0 ? (
           <div className="eco-card flex flex-col items-center justify-center p-10 text-center">
             <Search className="h-8 w-8 text-[#94A3B8]" />
-            <p className="mt-3 text-sm font-bold text-[#0F172A]">
+            <p className="mt-3 text-sm font-bold text-[#0F172A] dark:text-[#ECFDF5]">
               {t(CH1_UI.glossaryEmptyTitle)}
             </p>
             <button
               type="button"
               onClick={() => setGlossaryQuery('')}
-              className="mt-4 rounded-lg bg-[#0B4F3A] px-4 py-2 text-xs font-bold text-white hover:bg-[#083D2D]"
+              className="eco-accent-btn mt-4 rounded-lg px-4 py-2 text-xs font-bold cursor-pointer"
             >
               {t(CH1_UI.glossaryClear)}
             </button>
@@ -1452,29 +1519,33 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                     type="button"
                     onClick={() => handleToggleGlossary(item.id)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-start justify-between gap-3 p-5 text-left transition-colors hover:bg-[#F7FAF8] cursor-pointer"
+                    className="flex w-full items-start justify-between gap-3 p-5 text-left transition-colors hover:bg-[#F7FAF8] dark:hover:bg-[#142721] cursor-pointer"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-[#0B4F3A] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                        <span className="eco-accent-btn rounded-md px-2 py-0.5 font-mono text-[11px] font-bold">
                           {item.code}
                         </span>
-                        <span className="rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-0.5 text-[11px] font-bold text-[#0B4F3A]">
+                        <span className="eco-accent-pill rounded-full border px-2.5 py-0.5 text-[11px] font-bold">
                           {t(item.shortTag)}
                         </span>
                       </div>
-                      <h4 className="mt-2.5 text-base font-extrabold text-[#0F172A] leading-snug">
+                      <h4 className="mt-2.5 text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
                         {t(item.term)}
                       </h4>
                     </div>
-                    <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DDE9E3] bg-white text-[#475569]">
-                      {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] text-[#475569] dark:text-[#CBD5E1]">
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4" />
+                      )}
                     </span>
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-[#DDE9E3]/80 bg-[#FCFDFC] px-5 pb-4 pt-3.5">
-                      <p className="text-sm leading-relaxed text-[#475569]">
+                    <div className="border-t border-[#DDE9E3]/80 dark:border-[#1F3B32] bg-[#FCFDFC] dark:bg-[#0A1612] px-5 pb-4 pt-3.5">
+                      <p className="text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                         {t(item.definition)}
                       </p>
 
@@ -1487,12 +1558,14 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                               `${item.code} ${t(item.term)}: ${t(item.definition)}`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#475569] transition-colors hover:border-[#0B4F3A] hover:text-[#0B4F3A] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] px-2.5 py-1 text-[11px] font-semibold text-[#475569] dark:text-[#CBD5E1] transition-colors hover:border-[#0B4F3A] dark:hover:border-[#34D399] hover:text-[#0B4F3A] dark:hover:text-[#34D399] cursor-pointer"
                         >
                           {copiedGlossaryKey === defCopyKey ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                              <span className="text-[#0B4F3A]">{t(CH1_UI.glossaryCopied)}</span>
+                              <Check className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
+                              <span className="text-[#0B4F3A] dark:text-[#34D399]">
+                                {t(CH1_UI.glossaryCopied)}
+                              </span>
                             </>
                           ) : (
                             <>
@@ -1505,12 +1578,14 @@ export const Chapter1Section: React.FC<Chapter1SectionProps> = ({ onOpenLightbox
                         <button
                           type="button"
                           onClick={() => handleCopyGlossary(linkCopyKey, '', item.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#475569] transition-colors hover:border-[#0B4F3A] hover:text-[#0B4F3A] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#142721] px-2.5 py-1 text-[11px] font-semibold text-[#475569] dark:text-[#CBD5E1] transition-colors hover:border-[#0B4F3A] dark:hover:border-[#34D399] hover:text-[#0B4F3A] dark:hover:text-[#34D399] cursor-pointer"
                         >
                           {copiedGlossaryKey === linkCopyKey ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                              <span className="text-[#0B4F3A]">{t(CH1_UI.glossaryCopied)}</span>
+                              <Check className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
+                              <span className="text-[#0B4F3A] dark:text-[#34D399]">
+                                {t(CH1_UI.glossaryCopied)}
+                              </span>
                             </>
                           ) : (
                             <>

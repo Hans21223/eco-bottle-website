@@ -194,8 +194,8 @@ export const LineOaSim: React.FC<LineOaSimProps> = ({
     <div
       className={`eco-card overflow-hidden transition-all duration-300 ${
         highlighted
-          ? 'ring-2 ring-[#06C755] ring-offset-2 ring-offset-[#F7FAF8]'
-          : 'border-[#DDE9E3]'
+          ? 'ring-2 ring-[#06C755] ring-offset-2 ring-offset-[#F7FAF8] dark:ring-offset-[#07120F]'
+          : 'border-[#DDE9E3] dark:border-[#1F3B32]'
       }`}
     >
       {/* Panel Header */}
@@ -250,8 +250,8 @@ export const LineOaSim: React.FC<LineOaSimProps> = ({
       </div>
 
       {/* Smartphone Mockup Container */}
-      <div className="p-3.5 sm:p-4 bg-gradient-to-b from-[#E8FAEE]/50 to-[#F8FAFC]">
-        <div className="relative mx-auto max-w-[430px] overflow-hidden rounded-[1.75rem] border-[6px] border-[#111827] bg-[#181B20] shadow-xl">
+      <div className="p-3.5 sm:p-4 bg-gradient-to-b from-[#E8FAEE]/50 to-[#F8FAFC] dark:from-[#081F15]/60 dark:to-[#0A1612]">
+        <div className="relative mx-auto max-w-[430px] overflow-hidden rounded-[1.75rem] border-[6px] border-[#111827] dark:border-[#2E5649] bg-[#181B20] shadow-xl">
           {/* LINE App Header Bar (Matches Fig. 3.37) */}
           <div className="flex items-center justify-between border-b border-white/10 bg-[#14171C] px-3.5 py-2.5 text-white">
             <div className="flex items-center gap-2">

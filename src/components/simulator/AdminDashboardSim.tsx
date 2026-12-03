@@ -32,6 +32,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useSettings } from '../../context/SettingsContext';
 import { SIM_TEXT } from './simI18n';
 import {
   AdminRole,
@@ -68,8 +69,10 @@ export interface AdminDashboardSimProps {
   onRemoteResetBin: () => void;
 }
 
-const PIE_COLORS = ['#2563EB', '#9333EA'];
-const BAR_COLORS = ['#0B4F3A', '#10B981', '#059669', '#0D9488', '#0284C7'];
+const PIE_COLORS_LIGHT = ['#2563EB', '#9333EA'];
+const PIE_COLORS_DARK = ['#38BDF8', '#C084FC'];
+const BAR_COLORS_LIGHT = ['#0B4F3A', '#10B981', '#059669', '#0D9488', '#0284C7'];
+const BAR_COLORS_DARK = ['#34D399', '#10B981', '#2DD4BF', '#38BDF8', '#818CF8'];
 
 export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
   role,
@@ -93,6 +96,20 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
   onRemoteResetBin,
 }) => {
   const { lang, t } = useLanguage();
+  const { resolvedTheme } = useSettings();
+  const isDark = resolvedTheme === 'dark';
+  const pieColors = isDark ? PIE_COLORS_DARK : PIE_COLORS_LIGHT;
+  const barColors = isDark ? BAR_COLORS_DARK : BAR_COLORS_LIGHT;
+  const tooltipStyle = useMemo(
+    () => ({
+      backgroundColor: isDark ? '#0E1C18' : '#FFFFFF',
+      borderColor: isDark ? '#1F3B32' : '#DDE9E3',
+      borderRadius: '0.75rem',
+      color: isDark ? '#ECFDF5' : '#0F172A',
+      fontSize: '12px',
+    }),
+    [isDark]
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [newKeyRole, setNewKeyRole] = useState<AdminRole>('Moderator');
   const [verifyInput, setVerifyInput] = useState('');
@@ -280,31 +297,31 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
     <div
       className={`eco-card overflow-hidden transition-all duration-300 ${
         highlighted
-          ? 'ring-2 ring-[#0B4F3A] ring-offset-2 ring-offset-[#F7FAF8]'
-          : 'border-[#DDE9E3]'
+          ? 'ring-2 ring-[#0B4F3A] dark:ring-[#34D399] ring-offset-2 ring-offset-[#F7FAF8] dark:ring-offset-[#07120F]'
+          : 'border-[#DDE9E3] dark:border-[#1F3B32]'
       }`}
     >
       {/* Top Bar matching Figs 3.32 & 3.39 */}
-      <div className="border-b border-[#DDE9E3] bg-white px-4 py-3.5 sm:px-5">
+      <div className="border-b border-[#DDE9E3] bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] px-4 py-3.5 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF6F1] text-[#0B4F3A]">
-              <Recycle className="h-5 w-5 text-[#10B981]" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EBF6F1] text-[#0B4F3A] dark:bg-[#142721] dark:text-[#34D399]">
+              <Recycle className="h-5 w-5 text-[#10B981] dark:text-[#34D399]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded bg-[#0B4F3A] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white">
+                <span className="rounded bg-[#0B4F3A] dark:bg-[#10B981] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white dark:text-[#052219]">
                   PANEL 3 • WEB ADMIN
                 </span>
-                <span className="text-[11px] font-semibold text-[#64748B]">
+                <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                   {t(SIM_TEXT.admin.greeting)}{' '}
-                  <strong className={isAdmin ? 'text-blue-600' : 'text-amber-600'}>
+                  <strong className={isAdmin ? 'text-blue-600 dark:text-sky-400' : 'text-amber-600 dark:text-amber-400'}>
                     {role}
                   </strong>{' '}
                   ({isAdmin ? 'STF-003' : 'STF-002'})
                 </span>
               </div>
-              <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+              <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                 {t(SIM_TEXT.admin.panelTitle)}
               </h3>
             </div>
@@ -312,17 +329,17 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
 
           {/* Live RBAC Role Switcher */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold text-[#475569]">
+            <span className="text-[11px] font-bold text-[#475569] dark:text-[#94A3B8]">
               {t(SIM_TEXT.admin.roleSwitchLabel)}
             </span>
-            <div className="inline-flex rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-0.5">
+            <div className="inline-flex rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] dark:border-[#1F3B32] dark:bg-[#0A1612] p-0.5">
               <button
                 type="button"
                 onClick={() => onChangeRole('Admin')}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                   isAdmin
-                    ? 'bg-[#0B4F3A] text-white shadow-sm'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-[#0B4F3A] text-white shadow-sm dark:bg-[#10B981] dark:text-[#052219]'
+                    : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#ECFDF5]'
                 }`}
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
@@ -333,8 +350,8 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                 onClick={() => onChangeRole('Moderator')}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                   !isAdmin
-                    ? 'bg-amber-500 text-slate-950 shadow-sm'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-amber-500 text-slate-950 shadow-sm dark:bg-amber-400 dark:text-slate-950'
+                    : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#ECFDF5]'
                 }`}
               >
                 <Shield className="h-3.5 w-3.5" />
@@ -345,15 +362,15 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
         </div>
 
         {/* Sub-Tabs Navigation */}
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-[#1F3B32] pt-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => onChangeTab('dashboard')}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
                 activeTab === 'dashboard'
-                  ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A]'
-                  : 'border-transparent bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A] dark:border-[#34D399]/60 dark:bg-[#142721] dark:text-[#6EE7B7]'
+                  : 'border-transparent bg-slate-50 text-slate-600 hover:bg-slate-100 dark:bg-[#142721]/60 dark:text-[#94A3B8] dark:hover:bg-[#142721] dark:hover:text-[#ECFDF5]'
               }`}
             >
               <BarChart3 className="h-3.5 w-3.5" />
@@ -365,13 +382,13 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
               onClick={() => onChangeTab('users')}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
                 activeTab === 'users'
-                  ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A]'
-                  : 'border-transparent bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A] dark:border-[#34D399]/60 dark:bg-[#142721] dark:text-[#6EE7B7]'
+                  : 'border-transparent bg-slate-50 text-slate-600 hover:bg-slate-100 dark:bg-[#142721]/60 dark:text-[#94A3B8] dark:hover:bg-[#142721] dark:hover:text-[#ECFDF5]'
               }`}
             >
               <Users className="h-3.5 w-3.5" />
               <span>{t(SIM_TEXT.admin.tabUsers)}</span>
-              <span className="rounded-full bg-white px-1.5 py-0.2 font-mono text-[10px] text-[#0B4F3A]">
+              <span className="rounded-full bg-white dark:bg-[#0A1612] px-1.5 py-0.2 font-mono text-[10px] text-[#0B4F3A] dark:text-[#34D399]">
                 {users.length}
               </span>
             </button>
@@ -381,12 +398,12 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
               onClick={() => onChangeTab('admin-system')}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
                 activeTab === 'admin-system'
-                  ? 'border-amber-500 bg-amber-50 text-amber-900'
-                  : 'border-transparent bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  ? 'border-amber-500 bg-amber-50 text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/15 dark:text-amber-200'
+                  : 'border-transparent bg-slate-50 text-slate-600 hover:bg-slate-100 dark:bg-[#142721]/60 dark:text-[#94A3B8] dark:hover:bg-[#142721] dark:hover:text-[#ECFDF5]'
               }`}
             >
               {isAdmin ? (
-                <KeyRound className="h-3.5 w-3.5 text-amber-600" />
+                <KeyRound className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
               ) : (
                 <Lock className="h-3.5 w-3.5 text-slate-400" />
               )}
@@ -398,7 +415,7 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200 dark:hover:bg-emerald-500/25"
             >
               <Download className="h-3.5 w-3.5" />
               <span>{t(SIM_TEXT.admin.exportCsv)}</span>
@@ -406,7 +423,7 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
             <button
               type="button"
               onClick={handlePrintPdfReport}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-800 transition hover:bg-rose-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-800 transition hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200 dark:hover:bg-rose-500/25"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>{t(SIM_TEXT.admin.printPdf)}</span>
@@ -415,15 +432,15 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
         </div>
 
         {toastMsg && (
-          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 dark:border-emerald-500/40 dark:bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-200">
+            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{toastMsg}</span>
           </div>
         )}
       </div>
 
       {/* Main Content Area */}
-      <div className="bg-[#F8FAFC] p-4 sm:p-5">
+      <div className="bg-[#F8FAFC] dark:bg-[#0A1612] p-4 sm:p-5">
         {/* ============================================================
             SUB-TAB 1: DASHBOARD ANALYTICS
            ============================================================ */}
@@ -435,52 +452,52 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                 compact ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-4'
               }`}
             >
-              <div className="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-white p-3.5 shadow-xs">
-                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+              <div className="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-white dark:border-[#1F3B32] dark:border-l-sky-400 dark:bg-[#0E1C18] p-3.5 shadow-xs">
+                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-[#94A3B8]">
                   <span>{t(SIM_TEXT.admin.kpiCitizens)}</span>
-                  <Users className="h-4 w-4 text-blue-500" />
+                  <Users className="h-4 w-4 text-blue-500 dark:text-sky-400" />
                 </div>
-                <div className="mt-1.5 font-mono text-2xl font-black text-blue-600">
+                <div className="mt-1.5 font-mono text-2xl font-black text-blue-600 dark:text-sky-400">
                   {users.length}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 border-l-4 border-l-purple-600 bg-white p-3.5 shadow-xs">
-                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+              <div className="rounded-xl border border-slate-200 border-l-4 border-l-purple-600 bg-white dark:border-[#1F3B32] dark:border-l-purple-400 dark:bg-[#0E1C18] p-3.5 shadow-xs">
+                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-[#94A3B8]">
                   <span>{t(SIM_TEXT.admin.kpiShops)}</span>
-                  <Store className="h-4 w-4 text-purple-500" />
+                  <Store className="h-4 w-4 text-purple-500 dark:text-purple-400" />
                 </div>
-                <div className="mt-1.5 font-mono text-2xl font-black text-purple-600">
+                <div className="mt-1.5 font-mono text-2xl font-black text-purple-600 dark:text-purple-400">
                   {shops.length}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 border-l-4 border-l-amber-500 bg-white p-3.5 shadow-xs">
-                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+              <div className="rounded-xl border border-slate-200 border-l-4 border-l-amber-500 bg-white dark:border-[#1F3B32] dark:border-l-amber-400 dark:bg-[#0E1C18] p-3.5 shadow-xs">
+                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-[#94A3B8]">
                   <span>{t(SIM_TEXT.admin.kpiPoints)}</span>
-                  <Activity className="h-4 w-4 text-amber-500" />
+                  <Activity className="h-4 w-4 text-amber-500 dark:text-amber-400" />
                 </div>
-                <div className="mt-1.5 font-mono text-2xl font-black text-amber-500">
+                <div className="mt-1.5 font-mono text-2xl font-black text-amber-500 dark:text-amber-400">
                   {totalPoints}
                 </div>
               </div>
 
               <div
-                className={`rounded-xl border border-slate-200 border-l-4 bg-white p-3.5 shadow-xs ${
+                className={`rounded-xl border border-slate-200 border-l-4 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] p-3.5 shadow-xs ${
                   binState === 'FULL'
-                    ? 'border-l-red-600'
+                    ? 'border-l-red-600 dark:border-l-rose-500'
                     : capacityPct >= 90
-                      ? 'border-l-amber-500'
-                      : 'border-l-emerald-500'
+                      ? 'border-l-amber-500 dark:border-l-amber-400'
+                      : 'border-l-emerald-500 dark:border-l-emerald-400'
                 }`}
               >
-                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-[#94A3B8]">
                   <span>{t(SIM_TEXT.admin.kpiCapacity)}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 font-mono text-[9px] font-black ${
                       binState === 'FULL'
-                        ? 'bg-red-100 text-red-700'
-                        : 'bg-emerald-100 text-emerald-700'
+                        ? 'bg-red-100 text-red-700 dark:bg-rose-500/20 dark:text-rose-300'
+                        : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
                     }`}
                   >
                     {binState}
@@ -489,12 +506,14 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                 <div className="mt-1.5 flex items-baseline gap-1.5">
                   <span
                     className={`font-mono text-2xl font-black ${
-                      binState === 'FULL' ? 'text-red-600' : 'text-[#0B4F3A]'
+                      binState === 'FULL'
+                        ? 'text-red-600 dark:text-rose-400'
+                        : 'text-[#0B4F3A] dark:text-[#34D399]'
                     }`}
                   >
                     {capacityPct}%
                   </span>
-                  <span className="font-mono text-xs font-bold text-slate-400">
+                  <span className="font-mono text-xs font-bold text-slate-400 dark:text-[#94A3B8]">
                     ({binCount}/{MAX_BIN_CAPACITY})
                   </span>
                 </div>
@@ -505,11 +524,11 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
             <div className={`grid gap-4 ${compact ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
               {/* Doughnut Chart: Citizens vs Partner Shops */}
               <div
-                className={`rounded-xl border border-slate-200 bg-white p-4 shadow-xs ${
+                className={`rounded-xl border border-slate-200 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] p-4 shadow-xs ${
                   compact ? '' : 'lg:col-span-5'
                 }`}
               >
-                <h4 className="text-xs font-extrabold text-[#0F172A] mb-2">
+                <h4 className="text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5] mb-2">
                   {t(SIM_TEXT.admin.chartRoleRatio)}
                 </h4>
                 <div className="h-[210px] w-full">
@@ -524,27 +543,31 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                         innerRadius={52}
                         outerRadius={78}
                         paddingAngle={3}
+                        stroke={isDark ? '#0E1C18' : '#FFFFFF'}
                       >
                         {roleRatioData.map((entry, idx) => (
                           <Cell
                             key={entry.name}
-                            fill={PIE_COLORS[idx % PIE_COLORS.length]}
+                            fill={pieColors[idx % pieColors.length]}
                           />
                         ))}
                       </Pie>
-                      <Tooltip />
+                      <Tooltip
+                        contentStyle={tooltipStyle}
+                        itemStyle={{ color: isDark ? '#ECFDF5' : '#0F172A' }}
+                      />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
                 <div className="mt-1 flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
-                  <span className="flex items-center gap-1.5 text-slate-700">
-                    <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+                  <span className="flex items-center gap-1.5 text-slate-700 dark:text-[#CBD5E1]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-blue-600 dark:bg-sky-400" />
                     <span>
                       {t(SIM_TEXT.admin.citizenLegend)} ({citizenPct}%)
                     </span>
                   </span>
-                  <span className="flex items-center gap-1.5 text-slate-700">
-                    <span className="h-2.5 w-2.5 rounded-full bg-purple-600" />
+                  <span className="flex items-center gap-1.5 text-slate-700 dark:text-[#CBD5E1]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-purple-600 dark:bg-purple-400" />
                     <span>
                       {t(SIM_TEXT.admin.shopLegend)} ({shopPct}%)
                     </span>
@@ -554,15 +577,15 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
 
               {/* Bar Chart: Top 5 Community Recyclers */}
               <div
-                className={`rounded-xl border border-slate-200 bg-white p-4 shadow-xs ${
+                className={`rounded-xl border border-slate-200 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] p-4 shadow-xs ${
                   compact ? '' : 'lg:col-span-7'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-xs font-extrabold text-[#0F172A]">
+                  <h4 className="text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                     {t(SIM_TEXT.admin.chartTopRecyclers)}
                   </h4>
-                  <span className="rounded-full bg-[#EBF6F1] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A]">
+                  <span className="rounded-full bg-[#EBF6F1] dark:bg-[#142721] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                     LIVE SYNC
                   </span>
                 </div>
@@ -572,24 +595,31 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                       data={topRecyclersChartData}
                       margin={{ top: 10, right: 12, left: -12, bottom: 4 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                      <CartesianGrid
+                        strokeDasharray="3 3"
+                        stroke={isDark ? '#1F3B32' : '#E2E8F0'}
+                      />
                       <XAxis
                         dataKey="phone"
-                        tick={{ fontSize: 11, fill: '#475569' }}
-                        axisLine={{ stroke: '#CBD5E1' }}
+                        tick={{ fontSize: 11, fill: isDark ? '#94A3B8' : '#475569' }}
+                        axisLine={{ stroke: isDark ? '#2E5649' : '#CBD5E1' }}
                       />
                       <YAxis
-                        tick={{ fontSize: 11, fill: '#475569' }}
-                        axisLine={{ stroke: '#CBD5E1' }}
+                        tick={{ fontSize: 11, fill: isDark ? '#94A3B8' : '#475569' }}
+                        axisLine={{ stroke: isDark ? '#2E5649' : '#CBD5E1' }}
                       />
                       <Tooltip
+                        contentStyle={tooltipStyle}
+                        itemStyle={{ color: isDark ? '#ECFDF5' : '#0F172A' }}
+                        labelStyle={{ color: isDark ? '#34D399' : '#0B4F3A', fontWeight: 700 }}
+                        cursor={{ fill: isDark ? 'rgba(52, 211, 153, 0.08)' : 'rgba(11, 79, 58, 0.05)' }}
                         formatter={(value) => [`${String(value)} pt`, t(SIM_TEXT.admin.colPoints)]}
                       />
                       <Bar dataKey="points" radius={[6, 6, 0, 0]} maxBarSize={44}>
                         {topRecyclersChartData.map((entry, idx) => (
                           <Cell
                             key={entry.fullPhone}
-                            fill={BAR_COLORS[idx % BAR_COLORS.length]}
+                            fill={barColors[idx % barColors.length]}
                           />
                         ))}
                       </Bar>
@@ -607,8 +637,8 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
         {activeTab === 'users' && (
           <div className="space-y-3">
             {!isAdmin && (
-              <div className="flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+              <div className="flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/15 px-3.5 py-2.5 text-xs font-semibold text-amber-900 dark:text-amber-200">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                 <span>{t(SIM_TEXT.admin.modBanner)}</span>
               </div>
             )}
@@ -620,14 +650,14 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t(SIM_TEXT.admin.searchPlaceholder)}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-[#0F172A] outline-none focus:border-[#10B981]"
+                className="w-full rounded-xl border border-slate-200 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] py-2 pl-9 pr-3 text-xs text-[#0F172A] dark:text-[#ECFDF5] dark:placeholder:text-[#64748B] outline-none focus:border-[#10B981]"
               />
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] shadow-xs">
               <table className="w-full min-w-[640px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="bg-[#1E293B] text-white">
+                  <tr className="bg-[#1E293B] text-white dark:bg-[#142721] dark:text-[#ECFDF5]">
                     <th className="px-3.5 py-2.5 font-bold">{t(SIM_TEXT.admin.colPhone)}</th>
                     <th className="px-3 py-2.5 font-bold">{t(SIM_TEXT.admin.colPoints)}</th>
                     <th className="px-3 py-2.5 font-bold">{t(SIM_TEXT.admin.colBottles)}</th>
@@ -641,23 +671,26 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-[#1F3B32]">
                   {filteredUsers.map((u) => (
-                    <tr key={u.phone} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="px-3.5 py-2.5 font-mono font-bold text-[#0F172A]">
+                    <tr
+                      key={u.phone}
+                      className="hover:bg-slate-50/80 dark:hover:bg-[#142721]/70 transition-colors"
+                    >
+                      <td className="px-3.5 py-2.5 font-mono font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                         {u.phone}
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className="inline-flex min-w-[2.4rem] justify-center rounded-md bg-blue-600 px-2 py-0.5 font-mono text-[11px] font-extrabold text-white">
+                        <span className="inline-flex min-w-[2.4rem] justify-center rounded-md bg-blue-600 dark:bg-sky-500 px-2 py-0.5 font-mono text-[11px] font-extrabold text-white dark:text-slate-950">
                           {u.points}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-slate-600">{u.bottles}</td>
-                      <td className="px-3 py-2.5 font-mono text-[11px] text-slate-500">
+                      <td className="px-3 py-2.5 font-mono text-slate-600 dark:text-[#CBD5E1]">{u.bottles}</td>
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">
                         {u.lastActive}
                       </td>
                       <td
-                        className="px-3 py-2.5 font-mono text-[11px] text-slate-500 max-w-[160px] truncate"
+                        className="px-3 py-2.5 font-mono text-[11px] text-slate-500 dark:text-[#94A3B8] max-w-[160px] truncate"
                         title={u.lineId}
                       >
                         {u.lineId}
@@ -667,14 +700,14 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                           <button
                             type="button"
                             onClick={() => onAdjustPoints(u.phone, 1)}
-                            className="rounded border border-emerald-400 bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700 hover:bg-emerald-100"
+                            className="rounded border border-emerald-400 bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
                           >
                             +1
                           </button>
                           <button
                             type="button"
                             onClick={() => onAdjustPoints(u.phone, 10)}
-                            className="rounded border border-teal-500 bg-teal-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-teal-800 hover:bg-teal-100"
+                            className="rounded border border-teal-500 bg-teal-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-teal-800 hover:bg-teal-100 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-300 dark:hover:bg-teal-500/25"
                           >
                             +10
                           </button>
@@ -682,7 +715,7 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                             type="button"
                             onClick={() => onAdjustPoints(u.phone, -1)}
                             disabled={u.points <= 0}
-                            className="rounded border border-amber-400 bg-amber-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-amber-700 hover:bg-amber-100 disabled:opacity-40"
+                            className="rounded border border-amber-400 bg-amber-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-amber-700 hover:bg-amber-100 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25 disabled:opacity-40"
                           >
                             -1
                           </button>
@@ -693,14 +726,14 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                           <button
                             type="button"
                             onClick={() => onDeleteUser(u.phone)}
-                            className="inline-flex items-center gap-1 rounded-md border border-rose-300 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 transition hover:bg-rose-100"
+                            className="inline-flex items-center gap-1 rounded-md border border-rose-300 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25"
                           >
                             <Trash2 className="h-3 w-3" />
                             <span>{t(SIM_TEXT.admin.deleteBtn)}</span>
                           </button>
                         ) : (
                           <span
-                            className="inline-flex cursor-not-allowed items-center gap-1 rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-400"
+                            className="inline-flex cursor-not-allowed items-center gap-1 rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-400 dark:border-[#1F3B32] dark:bg-[#142721] dark:text-[#64748B]"
                             title={t(SIM_TEXT.admin.modBanner)}
                           >
                             <Ban className="h-3 w-3 text-rose-400" />
@@ -722,20 +755,20 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
         {activeTab === 'admin-system' && (
           <div>
             {!isAdmin ? (
-              <div className="mx-auto max-w-lg rounded-2xl border border-amber-200 bg-white p-6 text-center shadow-xs space-y-3">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+              <div className="mx-auto max-w-lg rounded-2xl border border-amber-200 bg-white dark:border-amber-500/35 dark:bg-[#0E1C18] p-6 text-center shadow-xs space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
                   <Lock className="h-6 w-6" />
                 </div>
-                <h4 className="text-base font-extrabold text-[#0F172A]">
+                <h4 className="text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(SIM_TEXT.admin.restrictedTitle)}
                 </h4>
-                <p className="text-xs leading-relaxed text-[#475569]">
+                <p className="text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(SIM_TEXT.admin.restrictedDesc)}
                 </p>
                 <button
                   type="button"
                   onClick={() => onChangeRole('Admin')}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B4F3A] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#083D2D]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B4F3A] dark:bg-[#10B981] px-4 py-2 text-xs font-extrabold text-white dark:text-[#052219] transition hover:bg-[#083D2D] dark:hover:bg-[#34D399]"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <span>{t(SIM_TEXT.admin.switchToAdminBtn)}</span>
@@ -747,10 +780,10 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
               >
                 {/* Left: Invite Key Generator + Verifier (Fig 3.43) */}
                 <div className={compact ? 'space-y-4' : 'lg:col-span-6 space-y-4'}>
-                  <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
+                  <div className="rounded-xl border border-slate-200 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] p-4 shadow-xs space-y-3">
                     <div className="flex items-center gap-2">
-                      <KeyRound className="h-4 w-4 text-amber-500" />
-                      <h4 className="text-xs font-extrabold text-[#0F172A]">
+                      <KeyRound className="h-4 w-4 text-amber-500 dark:text-amber-400" />
+                      <h4 className="text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                         {t(SIM_TEXT.admin.inviteKeyTitle)}
                       </h4>
                     </div>
@@ -759,7 +792,7 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                       <select
                         value={newKeyRole}
                         onChange={(e) => setNewKeyRole(e.target.value as AdminRole)}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#0F172A]"
+                        className="rounded-lg border border-slate-200 bg-slate-50 dark:border-[#2E5649] dark:bg-[#0A1612] px-3 py-1.5 text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]"
                       >
                         <option value="Moderator">Moderator</option>
                         <option value="Admin">Admin</option>
@@ -774,7 +807,7 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                       </button>
                     </div>
 
-                    <div className="divide-y divide-slate-100 rounded-lg border border-slate-100 max-h-40 overflow-y-auto">
+                    <div className="divide-y divide-slate-100 dark:divide-[#1F3B32] rounded-lg border border-slate-100 dark:border-[#1F3B32] max-h-40 overflow-y-auto">
                       {inviteKeys.map((ik) => (
                         <div
                           key={ik.key}
@@ -784,19 +817,19 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                             <button
                               type="button"
                               onClick={() => setVerifyInput(ik.key)}
-                              className="font-mono font-extrabold text-[#0B4F3A] hover:underline"
+                              className="font-mono font-extrabold text-[#0B4F3A] dark:text-[#34D399] hover:underline"
                             >
                               {ik.key}
                             </button>
-                            <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                            <span className="ml-2 rounded bg-slate-100 dark:bg-[#142721] px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-[#CBD5E1]">
                               {ik.role}
                             </span>
                           </div>
                           <span
                             className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                               ik.status === 'ACTIVE'
-                                ? 'bg-emerald-100 text-emerald-700'
-                                : 'bg-slate-200 text-slate-600'
+                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                                : 'bg-slate-200 text-slate-600 dark:bg-[#142721] dark:text-[#94A3B8]'
                             }`}
                           >
                             {ik.status}
@@ -808,9 +841,9 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                     {/* Verify Invite Key tester (Fig 3.43) */}
                     <form
                       onSubmit={handleVerifyKeySubmit}
-                      className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 space-y-2"
+                      className="rounded-xl border border-amber-200 bg-amber-50/50 dark:border-amber-500/35 dark:bg-amber-500/10 p-3 space-y-2"
                     >
-                      <div className="text-[11px] font-extrabold text-amber-900">
+                      <div className="text-[11px] font-extrabold text-amber-900 dark:text-amber-200">
                         {t(SIM_TEXT.admin.verifyKeyTitle)}
                       </div>
                       <div className="flex gap-2">
@@ -819,7 +852,7 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                           value={verifyInput}
                           onChange={(e) => setVerifyInput(e.target.value.toUpperCase())}
                           placeholder="ECO-XXXXX"
-                          className="flex-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-[#0F172A] outline-none focus:border-amber-500"
+                          className="flex-1 rounded-lg border border-amber-300 bg-white dark:border-amber-500/40 dark:bg-[#0A1612] px-2.5 py-1.5 font-mono text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5] outline-none focus:border-amber-500"
                         />
                         <button
                           type="submit"
@@ -831,7 +864,9 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                       {verifyFeedback && (
                         <div
                           className={`text-[11px] font-bold ${
-                            verifyFeedback.ok ? 'text-emerald-700' : 'text-rose-700'
+                            verifyFeedback.ok
+                              ? 'text-emerald-700 dark:text-emerald-300'
+                              : 'text-rose-700 dark:text-rose-300'
                           }`}
                         >
                           {verifyFeedback.text}
@@ -843,23 +878,23 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
 
                 {/* Right: Remote Bin Control + Coupon Audit & Event Log */}
                 <div className={compact ? 'space-y-4' : 'lg:col-span-6 space-y-4'}>
-                  <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
+                  <div className="rounded-xl border border-slate-200 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] p-4 shadow-xs space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-extrabold text-[#0F172A]">
+                      <h4 className="text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                         {t(SIM_TEXT.admin.remoteBinTitle)}
                       </h4>
                       <span
                         className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-black ${
                           binState === 'FULL'
-                            ? 'bg-red-100 text-red-700'
-                            : 'bg-emerald-100 text-emerald-700'
+                            ? 'bg-red-100 text-red-700 dark:bg-rose-500/20 dark:text-rose-300'
+                            : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
                         }`}
                       >
                         {binCount}/{MAX_BIN_CAPACITY} ({binState})
                       </span>
                     </div>
 
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#07120F]">
                       <div
                         className={`h-full transition-all ${
                           binState === 'FULL' ? 'bg-red-500' : 'bg-emerald-500'
@@ -871,7 +906,7 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                     <button
                       type="button"
                       onClick={onRemoteResetBin}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0B4F3A] px-3 py-2 text-xs font-extrabold text-white transition hover:bg-[#083D2D]"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-3 py-2 text-xs font-extrabold text-white dark:text-[#052219] transition hover:bg-[#083D2D] dark:hover:bg-[#34D399]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>{t(SIM_TEXT.admin.remoteResetBinBtn)}</span>
@@ -879,13 +914,13 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                   </div>
 
                   {/* Coupon Audit & Live Event Log */}
-                  <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-2.5">
+                  <div className="rounded-xl border border-slate-200 bg-white dark:border-[#1F3B32] dark:bg-[#0E1C18] p-4 shadow-xs space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A]">
-                        <Ticket className="h-4 w-4 text-[#0B4F3A]" />
+                      <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
+                        <Ticket className="h-4 w-4 text-[#0B4F3A] dark:text-[#34D399]" />
                         <span>{t(SIM_TEXT.admin.auditLogTitle)}</span>
                       </h4>
-                      <span className="font-mono text-[10px] font-bold text-slate-500">
+                      <span className="font-mono text-[10px] font-bold text-slate-500 dark:text-[#94A3B8]">
                         {coupons.length} QR • {logs.length} logs
                       </span>
                     </div>
@@ -897,8 +932,8 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                             key={c.code}
                             className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${
                               c.status === 'ACTIVE'
-                                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                                : 'border-slate-200 bg-slate-100 text-slate-500 line-through'
+                                ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                                : 'border-slate-200 bg-slate-100 text-slate-500 dark:border-[#1F3B32] dark:bg-[#142721] dark:text-[#64748B] line-through'
                             }`}
                           >
                             {c.code} ({c.status})
@@ -911,12 +946,12 @@ export const AdminDashboardSim: React.FC<AdminDashboardSimProps> = ({
                       {logs.map((entry) => (
                         <div
                           key={entry.id}
-                          className="flex items-start gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px]"
+                          className="flex items-start gap-2 rounded-lg bg-slate-50 dark:bg-[#142721] px-2.5 py-1.5 text-[11px]"
                         >
-                          <span className="shrink-0 font-mono text-[10px] font-bold text-slate-400">
+                          <span className="shrink-0 font-mono text-[10px] font-bold text-slate-400 dark:text-[#94A3B8]">
                             {entry.time}
                           </span>
-                          <span className="text-slate-700 leading-snug">{t(entry.message)}</span>
+                          <span className="text-slate-700 dark:text-[#CBD5E1] leading-snug">{t(entry.message)}</span>
                         </div>
                       ))}
                     </div>

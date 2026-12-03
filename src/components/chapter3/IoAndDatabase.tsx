@@ -184,12 +184,12 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
   return (
     <div id="chapter-3-io-db" data-section-anchor className="scroll-mt-24 space-y-10">
       {/* Sub-anchor Editorial Divider */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] pb-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-3 py-1 text-xs font-bold text-[#0B4F3A]">
-          <Database className="h-3.5 w-3.5 text-[#10B981]" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] dark:border-[#1F3B32] pb-3">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#122922] px-3 py-1 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+          <Database className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
           {t(LABELS.subBadge)}
         </span>
-        <span className="font-mono text-[11px] font-bold text-[#64748B]">
+        <span className="font-mono text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
           {t(LABELS.figureRangeBadge)}
         </span>
       </div>
@@ -200,10 +200,10 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
       <div className="eco-card p-5 sm:p-7 space-y-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+            <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
               {outputDesigns.sectionNo} – {inputDesigns.sectionNo}
             </span>
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
               {t(LABELS.ioSectionTitle)}
             </h3>
           </div>
@@ -211,21 +211,21 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
 
         {/* Hard Copy & Soft Copy Summary Strip */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-[#FDE047] bg-[#FEF9C3]/35 p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#854D0E]">
-              <FileSpreadsheet className="h-4 w-4 text-[#CA8A04]" />
+          <div className="rounded-xl border border-[#FDE047] dark:border-[#FBBF24]/35 bg-[#FEF9C3]/35 dark:bg-[#FBBF24]/10 p-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#854D0E] dark:text-[#FDE68A]">
+              <FileSpreadsheet className="h-4 w-4 text-[#CA8A04] dark:text-[#FBBF24]" />
               <span>{t(LABELS.hardCopyLabel)}</span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
               {t(outputDesigns.hardCopyIntro)}
             </p>
           </div>
-          <div className="rounded-xl border border-[#C2D9CE] bg-[#EBF6F1]/55 p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A]">
-              <LayoutGrid className="h-4 w-4 text-[#10B981]" />
+          <div className="rounded-xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1]/55 dark:bg-[#142721] p-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+              <LayoutGrid className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
               <span>{t(LABELS.softCopyLabel)}</span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
               {t(outputDesigns.softCopyIntro)}
             </p>
           </div>
@@ -233,23 +233,27 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
 
         {/* 3.12.1 Input Data Specifications (3 concise cards) */}
         <div className="space-y-2.5">
-          <div className="text-xs font-bold text-[#0B4F3A]">{t(inputDesigns.dataDesignTitle)}</div>
+          <div className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+            {t(inputDesigns.dataDesignTitle)}
+          </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             {inputDesigns.dataSpecs.map((spec) => (
               <div
                 key={spec.sectionNo}
-                className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3.5"
+                className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded bg-[#0B4F3A] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                  <span className="rounded bg-[#0B4F3A] dark:bg-[#10B981] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:text-[#052219]">
                     {spec.sectionNo}
                   </span>
-                  <span className="truncate font-mono text-[10px] font-semibold text-[#059669]">
+                  <span className="truncate font-mono text-[10px] font-semibold text-[#059669] dark:text-[#34D399]">
                     {t(spec.dataType)}
                   </span>
                 </div>
-                <div className="mt-2 text-xs font-bold text-[#0F172A]">{t(spec.title)}</div>
-                <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">
+                <div className="mt-2 text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                  {t(spec.title)}
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                   {t(spec.description)}
                 </p>
               </div>
@@ -259,7 +263,7 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
 
         {/* Filterable 15-Screen Gallery (Fig 3.32 – 3.46) */}
         <div className="space-y-4">
-          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3">
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3">
             <div className="flex flex-wrap gap-2">
               {(['all', 'hardware', 'line', 'admin', 'reports'] as GalleryFilter[]).map((key) => {
                 const isSelected = galleryFilter === key;
@@ -270,14 +274,16 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
                     onClick={() => setGalleryFilter(key)}
                     className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all ${
                       isSelected
-                        ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-2xs'
-                        : 'border-[#DDE9E3] bg-white text-[#475569] hover:border-[#10B981] hover:text-[#0B4F3A]'
+                        ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219] shadow-2xs'
+                        : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] text-[#475569] dark:text-[#CBD5E1] hover:border-[#10B981] dark:hover:border-[#34D399] hover:text-[#0B4F3A] dark:hover:text-[#34D399]'
                     }`}
                   >
                     <span>{t(LABELS.filters[key])}</span>
                     <span
                       className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
-                        isSelected ? 'bg-white/15 text-emerald-100' : 'bg-[#F7FAF8] text-[#64748B]'
+                        isSelected
+                          ? 'bg-white/15 dark:bg-black/15 text-emerald-100 dark:text-[#052219]'
+                          : 'bg-[#F7FAF8] dark:bg-[#142721] text-[#64748B] dark:text-[#94A3B8]'
                       }`}
                     >
                       {filterCounts[key]}
@@ -286,7 +292,7 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
                 );
               })}
             </div>
-            <span className="font-mono text-xs font-bold text-[#0B4F3A]">
+            <span className="font-mono text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
               {filteredScreens.length} / {allScreens.length}
             </span>
           </div>
@@ -295,19 +301,19 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
             {filteredScreens.map((screen) => (
               <div
                 key={screen.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#DDE9E3] bg-white shadow-2xs transition-all hover:border-[#10B981]/60 hover:shadow-md"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] shadow-2xs transition-all hover:border-[#10B981]/60 dark:hover:border-[#34D399]/60 hover:shadow-md"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3]/70 bg-[#F7FAF8] px-3.5 py-2">
+                <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3]/70 dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] px-3.5 py-2">
                   <span
                     className={`inline-flex rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                       screen.ioType === 'output'
-                        ? 'bg-[#EBF6F1] text-[#0B4F3A]'
-                        : 'bg-[#FEF9C3] text-[#854D0E]'
+                        ? 'bg-[#EBF6F1] dark:bg-[#10B981]/20 text-[#0B4F3A] dark:text-[#34D399]'
+                        : 'bg-[#FEF9C3] dark:bg-[#FBBF24]/20 text-[#854D0E] dark:text-[#FDE68A]'
                     }`}
                   >
                     {screen.ioType === 'output' ? t(LABELS.badgeOutput) : t(LABELS.badgeInput)}
                   </span>
-                  <span className="font-mono text-[11px] font-semibold text-[#64748B]">
+                  <span className="font-mono text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                     {screen.sectionNo}
                   </span>
                 </div>
@@ -324,10 +330,10 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
                 </div>
 
                 <div className="flex-1 px-4 pb-4 space-y-1.5">
-                  <h4 className="text-xs sm:text-sm font-extrabold text-[#0F172A] leading-snug">
+                  <h4 className="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
                     {t(screen.title)}
                   </h4>
-                  <p className="text-[11px] sm:text-xs leading-relaxed text-[#475569]">
+                  <p className="text-[11px] sm:text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                     {t(screen.description)}
                   </p>
                 </div>
@@ -343,14 +349,14 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
       <div className="eco-card p-5 sm:p-7 space-y-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+            <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
               {databaseDesign.sectionNo}
             </span>
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
               {t(databaseDesign.title)}
             </h3>
           </div>
-          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569]">
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
             {t(databaseDesign.erDescription)}
           </p>
         </div>
@@ -367,9 +373,9 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
             />
           </div>
 
-          <div className="rounded-2xl border border-[#DDE9E3] bg-[#F7FAF8] p-4 sm:p-5 space-y-3 lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A]">
-              <Link2 className="h-4 w-4 text-[#10B981]" />
+          <div className="rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#0A1612] p-4 sm:p-5 space-y-3 lg:col-span-5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+              <Link2 className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
               <span>{t(LABELS.erRelTitle)}</span>
             </div>
 
@@ -377,29 +383,29 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
               {databaseDesign.erRelationships.map((rel, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#DDE9E3] bg-white p-3 space-y-1.5"
+                  className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3 space-y-1.5"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => jumpToTableByName(rel.from)}
-                      className="rounded-lg border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#0B4F3A] transition-colors hover:bg-[#0B4F3A] hover:text-white"
+                      className="rounded-lg border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:bg-[#0B4F3A] dark:hover:bg-[#10B981] hover:text-white dark:hover:text-[#052219]"
                     >
                       {rel.from}
                     </button>
-                    <span className="rounded-md bg-[#FEF9C3] px-2 py-0.5 font-mono text-[11px] font-black text-[#854D0E]">
+                    <span className="rounded-md bg-[#FEF9C3] dark:bg-[#FBBF24]/20 px-2 py-0.5 font-mono text-[11px] font-black text-[#854D0E] dark:text-[#FDE68A]">
                       {rel.cardinality}
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#64748B]" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                     <button
                       type="button"
                       onClick={() => jumpToTableByName(rel.to)}
-                      className="rounded-lg border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#0B4F3A] transition-colors hover:bg-[#0B4F3A] hover:text-white"
+                      className="rounded-lg border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:bg-[#0B4F3A] dark:hover:bg-[#10B981] hover:text-white dark:hover:text-[#052219]"
                     >
                       {rel.to}
                     </button>
                   </div>
-                  <p className="text-[11px] text-[#475569]">{t(rel.label)}</p>
+                  <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1]">{t(rel.label)}</p>
                 </div>
               ))}
             </div>
@@ -407,18 +413,20 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
         </div>
 
         {/* Interactive 6-Table Data Dictionary Explorer (Tables 3.11 – 3.16) */}
-        <div className="rounded-2xl border border-[#C2D9CE] bg-white overflow-hidden">
-          <div className="border-b border-[#DDE9E3] bg-[#F7FAF8] p-4 sm:p-5 space-y-4">
+        <div className="rounded-2xl border border-[#C2D9CE] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] overflow-hidden">
+          <div className="border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-4 sm:p-5 space-y-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#EBF6F1] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A]">
+                <span className="rounded-md bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   {databaseDesign.tablesSectionNo}
                 </span>
-                <h4 className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                <h4 className="text-sm sm:text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(databaseDesign.tablesTitle)}
                 </h4>
               </div>
-              <p className="mt-1 text-xs text-[#475569]">{t(LABELS.dictExplorerSub)}</p>
+              <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
+                {t(LABELS.dictExplorerSub)}
+              </p>
             </div>
 
             {/* 6 Table Tabs */}
@@ -435,16 +443,16 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
                     onClick={() => setActiveTableId(tb.id)}
                     className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
                       isSelected
-                        ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-sm'
-                        : 'border-[#DDE9E3] bg-white text-[#0F172A] hover:border-[#10B981] hover:bg-[#EBF6F1]/60'
+                        ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219] shadow-sm'
+                        : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399] hover:bg-[#EBF6F1]/60 dark:hover:bg-[#142721]'
                     }`}
                   >
                     <span className="font-mono font-extrabold">{tb.tableName}</span>
                     <span
                       className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                         isSelected
-                          ? 'bg-[#EAB308] text-[#0F172A]'
-                          : 'bg-[#EBF6F1] text-[#0B4F3A]'
+                          ? 'bg-[#EAB308] dark:bg-[#052219] text-[#0F172A] dark:text-[#FBBF24]'
+                          : 'bg-[#EBF6F1] dark:bg-[#142721] text-[#0B4F3A] dark:text-[#34D399]'
                       }`}
                     >
                       [{shortTableNo}]
@@ -456,29 +464,31 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
           </div>
 
           {/* Active Table Header + Referencing Reverse Links */}
-          <div className="border-b border-[#DDE9E3] bg-white px-4 py-4 sm:px-5 space-y-2.5">
+          <div className="border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-4 py-4 sm:px-5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-md bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {t(activeTable.tableNo)}
                 </span>
-                <span className="font-mono text-xs font-bold text-[#059669]">
+                <span className="font-mono text-xs font-bold text-[#059669] dark:text-[#34D399]">
                   {activeTable.sectionNo}
                 </span>
-                <h5 className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                <h5 className="text-sm sm:text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(activeTable.displayName)}
                 </h5>
               </div>
-              <span className="rounded-full bg-[#F7FAF8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#475569]">
+              <span className="rounded-full bg-[#F7FAF8] dark:bg-[#142721] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1]">
                 {activeTable.columns.length} {t(LABELS.columnsUnit)}
               </span>
             </div>
 
-            <p className="text-xs leading-relaxed text-[#475569]">{t(activeTable.description)}</p>
+            <p className="text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+              {t(activeTable.description)}
+            </p>
 
             {referencingTables.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-semibold text-[#64748B]">
+                <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                   {t(LABELS.referencedBy)}
                 </span>
                 {referencingTables.map((refTb) => (
@@ -486,7 +496,7 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
                     key={refTb.id}
                     type="button"
                     onClick={() => setActiveTableId(refTb.id)}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] transition-colors hover:bg-[#0B4F3A] hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:bg-[#0B4F3A] dark:hover:bg-[#10B981] hover:text-white dark:hover:text-[#052219]"
                   >
                     <span>← {refTb.tableName}</span>
                   </button>
@@ -498,7 +508,7 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
           {/* Data Dictionary Column Spec Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#DDE9E3] bg-[#F7FAF8]/80 text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+              <thead className="border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8]/80 dark:bg-[#0A1612] text-[11px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">
                 <tr>
                   <th className="px-4 py-2.5">{t(LABELS.colField)}</th>
                   <th className="px-4 py-2.5">{t(LABELS.colType)}</th>
@@ -507,36 +517,39 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
                   <th className="px-4 py-2.5">{t(LABELS.colLink)}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE9E3]/70 bg-white">
+              <tbody className="divide-y divide-[#DDE9E3]/70 dark:divide-[#1F3B32] bg-white dark:bg-[#0E1C18]">
                 {activeTable.columns.map((col) => {
                   const hasLink = col.linkedTable !== '-';
                   return (
-                    <tr key={col.field} className="hover:bg-[#F7FAF8]/80">
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-extrabold text-[#0F172A]">
+                    <tr
+                      key={col.field}
+                      className="hover:bg-[#F7FAF8]/80 dark:hover:bg-[#142721]/60"
+                    >
+                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                         {col.field}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
-                        <span className="rounded-md border border-[#DDE9E3] bg-[#F7FAF8] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A]">
+                        <span className="rounded-md border border-[#DDE9E3] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#142721] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                           {col.type}
                           {col.size !== '-' ? `(${col.size})` : ''}
                         </span>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-center">
                         {col.key === 'PK' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE047] bg-[#FEF9C3] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#854D0E]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE047] dark:border-[#FBBF24]/45 bg-[#FEF9C3] dark:bg-[#FBBF24]/20 px-2.5 py-0.5 font-mono text-[11px] font-black text-[#854D0E] dark:text-[#FDE68A]">
                             <KeyRound className="h-3 w-3" />
                             PK
                           </span>
                         ) : col.key === 'FK' ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/50 bg-[#EBF6F1] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#0B4F3A]">
-                            <Link2 className="h-3 w-3 text-[#10B981]" />
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/50 dark:border-[#34D399]/40 bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2.5 py-0.5 font-mono text-[11px] font-black text-[#0B4F3A] dark:text-[#34D399]">
+                            <Link2 className="h-3 w-3 text-[#10B981] dark:text-[#34D399]" />
                             FK
                           </span>
                         ) : (
-                          <span className="font-mono text-[#94A3B8]">—</span>
+                          <span className="font-mono text-[#94A3B8] dark:text-[#64748B]">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-xs leading-relaxed text-[#334155]">
+                      <td className="px-4 py-3 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
                         {t(col.description)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
@@ -545,13 +558,13 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
                             type="button"
                             onClick={() => jumpToTableByName(col.linkedTable)}
                             title={`${t(LABELS.jumpToTable)} ${col.linkedTable}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#10B981]/50 bg-[#EBF6F1] px-2.5 py-1 font-mono text-[11px] font-extrabold text-[#0B4F3A] transition-colors hover:bg-[#0B4F3A] hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#10B981]/50 dark:border-[#34D399]/45 bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-1 font-mono text-[11px] font-extrabold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:bg-[#0B4F3A] dark:hover:bg-[#10B981] hover:text-white dark:hover:text-[#052219]"
                           >
                             <ArrowRight className="h-3 w-3" />
                             <span>{col.linkedTable}</span>
                           </button>
                         ) : (
-                          <span className="font-mono text-[#94A3B8]">—</span>
+                          <span className="font-mono text-[#94A3B8] dark:text-[#64748B]">—</span>
                         )}
                       </td>
                     </tr>
@@ -568,10 +581,10 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
          ==================================================================== */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+          <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
             {devEnvironment.hardwareSectionNo} – {devEnvironment.softwareSectionNo}
           </span>
-          <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+          <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
             {t(LABELS.devSectionTitle)}
           </h3>
         </div>
@@ -579,44 +592,44 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* 3.14 Development Hardware (7 items) */}
           <div className="eco-card overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3] bg-[#EBF6F1]/70 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#EBF6F1]/70 dark:bg-[#122922] px-5 py-3.5">
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-[#0B4F3A] px-2 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-md bg-[#0B4F3A] dark:bg-[#10B981] px-2 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {devEnvironment.hardwareSectionNo}
                 </span>
-                <h4 className="text-sm font-extrabold text-[#0B4F3A]">
+                <h4 className="text-sm font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
                   {t(devEnvironment.hardwareTitle)}
                 </h4>
               </div>
-              <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A]">
+              <span className="rounded-full bg-white dark:bg-[#0E1C18] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                 {t(LABELS.hwCount)}
               </span>
             </div>
 
-            <div className="divide-y divide-[#DDE9E3]/70 p-2 sm:p-3">
+            <div className="divide-y divide-[#DDE9E3]/70 dark:divide-[#1F3B32] p-2 sm:p-3">
               {devEnvironment.hardwareItems.map((item, idx) => {
                 const Icon = HW_ICONS[idx] ?? Cpu;
                 return (
                   <div
                     key={item.id}
-                    className="flex items-start gap-3.5 rounded-xl p-3 transition-colors hover:bg-[#F7FAF8]"
+                    className="flex items-start gap-3.5 rounded-xl p-3 transition-colors hover:bg-[#F7FAF8] dark:hover:bg-[#142721]"
                   >
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A]">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] text-[#0B4F3A] dark:text-[#34D399]">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] font-bold text-[#64748B]">
+                        <span className="font-mono text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                           {item.sectionNo}
                         </span>
-                        <span className="rounded-md bg-[#F7FAF8] border border-[#DDE9E3] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#059669]">
+                        <span className="rounded-md bg-[#F7FAF8] dark:bg-[#142721] border border-[#DDE9E3] dark:border-[#2E5649] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#059669] dark:text-[#34D399]">
                           {item.category}
                         </span>
-                        <span className="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                        <span className="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                           {item.name}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                         {t(item.detail)}
                       </p>
                     </div>
@@ -628,44 +641,44 @@ export const IoAndDatabase: React.FC<IoAndDatabaseProps> = ({ onOpenLightbox }) 
 
           {/* 3.15 Development Software & Cloud Platforms (6 items) */}
           <div className="eco-card overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3] bg-[#FEF9C3]/45 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#FEF9C3]/45 dark:bg-[#FBBF24]/15 px-5 py-3.5">
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-[#854D0E] px-2 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-md bg-[#854D0E] dark:bg-[#FBBF24] px-2 py-0.5 font-mono text-xs font-bold text-white dark:text-[#0F172A]">
                   {devEnvironment.softwareSectionNo}
                 </span>
-                <h4 className="text-sm font-extrabold text-[#854D0E]">
+                <h4 className="text-sm font-extrabold text-[#854D0E] dark:text-[#FDE68A]">
                   {t(devEnvironment.softwareTitle)}
                 </h4>
               </div>
-              <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#854D0E]">
+              <span className="rounded-full bg-white dark:bg-[#0E1C18] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#854D0E] dark:text-[#FDE68A]">
                 {t(LABELS.swCount)}
               </span>
             </div>
 
-            <div className="divide-y divide-[#DDE9E3]/70 p-2 sm:p-3">
+            <div className="divide-y divide-[#DDE9E3]/70 dark:divide-[#1F3B32] p-2 sm:p-3">
               {devEnvironment.softwareItems.map((item, idx) => {
                 const Icon = SW_ICONS[idx] ?? ShieldCheck;
                 return (
                   <div
                     key={item.id}
-                    className="flex items-start gap-3.5 rounded-xl p-3 transition-colors hover:bg-[#F7FAF8]"
+                    className="flex items-start gap-3.5 rounded-xl p-3 transition-colors hover:bg-[#F7FAF8] dark:hover:bg-[#142721]"
                   >
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FDE047] bg-[#FEF9C3]/70 text-[#854D0E]">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FDE047] dark:border-[#FBBF24]/35 bg-[#FEF9C3]/70 dark:bg-[#FBBF24]/15 text-[#854D0E] dark:text-[#FBBF24]">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] font-bold text-[#64748B]">
+                        <span className="font-mono text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                           {item.sectionNo}
                         </span>
-                        <span className="rounded-md bg-[#FEF9C3]/60 border border-[#FDE047] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#854D0E]">
+                        <span className="rounded-md bg-[#FEF9C3]/60 dark:bg-[#FBBF24]/15 border border-[#FDE047] dark:border-[#FBBF24]/35 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#854D0E] dark:text-[#FDE68A]">
                           {item.category}
                         </span>
-                        <span className="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                        <span className="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                           {item.name}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                         {t(item.detail)}
                       </p>
                     </div>

@@ -138,8 +138,8 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
     <div
       className={`eco-card overflow-hidden transition-all duration-300 ${
         highlighted
-          ? 'ring-2 ring-[#EAB308] ring-offset-2 ring-offset-[#F7FAF8]'
-          : 'border-[#DDE9E3]'
+          ? 'ring-2 ring-[#EAB308] dark:ring-[#FBBF24] ring-offset-2 ring-offset-[#F7FAF8] dark:ring-offset-[#07120F]'
+          : 'border-[#DDE9E3] dark:border-[#1F3B32]'
       }`}
     >
       {/* Yellow Real-World Smart Bin Enclosure Header */}
@@ -190,7 +190,7 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
       </div>
 
       {/* Main Bin Chassis Body */}
-      <div className="p-4 sm:p-5 bg-gradient-to-b from-[#FFFBEB]/60 via-white to-[#F8FAFC] space-y-4">
+      <div className="p-4 sm:p-5 bg-gradient-to-b from-[#FFFBEB]/60 via-white to-[#F8FAFC] dark:from-[#1B190D]/70 dark:via-[#0E1C18] dark:to-[#0A1612] space-y-4">
         {/* Top Row: ILI9341 TFT LCD Screen + Mechanical Servo/IR Chute */}
         <div className={`grid gap-4 ${compact ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-12'}`}>
           {/* ILI9341 240x320 TFT LCD Display Bezel */}
@@ -392,7 +392,7 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
             </div>
 
             {errorHint && (
-              <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
+              <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-900 dark:text-amber-200">
                 {errorHint}
               </div>
             )}
@@ -401,7 +401,7 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
           {/* Animated Servo Lid + IR Chute + Capacity Gauge */}
           <div className={compact ? '' : 'md:col-span-5 flex flex-col justify-between gap-3'}>
             {/* Mechanical Chute Chamber */}
-            <div className="rounded-xl border border-[#DDE9E3] bg-slate-900 p-3 text-white shadow-sm">
+            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-slate-900 p-3 text-white shadow-sm">
               <div className="flex items-center justify-between text-[11px] font-bold">
                 <span className="flex items-center gap-1.5 text-slate-200">
                   {lidOpen ? (
@@ -540,32 +540,32 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
             </div>
 
             {/* Bin Capacity Meter */}
-            <div className="rounded-xl border border-[#DDE9E3] bg-white p-3">
-              <div className="flex items-center justify-between text-xs font-bold text-[#0F172A]">
+            <div className="rounded-xl border border-[#DDE9E3] bg-white dark:border-[#1F3B32] dark:bg-[#142721] p-3">
+              <div className="flex items-center justify-between text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                 <span className="flex items-center gap-1.5">
-                  <Gauge className="h-3.5 w-3.5 text-[#0B4F3A]" />
+                  <Gauge className="h-3.5 w-3.5 text-[#0B4F3A] dark:text-[#34D399]" />
                   <span>{t(SIM_TEXT.hardware.capacityLabel)}</span>
                 </span>
                 <span
                   className={`font-mono text-xs font-extrabold ${
                     isFull
-                      ? 'text-red-600'
+                      ? 'text-red-600 dark:text-rose-400'
                       : isNearFull
-                        ? 'text-amber-600'
-                        : 'text-[#0B4F3A]'
+                        ? 'text-amber-600 dark:text-amber-300'
+                        : 'text-[#0B4F3A] dark:text-[#34D399]'
                   }`}
                 >
                   {binCount} / {MAX_BIN_CAPACITY} {t(SIM_TEXT.hardware.bottlesUnit)}
                 </span>
               </div>
-              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#07120F]">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     isFull
                       ? 'bg-red-500'
                       : isNearFull
                         ? 'bg-amber-500'
-                        : 'bg-gradient-to-r from-[#0B4F3A] to-[#10B981]'
+                        : 'bg-gradient-to-r from-[#0B4F3A] to-[#10B981] dark:from-[#10B981] dark:to-[#34D399]'
                   }`}
                   style={{ width: `${capacityPct}%` }}
                 />
@@ -575,11 +575,11 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
         </div>
 
         {/* Presenter Quick-Fill Bar & 4x3 Membrane Matrix Keypad */}
-        <div className="rounded-xl border border-[#DDE9E3] bg-white p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+        <div className="rounded-xl border border-[#DDE9E3] bg-white dark:border-[#1F3B32] dark:bg-[#142721] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-[#1F3B32]">
             <div className="flex items-center gap-2">
-              <Keyboard className="h-4 w-4 text-[#0B4F3A]" />
-              <span className="text-xs font-extrabold text-[#0F172A]">
+              <Keyboard className="h-4 w-4 text-[#0B4F3A] dark:text-[#34D399]" />
+              <span className="text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                 {t(SIM_TEXT.hardware.keypadTitle)}
               </span>
             </div>
@@ -589,8 +589,8 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
               onClick={() => setKeyboardCapture((prev) => !prev)}
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
                 keyboardCapture
-                  ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
-                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
+                  ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-400/60 dark:bg-emerald-500/15 dark:text-emerald-200'
+                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-[#2E5649] dark:bg-[#0A1612] dark:text-[#94A3B8] dark:hover:text-[#ECFDF5]'
               }`}
             >
               <span
@@ -608,7 +608,7 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
 
           {/* Quick-Fill Chips */}
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-semibold text-slate-500">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-[#94A3B8]">
               {t(SIM_TEXT.hardware.quickFillLabel)}
             </span>
             {!isFull ? (
@@ -617,16 +617,16 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
                   type="button"
                   onClick={() => onQuickFill('0844369102')}
                   disabled={binState === 'ACTIVE' || binState === 'SAVING' || binState === 'VERIFYING'}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-1 text-[11px] font-bold text-[#0B4F3A] transition hover:bg-[#D4EDE2] disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-1 text-[11px] font-bold text-[#0B4F3A] transition hover:bg-[#D4EDE2] dark:border-[#2E5649] dark:bg-[#0B291F] dark:text-[#6EE7B7] dark:hover:bg-[#133A2C] disabled:opacity-45"
                 >
-                  <Zap className="h-3 w-3 text-[#10B981]" />
+                  <Zap className="h-3 w-3 text-[#10B981] dark:text-[#34D399]" />
                   <span>{t(SIM_TEXT.hardware.quickFillPrimary)}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onQuickFill('0922720633')}
                   disabled={binState === 'ACTIVE' || binState === 'SAVING' || binState === 'VERIFYING'}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 transition hover:bg-slate-100 disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 transition hover:bg-slate-100 dark:border-[#2E5649] dark:bg-[#0A1612] dark:text-[#CBD5E1] dark:hover:bg-[#1A332A] disabled:opacity-45"
                 >
                   {t(SIM_TEXT.hardware.quickFillSecond)}
                 </button>
@@ -635,7 +635,7 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
               <button
                 type="button"
                 onClick={onQuickAdminReset}
-                className="inline-flex items-center gap-1 rounded-full border border-red-300 bg-red-50 px-3 py-1 text-[11px] font-extrabold text-red-700 transition hover:bg-red-100 animate-pulse"
+                className="inline-flex items-center gap-1 rounded-full border border-red-300 bg-red-50 px-3 py-1 text-[11px] font-extrabold text-red-700 transition hover:bg-red-100 dark:border-rose-500/50 dark:bg-rose-500/20 dark:text-rose-200 dark:hover:bg-rose-500/30 animate-pulse"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>{t(SIM_TEXT.hardware.quickAdminReset)}</span>
@@ -684,7 +684,7 @@ export const HardwareBinSim: React.FC<HardwareBinSimProps> = ({
             })}
           </div>
 
-          <p className="mt-2 text-center text-[10px] font-medium text-slate-500">
+          <p className="mt-2 text-center text-[10px] font-medium text-slate-500 dark:text-[#94A3B8]">
             {t(SIM_TEXT.hardware.keypadHint)}
           </p>
         </div>

@@ -24,10 +24,12 @@ import {
   Trophy,
   Tv,
   Volume2,
+  VolumeX,
   Wrench,
 } from 'lucide-react';
 import type { LightboxImage } from '../types/content';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSettings } from '../context/SettingsContext';
 import { SectionHeader } from './SectionHeader';
 import {
   ACHIEVEMENT_HIGHLIGHTS,
@@ -71,23 +73,23 @@ const CATEGORY_META: Record<
   { pill: string; dot: string; icon: React.ComponentType<{ className?: string }> }
 > = {
   exhibition: {
-    pill: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE]',
-    dot: 'bg-[#10B981]',
+    pill: 'bg-[#EBF6F1]/95 text-[#0B4F3A] border-[#C2D9CE] dark:bg-[#0E1C18]/90 dark:text-[#6EE7B7] dark:border-[#2E5649]',
+    dot: 'bg-[#10B981] dark:bg-[#34D399]',
     icon: Camera,
   },
   award: {
-    pill: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
-    dot: 'bg-[#EAB308]',
+    pill: 'bg-[#FEF9C3]/95 text-[#854D0E] border-[#FDE047] dark:bg-[#1F1A0B]/90 dark:text-[#FDE68A] dark:border-[#FBBF24]/45',
+    dot: 'bg-[#EAB308] dark:bg-[#FBBF24]',
     icon: Trophy,
   },
   media: {
-    pill: 'bg-rose-50 text-rose-700 border-rose-200',
-    dot: 'bg-rose-500',
+    pill: 'bg-rose-50/95 text-rose-700 border-rose-200 dark:bg-rose-950/90 dark:text-rose-200 dark:border-rose-500/40',
+    dot: 'bg-rose-500 dark:bg-rose-400',
     icon: Tv,
   },
   hardware: {
-    pill: 'bg-sky-50 text-sky-800 border-sky-200',
-    dot: 'bg-sky-500',
+    pill: 'bg-sky-50/95 text-sky-800 border-sky-200 dark:bg-sky-950/90 dark:text-sky-200 dark:border-sky-500/40',
+    dot: 'bg-sky-500 dark:bg-sky-400',
     icon: Wrench,
   },
 };
@@ -128,34 +130,46 @@ const AUDIO_ACCENTS: Record<
   { cmdBadge: string; activeRing: string; bar: string }
 > = {
   emerald: {
-    cmdBadge: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE]',
-    activeRing: 'border-[#10B981] bg-[#EBF6F1]/70 ring-2 ring-[#10B981]/30',
-    bar: 'bg-[#10B981]',
+    cmdBadge:
+      'bg-[#EBF6F1] text-[#0B4F3A] border-[#C2D9CE] dark:bg-[#142721] dark:text-[#6EE7B7] dark:border-[#2E5649]',
+    activeRing:
+      'border-[#10B981] bg-[#EBF6F1]/70 ring-2 ring-[#10B981]/30 dark:border-[#34D399] dark:bg-[#142721] dark:ring-[#34D399]/30',
+    bar: 'bg-[#10B981] dark:bg-[#34D399]',
   },
   sky: {
-    cmdBadge: 'bg-sky-50 text-sky-800 border-sky-200',
-    activeRing: 'border-sky-400 bg-sky-50/70 ring-2 ring-sky-400/30',
-    bar: 'bg-sky-500',
+    cmdBadge:
+      'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/70 dark:text-sky-200 dark:border-sky-500/35',
+    activeRing:
+      'border-sky-400 bg-sky-50/70 ring-2 ring-sky-400/30 dark:border-sky-400 dark:bg-sky-950/45 dark:ring-sky-400/30',
+    bar: 'bg-sky-500 dark:bg-sky-400',
   },
   line: {
-    cmdBadge: 'bg-[#E8FAEE] text-[#057A34] border-[#9AE6B4]',
-    activeRing: 'border-[#06C755] bg-[#E8FAEE]/80 ring-2 ring-[#06C755]/30',
+    cmdBadge:
+      'bg-[#E8FAEE] text-[#057A34] border-[#9AE6B4] dark:bg-[#06C755]/15 dark:text-[#4ADE80] dark:border-[#06C755]/40',
+    activeRing:
+      'border-[#06C755] bg-[#E8FAEE]/80 ring-2 ring-[#06C755]/30 dark:border-[#06C755] dark:bg-[#06C755]/15 dark:ring-[#06C755]/35',
     bar: 'bg-[#06C755]',
   },
   amber: {
-    cmdBadge: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
-    activeRing: 'border-[#EAB308] bg-[#FEF9C3]/60 ring-2 ring-[#EAB308]/30',
-    bar: 'bg-[#EAB308]',
+    cmdBadge:
+      'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047] dark:bg-[#FBBF24]/15 dark:text-[#FDE68A] dark:border-[#FBBF24]/35',
+    activeRing:
+      'border-[#EAB308] bg-[#FEF9C3]/60 ring-2 ring-[#EAB308]/30 dark:border-[#FBBF24] dark:bg-[#FBBF24]/15 dark:ring-[#FBBF24]/30',
+    bar: 'bg-[#EAB308] dark:bg-[#FBBF24]',
   },
   violet: {
-    cmdBadge: 'bg-violet-50 text-violet-800 border-violet-200',
-    activeRing: 'border-violet-400 bg-violet-50/70 ring-2 ring-violet-400/30',
-    bar: 'bg-violet-500',
+    cmdBadge:
+      'bg-violet-50 text-violet-800 border-violet-200 dark:bg-violet-950/70 dark:text-violet-200 dark:border-violet-500/35',
+    activeRing:
+      'border-violet-400 bg-violet-50/70 ring-2 ring-violet-400/30 dark:border-violet-400 dark:bg-violet-950/45 dark:ring-violet-400/30',
+    bar: 'bg-violet-500 dark:bg-violet-400',
   },
   rose: {
-    cmdBadge: 'bg-rose-50 text-rose-700 border-rose-200',
-    activeRing: 'border-rose-400 bg-rose-50/70 ring-2 ring-rose-400/30',
-    bar: 'bg-rose-500',
+    cmdBadge:
+      'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/70 dark:text-rose-200 dark:border-rose-500/35',
+    activeRing:
+      'border-rose-400 bg-rose-50/70 ring-2 ring-rose-400/30 dark:border-rose-400 dark:bg-rose-950/45 dark:ring-rose-400/30',
+    bar: 'bg-rose-500 dark:bg-rose-400',
   },
 };
 
@@ -388,6 +402,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
   onOpenLightbox,
 }) => {
   const { t } = useLanguage();
+  const { settings, setSoundEnabled } = useSettings();
 
   // Part A: Gallery state
   const [activeCategory, setActiveCategory] = useState<PhotoCategory>('all');
@@ -406,6 +421,16 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
   const toastTimerRef = useRef<number | null>(null);
   const ideRef = useRef<HTMLDivElement | null>(null);
   const audioPackRef = useRef<HTMLDivElement | null>(null);
+
+  // Stop playback immediately if global sound is muted via Settings Drawer
+  useEffect(() => {
+    if (!settings.soundEnabled && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      setPlayingAudioId(null);
+      setAudioProgress(0);
+    }
+  }, [settings.soundEnabled]);
 
   // Cleanup audio & timers on unmount
   useEffect(() => {
@@ -516,6 +541,11 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
     (item: AudioPromptItem) => {
       setAudioError(null);
 
+      // Respect global sound mute setting (user can unmute via chip/banner)
+      if (!settings.soundEnabled) {
+        return;
+      }
+
       // Stop if clicking the currently playing prompt
       if (playingAudioId === item.id) {
         if (audioRef.current) {
@@ -561,7 +591,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
         setAudioError(item.filename);
       });
     },
-    [playingAudioId]
+    [playingAudioId, settings.soundEnabled]
   );
 
   const getRepoIcon = (repoId: string) => {
@@ -593,7 +623,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
          ===================================================================== */}
       <div className="space-y-8">
         {/* Achievements Celebration Banner */}
-        <div className="relative overflow-hidden rounded-2xl border border-[#10B981]/25 bg-gradient-to-br from-[#0B4F3A] via-[#0D5B43] to-[#073326] p-6 text-white shadow-lg sm:p-8">
+        <div className="relative overflow-hidden rounded-2xl border border-[#10B981]/25 bg-gradient-to-br from-[#0B4F3A] via-[#0D5B43] to-[#073326] p-6 text-white shadow-lg dark:border-[#2E5649] dark:from-[#0A251D] dark:via-[#0E2E24] dark:to-[#071813] sm:p-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#10B981]/20 blur-3xl"
@@ -639,7 +669,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="flex flex-col justify-between rounded-xl border border-white/15 bg-white/[0.07] p-3.5 backdrop-blur-xs transition-colors hover:bg-white/[0.12]"
+                    className="flex flex-col justify-between rounded-xl border border-white/15 bg-white/[0.07] p-3.5 backdrop-blur-xs transition-colors hover:bg-white/[0.12] dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-white/[0.1]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className={`font-mono text-lg font-extrabold tracking-tight ${style.metric}`}>
@@ -668,22 +698,22 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
         <div className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h3 className="flex items-center gap-2 text-lg font-extrabold text-[#0F172A] sm:text-xl">
-                <Camera className="h-5 w-5 text-[#0B4F3A]" />
+              <h3 className="flex items-center gap-2 text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5] sm:text-xl">
+                <Camera className="h-5 w-5 text-[#0B4F3A] dark:text-[#34D399]" />
                 <span>{t(GALLERY_CODE_STRINGS.gallery.heading)}</span>
               </h3>
-              <p className="mt-1 text-xs text-[#475569] sm:text-sm">
+              <p className="mt-1 text-xs text-[#475569] dark:text-[#CBD5E1] sm:text-sm">
                 {t(GALLERY_CODE_STRINGS.gallery.subheading)}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
               <span>{t(GALLERY_CODE_STRINGS.gallery.attributionPrefix)}</span>
               <a
                 href={PORTFOLIO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-[#DDE9E3] bg-white px-3 py-1 font-semibold text-[#0B4F3A] transition-colors hover:border-[#10B981] hover:bg-[#EBF6F1]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#DDE9E3] bg-white px-3 py-1 font-semibold text-[#0B4F3A] transition-colors hover:border-[#10B981] hover:bg-[#EBF6F1] dark:border-[#1F3B32] dark:bg-[#142721] dark:text-[#34D399] dark:hover:border-[#34D399] dark:hover:bg-[#1B3B31]"
               >
                 <span>{t(GALLERY_CODE_STRINGS.gallery.attributionSource)}</span>
                 <ExternalLink className="h-3 w-3" />
@@ -711,8 +741,8 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                     onClick={() => setActiveCategory(category)}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
                       isActive
-                        ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-xs'
-                        : 'border-[#DDE9E3] bg-white text-[#475569] hover:border-[#10B981] hover:bg-[#EBF6F1] hover:text-[#0B4F3A]'
+                        ? 'eco-accent-btn border-transparent shadow-xs'
+                        : 'border-[#DDE9E3] bg-white text-[#475569] hover:border-[#10B981] hover:bg-[#EBF6F1] hover:text-[#0B4F3A] dark:border-[#1F3B32] dark:bg-[#0E1C18] dark:text-[#CBD5E1] dark:hover:border-[#34D399] dark:hover:bg-[#142721] dark:hover:text-[#ECFDF5]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -720,8 +750,8 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                     <span
                       className={`ml-0.5 rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
                         isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-[#F1F5F9] text-[#475569]'
+                          ? 'bg-black/15 text-current'
+                          : 'bg-[#F1F5F9] text-[#475569] dark:bg-[#142721] dark:text-[#94A3B8]'
                       }`}
                     >
                       {categoryCounts[category]}
@@ -731,9 +761,9 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
               })}
             </div>
 
-            <div className="text-xs font-medium text-[#64748B]">
+            <div className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
               {t(GALLERY_CODE_STRINGS.gallery.showingCount)}{' '}
-              <span className="font-mono font-bold text-[#0B4F3A]">
+              <span className="font-mono font-bold text-[#0B4F3A] dark:text-[#34D399]">
                 {filteredPhotos.length}
               </span>{' '}
               {t(GALLERY_CODE_STRINGS.gallery.photosUnit)}
@@ -776,7 +806,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                     aria-label={`${t(photo.title)} — ${t(GALLERY_CODE_STRINGS.gallery.zoomHint)}`}
                   >
                     <div
-                      className={`relative w-full overflow-hidden bg-[#EBF6F1] ${aspectClass}`}
+                      className={`relative w-full overflow-hidden bg-[#EBF6F1] dark:bg-[#0A1612] ${aspectClass}`}
                     >
                       {!isFailed ? (
                         <img
@@ -789,14 +819,14 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                           className={`h-full w-full object-cover ${photo.objectPosition} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
                         />
                       ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center bg-slate-100 p-6 text-center text-slate-500">
-                          <ImageOff className="mb-2 h-8 w-8 text-slate-400" />
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-slate-100 p-6 text-center text-slate-500 dark:bg-[#142721] dark:text-[#94A3B8]">
+                          <ImageOff className="mb-2 h-8 w-8 text-slate-400 dark:text-[#64748B]" />
                           <span className="font-mono text-xs">{photo.path}</span>
                         </div>
                       )}
 
                       {/* Subtle Gradient Scrim */}
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A14]/70 via-transparent to-black/20 opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A14]/75 via-transparent to-black/25 opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
 
                       {/* Top Badges */}
                       <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
@@ -807,13 +837,13 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                           <span>{t(photo.badgeText)}</span>
                         </span>
 
-                        <span className="rounded-md bg-[#0F172A]/75 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide text-white backdrop-blur-xs">
+                        <span className="rounded-md bg-[#0F172A]/80 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide text-white backdrop-blur-xs">
                           {photo.figureNo}
                         </span>
                       </div>
 
                       {/* Bottom Hover Zoom Cue */}
-                      <div className="no-print absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A]/80 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-xs transition-all group-hover:bg-[#0B4F3A]">
+                      <div className="no-print absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A]/80 px-2.5 py-1.5 text-[11px] font-semibold text-white backdrop-blur-xs transition-all group-hover:bg-[#0B4F3A] dark:bg-[#07120F]/85 dark:group-hover:bg-[#10B981] dark:group-hover:text-[#052219]">
                         <Maximize2 className="h-3.5 w-3.5" />
                         <span>{t(GALLERY_CODE_STRINGS.gallery.zoomHint)}</span>
                       </div>
@@ -821,17 +851,17 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
 
                     {/* Text Body */}
                     <div className="flex flex-1 flex-col p-4">
-                      <h4 className="text-sm font-extrabold leading-snug text-[#0F172A] transition-colors group-hover:text-[#0B4F3A] sm:text-[0.95rem]">
+                      <h4 className="text-sm font-extrabold leading-snug text-[#0F172A] transition-colors group-hover:text-[#0B4F3A] dark:text-[#ECFDF5] dark:group-hover:text-[#34D399] sm:text-[0.95rem]">
                         {t(photo.title)}
                       </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                         {t(photo.caption)}
                       </p>
                     </div>
                   </button>
 
                   {/* Footer Source Attribution Bar */}
-                  <div className="flex items-center justify-between border-t border-[#DDE9E3]/80 bg-[#F7FAF8]/70 px-4 py-2 text-[11px] text-[#64748B]">
+                  <div className="flex items-center justify-between border-t border-[#DDE9E3]/80 bg-[#F7FAF8]/70 px-4 py-2 text-[11px] text-[#64748B] dark:border-[#1F3B32] dark:bg-[#0A1612]/80 dark:text-[#94A3B8]">
                     <span className="font-mono">
                       {photo.width}×{photo.height}px
                     </span>
@@ -839,7 +869,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                       href={photo.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#0B4F3A] hover:underline"
+                      className="inline-flex items-center gap-1 font-semibold text-[#0B4F3A] hover:underline dark:text-[#34D399]"
                     >
                       <span>{t(photo.sourceLabel)}</span>
                       <ExternalLink className="h-3 w-3" />
@@ -855,21 +885,21 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
       {/* =====================================================================
           PART B — REAL OPEN-SOURCE CODE EXPLORER (github.com/Hans21223)
          ===================================================================== */}
-      <div className="mt-14 space-y-8 border-t border-[#DDE9E3] pt-12">
+      <div className="mt-14 space-y-8 border-t border-[#DDE9E3] pt-12 dark:border-[#1F3B32]">
         {/* Code Showcase Header */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-3 py-1 text-xs font-bold text-[#0B4F3A]">
+            <div className="eco-accent-pill inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold">
               <GitBranch className="h-3.5 w-3.5" />
               <span>{t(GALLERY_CODE_STRINGS.codeShowcase.eyebrow)}</span>
             </div>
 
-            <h3 className="mt-3 flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-2xl">
-              <Code2 className="h-6 w-6 text-[#0B4F3A]" />
+            <h3 className="mt-3 flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#ECFDF5] sm:text-2xl">
+              <Code2 className="h-6 w-6 text-[#0B4F3A] dark:text-[#34D399]" />
               <span>{t(GALLERY_CODE_STRINGS.codeShowcase.heading)}</span>
             </h3>
 
-            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+            <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
               {t(GALLERY_CODE_STRINGS.codeShowcase.subheading)}
             </p>
           </div>
@@ -878,7 +908,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
             href={GITHUB_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="no-print inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0B4F3A] hover:shadow-md"
+            className="no-print inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0B4F3A] hover:shadow-md dark:border dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#ECFDF5] dark:hover:border-[#34D399] dark:hover:bg-[#1B3B31]"
           >
             <GitHubMark className="h-4 w-4" />
             <span>{t(GALLERY_CODE_STRINGS.codeShowcase.visitGithubProfile)}</span>
@@ -897,7 +927,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                 key={repo.id}
                 className={`eco-card eco-card-interactive flex flex-col justify-between p-5 ${
                   isSelectedRepo
-                    ? 'border-[#10B981] ring-2 ring-[#10B981]/25'
+                    ? 'border-[#10B981] ring-2 ring-[#10B981]/25 dark:border-[#34D399] dark:ring-[#34D399]/25'
                     : ''
                 }`}
               >
@@ -905,15 +935,15 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                   {/* Repo Header */}
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A] dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#34D399]">
                         <RepoIcon className="h-5 w-5" />
                       </span>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h4 className="font-mono text-base font-extrabold text-[#0F172A]">
+                          <h4 className="font-mono text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                             {repo.name}
                           </h4>
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE9E3] bg-[#F7FAF8] px-2.5 py-0.5 text-[11px] font-bold text-[#334155]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE9E3] bg-[#F7FAF8] px-2.5 py-0.5 text-[11px] font-bold text-[#334155] dark:border-[#1F3B32] dark:bg-[#142721] dark:text-[#CBD5E1]">
                             <span
                               className="h-2 w-2 rounded-full"
                               style={{ backgroundColor: repo.languageColor }}
@@ -921,19 +951,19 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                             {repo.language}
                           </span>
                         </div>
-                        <div className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                        <div className="mt-0.5 font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                           {repo.fullName}
                         </div>
                       </div>
                     </div>
 
-                    <span className="rounded-lg border border-[#C2D9CE] bg-[#EBF6F1]/80 px-2.5 py-1 text-[11px] font-bold text-[#0B4F3A]">
+                    <span className="rounded-lg border border-[#C2D9CE] bg-[#EBF6F1]/80 px-2.5 py-1 text-[11px] font-bold text-[#0B4F3A] dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#6EE7B7]">
                       {t(repo.architectureBadge)}
                     </span>
                   </div>
 
                   {/* Description */}
-                  <p className="mt-3 text-xs leading-relaxed text-[#475569] sm:text-[0.84rem]">
+                  <p className="mt-3 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1] sm:text-[0.84rem]">
                     {t(repo.description)}
                   </p>
 
@@ -942,9 +972,9 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                     {repo.highlights.map((hl, idx) => (
                       <li
                         key={`${repo.id}-hl-${idx}`}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-[#334155]"
+                        className="flex items-start gap-2 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
                       >
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981] dark:bg-[#34D399]" />
                         <span>{t(hl)}</span>
                       </li>
                     ))}
@@ -952,14 +982,14 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
 
                   {/* Key Files Chips */}
                   <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#64748B]">
+                    <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                       <FolderGit2 className="h-3.5 w-3.5" />
                       {t(GALLERY_CODE_STRINGS.codeShowcase.filesLabel)}:
                     </span>
                     {repo.files.map((file) => (
                       <span
                         key={`${repo.id}-${file}`}
-                        className="rounded-md border border-[#DDE9E3] bg-[#F7FAF8] px-2 py-0.5 font-mono text-[11px] text-[#0F172A]"
+                        className="rounded-md border border-[#DDE9E3] bg-[#F7FAF8] px-2 py-0.5 font-mono text-[11px] text-[#0F172A] dark:border-[#1F3B32] dark:bg-[#0A1612] dark:text-[#ECFDF5]"
                       >
                         {file}
                       </span>
@@ -968,7 +998,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                 </div>
 
                 {/* Action Footer */}
-                <div className="no-print mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDE9E3]/80 pt-3.5">
+                <div className="no-print mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDE9E3]/80 pt-3.5 dark:border-[#1F3B32]">
                   <button
                     type="button"
                     onClick={() =>
@@ -976,10 +1006,10 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                     }
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                       repo.isAudioPack
-                        ? 'border border-[#10B981] bg-[#EBF6F1] text-[#0B4F3A] hover:bg-[#10B981] hover:text-white'
+                        ? 'border border-[#10B981] bg-[#EBF6F1] text-[#0B4F3A] hover:bg-[#10B981] hover:text-white dark:border-[#34D399]/50 dark:bg-[#142721] dark:text-[#34D399] dark:hover:bg-[#34D399] dark:hover:text-[#052219]'
                         : isSelectedRepo
-                          ? 'bg-[#0B4F3A] text-white'
-                          : 'border border-[#C2D9CE] bg-white text-[#0B4F3A] hover:bg-[#0B4F3A] hover:text-white'
+                          ? 'eco-accent-btn'
+                          : 'border border-[#C2D9CE] bg-white text-[#0B4F3A] hover:bg-[#0B4F3A] hover:text-white dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#ECFDF5] dark:hover:border-[#34D399] dark:hover:bg-[#10B981] dark:hover:text-[#052219]'
                     }`}
                   >
                     {repo.isAudioPack ? (
@@ -999,7 +1029,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                     href={repo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] bg-[#F7FAF8] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-[#0F172A] hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE9E3] bg-[#F7FAF8] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-[#0F172A] hover:text-white dark:border-[#1F3B32] dark:bg-[#0A1612] dark:text-[#CBD5E1] dark:hover:border-[#34D399] dark:hover:bg-[#142721] dark:hover:text-[#ECFDF5]"
                   >
                     <GitHubMark className="h-3.5 w-3.5" />
                     <span>{t(GALLERY_CODE_STRINGS.codeShowcase.openRepoBtn)}</span>
@@ -1014,7 +1044,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
         {/* Interactive Dark-Slate IDE Code Viewer */}
         <div
           ref={ideRef}
-          className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1220] text-slate-100 shadow-xl"
+          className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1220] text-slate-100 shadow-xl dark:border-[#1F3B32] dark:shadow-2xl"
         >
           {/* Copy Confirmation Floating Toast */}
           {toastVisible && (
@@ -1183,39 +1213,86 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
            =================================================================== */}
         <div
           ref={audioPackRef}
-          className="eco-card border-[#C2D9CE] bg-gradient-to-br from-white via-[#F7FAF8] to-[#EBF6F1]/70 p-5 sm:p-6"
+          className="eco-card border-[#C2D9CE] bg-gradient-to-br from-white via-[#F7FAF8] to-[#EBF6F1]/70 p-5 dark:border-[#1F3B32] dark:from-[#0E1C18] dark:via-[#0B1714] dark:to-[#122922]/85 sm:p-6"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] bg-white px-3 py-1 text-[11px] font-bold text-[#0B4F3A]">
-                <Volume2 className="h-3.5 w-3.5 text-[#10B981]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] bg-white px-3 py-1 text-[11px] font-bold text-[#0B4F3A] dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#34D399]">
+                <Volume2 className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
                 <span>{t(GALLERY_CODE_STRINGS.audioPack.badge)}</span>
               </div>
 
-              <h4 className="mt-2.5 text-base font-extrabold text-[#0F172A] sm:text-lg">
+              <h4 className="mt-2.5 text-base font-extrabold text-[#0F172A] dark:text-[#ECFDF5] sm:text-lg">
                 {t(GALLERY_CODE_STRINGS.audioPack.title)}
               </h4>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+              <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(GALLERY_CODE_STRINGS.audioPack.subtitle)}
               </p>
             </div>
 
-            <a
-              href="https://github.com/Hans21223/Ecobottlesound.mp3"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="no-print inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-[#C2D9CE] bg-white px-3.5 py-2 text-xs font-bold text-[#0B4F3A] transition-colors hover:border-[#0B4F3A] hover:bg-[#0B4F3A] hover:text-white"
-            >
-              <GitHubMark className="h-3.5 w-3.5" />
-              <span>Ecobottlesound.mp3</span>
-              <ExternalLink className="h-3 w-3" />
-            </a>
+            <div className="no-print flex shrink-0 flex-wrap items-center gap-2 self-start">
+              {/* Global Settings Sound Sync Toggle */}
+              <button
+                type="button"
+                onClick={() => setSoundEnabled(!settings.soundEnabled)}
+                aria-pressed={!settings.soundEnabled}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
+                  settings.soundEnabled
+                    ? 'border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A] hover:border-[#10B981] dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#34D399] dark:hover:border-[#34D399]'
+                    : 'border-amber-300 bg-[#FEF9C3] text-[#854D0E] hover:bg-amber-200/80 dark:border-[#FBBF24]/45 dark:bg-[#FBBF24]/15 dark:text-[#FDE68A] dark:hover:bg-[#FBBF24]/25'
+                }`}
+              >
+                {settings.soundEnabled ? (
+                  <>
+                    <Volume2 className="h-3.5 w-3.5" />
+                    <span>{t(GALLERY_CODE_STRINGS.audioPack.soundOnChip)}</span>
+                  </>
+                ) : (
+                  <>
+                    <VolumeX className="h-3.5 w-3.5" />
+                    <span>{t(GALLERY_CODE_STRINGS.audioPack.soundOffChip)}</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href="https://github.com/Hans21223/Ecobottlesound.mp3"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C2D9CE] bg-white px-3.5 py-2 text-xs font-bold text-[#0B4F3A] transition-colors hover:border-[#0B4F3A] hover:bg-[#0B4F3A] hover:text-white dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#34D399] dark:hover:border-[#34D399] dark:hover:bg-[#10B981] dark:hover:text-[#052219]"
+              >
+                <GitHubMark className="h-3.5 w-3.5" />
+                <span>Ecobottlesound.mp3</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
+
+          {/* Global Sound Muted Banner */}
+          {!settings.soundEnabled && (
+            <div
+              role="status"
+              className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-[#FEF9C3]/80 px-4 py-2.5 text-xs font-medium text-[#854D0E] dark:border-[#FBBF24]/35 dark:bg-[#FBBF24]/12 dark:text-[#FDE68A]"
+            >
+              <span className="inline-flex items-center gap-2">
+                <VolumeX className="h-4 w-4 shrink-0" />
+                <span>{t(GALLERY_CODE_STRINGS.audioPack.soundMutedNotice)}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setSoundEnabled(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#854D0E] px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-[#713F12] dark:bg-[#FBBF24] dark:text-[#1C1003] dark:hover:bg-[#FDE047]"
+              >
+                <Volume2 className="h-3.5 w-3.5" />
+                <span>{t(GALLERY_CODE_STRINGS.audioPack.unmuteBtn)}</span>
+              </button>
+            </div>
+          )}
 
           {audioError && (
             <div
               role="alert"
-              className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700"
+              className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 dark:border-rose-500/35 dark:bg-rose-950/60 dark:text-rose-200"
             >
               {t(GALLERY_CODE_STRINGS.audioPack.errorStatus)} ({audioError})
             </div>
@@ -1226,6 +1303,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
             {AUDIO_PACK_FILES.map((item) => {
               const isPlaying = playingAudioId === item.id;
               const accent = AUDIO_ACCENTS[item.accent];
+              const isMuted = !settings.soundEnabled;
 
               return (
                 <div
@@ -1233,25 +1311,30 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                   className={`flex flex-col justify-between rounded-xl border p-3.5 transition-all ${
                     isPlaying
                       ? accent.activeRing
-                      : 'border-[#DDE9E3] bg-white hover:border-[#10B981]/60 hover:shadow-xs'
+                      : 'border-[#DDE9E3] bg-white hover:border-[#10B981]/60 hover:shadow-xs dark:border-[#1F3B32] dark:bg-[#0A1612]/90 dark:hover:border-[#34D399]/60'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <button
                       type="button"
                       onClick={() => handleToggleAudio(item)}
+                      disabled={isMuted}
                       aria-label={
                         isPlaying
                           ? `${t(GALLERY_CODE_STRINGS.audioPack.stopLabel)} ${item.filename}`
                           : `${t(GALLERY_CODE_STRINGS.audioPack.playLabel)} ${item.filename}`
                       }
-                      className={`no-print flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all active:scale-95 ${
-                        isPlaying
-                          ? 'bg-[#0B4F3A] text-white shadow-sm'
-                          : 'border border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A] hover:bg-[#0B4F3A] hover:text-white'
+                      className={`no-print flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all ${
+                        isMuted
+                          ? 'cursor-not-allowed border border-[#DDE9E3] bg-[#F1F5F9] text-[#94A3B8] dark:border-[#1F3B32] dark:bg-[#142721]/60 dark:text-[#64748B]'
+                          : isPlaying
+                            ? 'eco-accent-btn shadow-sm active:scale-95'
+                            : 'border border-[#C2D9CE] bg-[#EBF6F1] text-[#0B4F3A] hover:bg-[#0B4F3A] hover:text-white active:scale-95 dark:border-[#2E5649] dark:bg-[#142721] dark:text-[#34D399] dark:hover:bg-[#34D399] dark:hover:text-[#052219]'
                       }`}
                     >
-                      {isPlaying ? (
+                      {isMuted ? (
+                        <VolumeX className="h-4 w-4" />
+                      ) : isPlaying ? (
                         <Square className="h-4 w-4 fill-current" />
                       ) : (
                         <Play className="ml-0.5 h-4 w-4 fill-current" />
@@ -1260,7 +1343,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <span className="font-mono text-xs font-extrabold text-[#0F172A]">
+                        <span className="font-mono text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                           {item.filename}
                         </span>
                         <span
@@ -1270,31 +1353,31 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                         </span>
                       </div>
 
-                      <div className="mt-1 text-xs font-bold text-[#0B4F3A]">
+                      <div className="mt-1 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                         {t(item.label)}
                       </div>
-                      <p className="mt-0.5 text-[11px] leading-snug text-[#475569]">
+                      <p className="mt-0.5 text-[11px] leading-snug text-[#475569] dark:text-[#CBD5E1]">
                         {t(item.trigger)}
                       </p>
                     </div>
                   </div>
 
                   {/* Playback Progress / File Meta */}
-                  <div className="mt-3 border-t border-[#DDE9E3]/70 pt-2">
+                  <div className="mt-3 border-t border-[#DDE9E3]/70 pt-2 dark:border-[#1F3B32]">
                     {isPlaying ? (
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between text-[10px] font-bold text-[#0B4F3A]">
+                        <div className="flex items-center justify-between text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                           <span className="inline-flex items-center gap-1.5">
-                            <span className="inline-flex items-end gap-0.5 h-3" aria-hidden="true">
-                              <span className="h-2 w-0.5 animate-pulse rounded-full bg-[#10B981]" />
-                              <span className="h-3 w-0.5 animate-pulse rounded-full bg-[#0B4F3A]" />
-                              <span className="h-1.5 w-0.5 animate-pulse rounded-full bg-[#10B981]" />
+                            <span className="inline-flex h-3 items-end gap-0.5" aria-hidden="true">
+                              <span className="h-2 w-0.5 animate-pulse rounded-full bg-[#10B981] dark:bg-[#34D399]" />
+                              <span className="h-3 w-0.5 animate-pulse rounded-full bg-[#0B4F3A] dark:bg-[#6EE7B7]" />
+                              <span className="h-1.5 w-0.5 animate-pulse rounded-full bg-[#10B981] dark:bg-[#34D399]" />
                             </span>
                             {t(GALLERY_CODE_STRINGS.audioPack.playingStatus)}
                           </span>
                           <span className="font-mono">{Math.round(audioProgress)}%</span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#DDE9E3]">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#DDE9E3] dark:bg-[#1F3B32]">
                           <div
                             className={`h-full rounded-full transition-all duration-150 ${accent.bar}`}
                             style={{ width: `${Math.max(4, audioProgress)}%` }}
@@ -1302,7 +1385,7 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
                         </div>
                       </div>
                     ) : (
-                      <div className="flex items-center justify-between font-mono text-[10px] text-[#64748B]">
+                      <div className="flex items-center justify-between font-mono text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                         <span>SPIFFS: {item.spiffsPath}</span>
                         <span>{item.sizeLabel}</span>
                       </div>
@@ -1313,9 +1396,11 @@ export const GalleryAndCodeSection: React.FC<GalleryAndCodeSectionProps> = ({
             })}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDE9E3] bg-white/80 px-3.5 py-2 font-mono text-[11px] text-[#475569]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDE9E3] bg-white/80 px-3.5 py-2 font-mono text-[11px] text-[#475569] dark:border-[#1F3B32] dark:bg-[#0A1612]/80 dark:text-[#CBD5E1]">
             <span>{t(GALLERY_CODE_STRINGS.audioPack.pinoutNote)}</span>
-            <span className="font-bold text-[#0B4F3A]">6 MP3 • 718 KB SPIFFS</span>
+            <span className="font-bold text-[#0B4F3A] dark:text-[#34D399]">
+              6 MP3 • 718 KB SPIFFS
+            </span>
           </div>
         </div>
       </div>

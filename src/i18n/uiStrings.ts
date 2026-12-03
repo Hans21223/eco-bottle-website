@@ -138,6 +138,26 @@ export const UI_STRINGS = {
       en: 'Select language',
       jp: '言語を選択',
     },
+    switchToDark: {
+      th: 'เปลี่ยนเป็นโหมดมืด',
+      en: 'Switch to Dark Mode',
+      jp: 'ダークモードに切替',
+    },
+    switchToLight: {
+      th: 'เปลี่ยนเป็นโหมดสว่าง',
+      en: 'Switch to Light Mode',
+      jp: 'ライトモードに切替',
+    },
+    openSettings: {
+      th: 'ตั้งค่าการแสดงผล',
+      en: 'Display settings',
+      jp: '表示設定を開く',
+    },
+    settingsShort: {
+      th: 'ตั้งค่า',
+      en: 'Settings',
+      jp: '設定',
+    },
   },
   hero: {
     academicPill: {

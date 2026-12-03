@@ -129,40 +129,40 @@ const STATE_BADGE_MAP: Record<
   { pill: string; ring: string; dot: string; activeCard: string }
 > = {
   emerald: {
-    pill: 'bg-[#EBF6F1] text-[#0B4F3A] border-[#10B981]/50',
+    pill: 'bg-[#EBF6F1] dark:bg-[#10B981]/20 text-[#0B4F3A] dark:text-[#6EE7B7] border-[#10B981]/50 dark:border-[#34D399]/40',
     ring: 'ring-[#10B981]/35',
-    dot: 'bg-[#10B981]',
-    activeCard: 'border-[#0B4F3A] bg-[#EBF6F1] shadow-md',
+    dot: 'bg-[#10B981] dark:bg-[#34D399]',
+    activeCard: 'border-[#0B4F3A] dark:border-[#34D399] bg-[#EBF6F1] dark:bg-[#10B981]/15 shadow-md',
   },
   amber: {
-    pill: 'bg-[#FEF9C3] text-[#854D0E] border-[#EAB308]',
+    pill: 'bg-[#FEF9C3] dark:bg-[#FBBF24]/20 text-[#854D0E] dark:text-[#FDE68A] border-[#EAB308] dark:border-[#FBBF24]/45',
     ring: 'ring-[#EAB308]/35',
-    dot: 'bg-[#EAB308]',
-    activeCard: 'border-[#EAB308] bg-[#FEF9C3]/75 shadow-md',
+    dot: 'bg-[#EAB308] dark:bg-[#FBBF24]',
+    activeCard: 'border-[#EAB308] dark:border-[#FBBF24] bg-[#FEF9C3]/75 dark:bg-[#FBBF24]/15 shadow-md',
   },
   sky: {
-    pill: 'bg-sky-100 text-sky-900 border-sky-300',
+    pill: 'bg-sky-100 dark:bg-sky-500/20 text-sky-900 dark:text-sky-200 border-sky-300 dark:border-sky-400/45',
     ring: 'ring-sky-400/35',
-    dot: 'bg-sky-500',
-    activeCard: 'border-sky-500 bg-sky-50 shadow-md',
+    dot: 'bg-sky-500 dark:bg-sky-400',
+    activeCard: 'border-sky-500 dark:border-sky-400 bg-sky-50 dark:bg-sky-500/15 shadow-md',
   },
   violet: {
-    pill: 'bg-violet-100 text-violet-900 border-violet-300',
+    pill: 'bg-violet-100 dark:bg-violet-500/20 text-violet-900 dark:text-violet-200 border-violet-300 dark:border-violet-400/45',
     ring: 'ring-violet-400/35',
-    dot: 'bg-violet-500',
-    activeCard: 'border-violet-500 bg-violet-50 shadow-md',
+    dot: 'bg-violet-500 dark:bg-violet-400',
+    activeCard: 'border-violet-500 dark:border-violet-400 bg-violet-50 dark:bg-violet-500/15 shadow-md',
   },
   rose: {
-    pill: 'bg-rose-100 text-rose-900 border-rose-300',
+    pill: 'bg-rose-100 dark:bg-rose-500/20 text-rose-900 dark:text-rose-200 border-rose-300 dark:border-rose-400/45',
     ring: 'ring-rose-400/35',
-    dot: 'bg-rose-500',
-    activeCard: 'border-rose-500 bg-rose-50 shadow-md',
+    dot: 'bg-rose-500 dark:bg-rose-400',
+    activeCard: 'border-rose-500 dark:border-rose-400 bg-rose-50 dark:bg-rose-500/15 shadow-md',
   },
   slate: {
-    pill: 'bg-slate-200 text-slate-800 border-slate-400',
+    pill: 'bg-slate-200 dark:bg-slate-700/60 text-slate-800 dark:text-slate-200 border-slate-400 dark:border-slate-500',
     ring: 'ring-slate-400/35',
-    dot: 'bg-slate-600',
-    activeCard: 'border-slate-600 bg-slate-100 shadow-md',
+    dot: 'bg-slate-600 dark:bg-slate-400',
+    activeCard: 'border-slate-600 dark:border-slate-400 bg-slate-100 dark:bg-slate-700/40 shadow-md',
   },
 };
 
@@ -300,12 +300,12 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
   return (
     <div id="chapter-3-uml" data-section-anchor className="scroll-mt-24 space-y-6">
       {/* Sub-anchor Editorial Divider */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] pb-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-3 py-1 text-xs font-bold text-[#0B4F3A]">
-          <Layers className="h-3.5 w-3.5 text-[#10B981]" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE9E3] dark:border-[#1F3B32] pb-3">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#122922] px-3 py-1 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+          <Layers className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
           {t(LABELS.subBadge)}
         </span>
-        <span className="font-mono text-[11px] font-bold text-[#64748B]">
+        <span className="font-mono text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
           {t(LABELS.figureRangeBadge)}
         </span>
       </div>
@@ -313,8 +313,8 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
       {/* Main UML 5-Tab Card Shell */}
       <div className="eco-card overflow-hidden">
         {/* Top Tab Navigation Header */}
-        <div className="border-b border-[#DDE9E3] bg-[#F7FAF8] p-4 sm:p-6 space-y-4">
-          <p className="text-xs sm:text-sm leading-relaxed text-[#475569]">
+        <div className="border-b border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#0A1612] p-4 sm:p-6 space-y-4">
+          <p className="text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
             {t(LABELS.hubSubtitle)}
           </p>
 
@@ -334,21 +334,25 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition-all ${
                     isSelected
-                      ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-sm'
-                      : 'border-[#DDE9E3] bg-white text-[#0F172A] hover:border-[#10B981] hover:bg-[#EBF6F1]/60'
+                      ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219] shadow-sm'
+                      : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399] hover:bg-[#EBF6F1]/60 dark:hover:bg-[#142721]'
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
-                        isSelected ? 'text-[#EAB308]' : 'text-[#059669]'
+                        isSelected
+                          ? 'text-[#EAB308] dark:text-[#052219]'
+                          : 'text-[#059669] dark:text-[#34D399]'
                       }`}
                     />
                     <span className="truncate">{t(LABELS.tabs[tab.id])}</span>
                   </span>
                   <span
                     className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
-                      isSelected ? 'bg-white/15 text-emerald-100' : 'bg-[#F7FAF8] text-[#64748B]'
+                      isSelected
+                        ? 'bg-white/15 dark:bg-black/15 text-emerald-100 dark:text-[#052219]'
+                        : 'bg-[#F7FAF8] dark:bg-[#142721] text-[#64748B] dark:text-[#94A3B8]'
                     }`}
                   >
                     {tab.count}
@@ -366,14 +370,14 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
           <div className="p-5 sm:p-7 space-y-6">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {useCaseOverview.sectionNo}
                 </span>
-                <h3 className="text-lg font-extrabold text-[#0F172A]">
+                <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(useCaseOverview.title)}
                 </h3>
               </div>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(useCaseOverview.description)}
               </p>
             </div>
@@ -392,12 +396,14 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
 
               <div className="space-y-3 lg:col-span-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#0B4F3A]">{t(LABELS.actorsTitle)}</span>
+                  <span className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                    {t(LABELS.actorsTitle)}
+                  </span>
                   {selectedActor !== 'all' && (
                     <button
                       type="button"
                       onClick={() => setSelectedActor('all')}
-                      className="text-[11px] font-bold text-[#059669] hover:underline"
+                      className="text-[11px] font-bold text-[#059669] dark:text-[#34D399] hover:underline"
                     >
                       {t(LABELS.allActors)}
                     </button>
@@ -416,15 +422,17 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                         }
                         className={`w-full rounded-xl border p-3.5 text-left transition-all ${
                           isSelected
-                            ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-sm'
-                            : 'border-[#DDE9E3] bg-[#F7FAF8] text-[#0F172A] hover:border-[#10B981]'
+                            ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#12362A] text-white shadow-sm'
+                            : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-2 text-xs font-extrabold">
                             <UserCheck
                               className={`h-4 w-4 ${
-                                isSelected ? 'text-[#EAB308]' : 'text-[#10B981]'
+                                isSelected
+                                  ? 'text-[#EAB308] dark:text-[#FBBF24]'
+                                  : 'text-[#10B981] dark:text-[#34D399]'
                               }`}
                             />
                             {t(actor.name)}
@@ -433,7 +441,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                             className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                               isSelected
                                 ? 'bg-white/15 text-emerald-100'
-                                : 'bg-white text-[#0B4F3A]'
+                                : 'bg-white dark:bg-[#0E1C18] text-[#0B4F3A] dark:text-[#34D399]'
                             }`}
                           >
                             {
@@ -446,7 +454,9 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                         </div>
                         <p
                           className={`mt-1.5 text-[11px] leading-relaxed ${
-                            isSelected ? 'text-emerald-100/90' : 'text-[#475569]'
+                            isSelected
+                              ? 'text-emerald-100/90'
+                              : 'text-[#475569] dark:text-[#CBD5E1]'
                           }`}
                         >
                           {t(actor.role)}
@@ -459,22 +469,22 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
             </div>
 
             {/* Search & Accordion Toolbar */}
-            <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-3">
+            <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-3">
               <div className="relative flex-1 min-w-[220px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B] dark:text-[#94A3B8]" />
                 <input
                   type="text"
                   value={ucQuery}
                   onChange={(e) => setUcQuery(e.target.value)}
                   placeholder={t(LABELS.searchPlaceholder)}
-                  className="w-full rounded-lg border border-[#DDE9E3] bg-white py-2 pl-9 pr-8 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#10B981] focus:outline-none"
+                  className="w-full rounded-lg border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0A1612] py-2 pl-9 pr-8 text-xs text-[#0F172A] dark:text-[#ECFDF5] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:border-[#10B981] dark:focus:border-[#34D399] focus:outline-none"
                 />
                 {ucQuery && (
                   <button
                     type="button"
                     onClick={() => setUcQuery('')}
                     aria-label={t(LABELS.clearSearch)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0F172A]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#ECFDF5]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -485,14 +495,14 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 <button
                   type="button"
                   onClick={() => setExpandedUcIds(useCaseOverview.useCases.map((u) => u.id))}
-                  className="rounded-lg border border-[#DDE9E3] bg-white px-3 py-1.5 text-xs font-bold text-[#0B4F3A] hover:border-[#10B981]"
+                  className="rounded-lg border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-3 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] hover:border-[#10B981] dark:hover:border-[#34D399]"
                 >
                   {t(LABELS.expandAll)}
                 </button>
                 <button
                   type="button"
                   onClick={() => setExpandedUcIds([])}
-                  className="rounded-lg border border-[#DDE9E3] bg-white px-3 py-1.5 text-xs font-bold text-[#475569] hover:border-[#10B981]"
+                  className="rounded-lg border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-3 py-1.5 text-xs font-bold text-[#475569] dark:text-[#CBD5E1] hover:border-[#10B981] dark:hover:border-[#34D399]"
                 >
                   {t(LABELS.collapseAll)}
                 </button>
@@ -502,7 +512,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
             {/* Accordion of All 9 Use Cases (UC01 - UC09 / Tables 3.2 - 3.10) */}
             <div className="space-y-3">
               {filteredUseCases.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#C2D9CE] bg-[#F7FAF8] p-8 text-center text-xs font-semibold text-[#64748B]">
+                <div className="rounded-xl border border-dashed border-[#C2D9CE] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#142721] p-8 text-center text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
                   {t(LABELS.noUcMatch)}
                 </div>
               ) : (
@@ -512,29 +522,31 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                     <div
                       key={uc.id}
                       className={`overflow-hidden rounded-2xl border transition-colors ${
-                        isOpen ? 'border-[#0B4F3A]/40 bg-white shadow-xs' : 'border-[#DDE9E3] bg-white'
+                        isOpen
+                          ? 'border-[#0B4F3A]/40 dark:border-[#34D399]/50 bg-white dark:bg-[#0E1C18] shadow-xs'
+                          : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18]'
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => toggleUc(uc.id)}
                         aria-expanded={isOpen}
-                        className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#F7FAF8]"
+                        className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#F7FAF8] dark:hover:bg-[#142721]"
                       >
                         <div className="flex flex-wrap items-center gap-2 min-w-0">
-                          <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-extrabold text-white">
+                          <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-extrabold text-white dark:text-[#052219]">
                             {uc.id}
                           </span>
-                          <span className="rounded-md bg-[#FEF9C3] px-2 py-0.5 font-mono text-[11px] font-bold text-[#854D0E]">
+                          <span className="rounded-md bg-[#FEF9C3] dark:bg-[#FBBF24]/20 px-2 py-0.5 font-mono text-[11px] font-bold text-[#854D0E] dark:text-[#FDE68A]">
                             {t(uc.tableNo)}
                           </span>
-                          <span className="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                          <span className="text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                             {t(uc.title)}
                           </span>
                           {uc.relationships?.map((rel, rIdx) => (
                             <span
                               key={rIdx}
-                              className="hidden sm:inline-flex rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A]"
+                              className="hidden sm:inline-flex rounded-full border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]"
                             >
                               {t(rel)}
                             </span>
@@ -542,11 +554,11 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                         </div>
 
                         <div className="flex shrink-0 items-center gap-2">
-                          <span className="hidden md:inline-flex rounded-full bg-[#F7FAF8] px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
+                          <span className="hidden md:inline-flex rounded-full bg-[#F7FAF8] dark:bg-[#142721] px-2.5 py-0.5 text-[11px] font-semibold text-[#475569] dark:text-[#CBD5E1]">
                             {t(uc.primaryActor)}
                           </span>
                           <ChevronDown
-                            className={`h-4 w-4 text-[#0B4F3A] transition-transform ${
+                            className={`h-4 w-4 text-[#0B4F3A] dark:text-[#34D399] transition-transform ${
                               isOpen ? 'rotate-180' : ''
                             }`}
                           />
@@ -554,22 +566,22 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                       </button>
 
                       {isOpen && (
-                        <div className="border-t border-[#DDE9E3] bg-[#F7FAF8]/60 p-4 sm:p-5 space-y-4">
+                        <div className="border-t border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8]/60 dark:bg-[#0A1612] p-4 sm:p-5 space-y-4">
                           {/* Metadata Strip */}
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <div className="rounded-xl border border-[#DDE9E3] bg-white p-3">
-                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#059669]">
+                            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3">
+                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#059669] dark:text-[#34D399]">
                                 {t(LABELS.primaryActor)}
                               </div>
-                              <div className="mt-0.5 text-xs font-bold text-[#0F172A]">
+                              <div className="mt-0.5 text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                                 {t(uc.primaryActor)}
                               </div>
                             </div>
-                            <div className="rounded-xl border border-[#DDE9E3] bg-white p-3">
-                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">
+                            <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3">
+                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">
                                 {t(LABELS.stakeholder)}
                               </div>
-                              <div className="mt-0.5 text-xs font-bold text-[#0F172A]">
+                              <div className="mt-0.5 text-xs font-bold text-[#0F172A] dark:text-[#ECFDF5]">
                                 {t(uc.stakeholderActor)}
                               </div>
                             </div>
@@ -581,7 +593,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                               {uc.relationships.map((rel, rIdx) => (
                                 <span
                                   key={rIdx}
-                                  className="rounded-full border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A]"
+                                  className="rounded-full border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]"
                                 >
                                   {t(rel)}
                                 </span>
@@ -590,17 +602,17 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                           )}
 
                           {/* Main Flow */}
-                          <div className="rounded-xl border border-[#DDE9E3] bg-white p-4">
-                            <div className="mb-2.5 text-xs font-bold text-[#0B4F3A]">
+                          <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-4">
+                            <div className="mb-2.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                               {t(LABELS.mainFlow)}
                             </div>
                             <ol className="space-y-2">
                               {uc.mainFlow.map((step, sIdx) => (
                                 <li
                                   key={sIdx}
-                                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#334155]"
+                                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
                                 >
-                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF6F1] font-mono text-[10px] font-bold text-[#0B4F3A]">
+                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EBF6F1] dark:bg-[#10B981]/20 font-mono text-[10px] font-bold text-[#0B4F3A] dark:text-[#34D399]">
                                     {sIdx + 1}
                                   </span>
                                   <span>{t(step)}</span>
@@ -611,19 +623,19 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
 
                           {/* Pre / Post Conditions */}
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <div className="rounded-xl border border-[#FDE047] bg-[#FEF9C3]/40 p-3.5">
-                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#854D0E]">
+                            <div className="rounded-xl border border-[#FDE047] dark:border-[#FBBF24]/35 bg-[#FEF9C3]/40 dark:bg-[#FBBF24]/10 p-3.5">
+                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#854D0E] dark:text-[#FDE68A]">
                                 {t(LABELS.preCondition)}
                               </div>
-                              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                              <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                                 {t(uc.preCondition)}
                               </p>
                             </div>
-                            <div className="rounded-xl border border-[#C2D9CE] bg-[#EBF6F1]/60 p-3.5">
-                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#0B4F3A]">
+                            <div className="rounded-xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1]/60 dark:bg-[#10B981]/10 p-3.5">
+                              <div className="text-[10px] font-bold uppercase tracking-wide text-[#0B4F3A] dark:text-[#34D399]">
                                 {t(LABELS.postCondition)}
                               </div>
-                              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                              <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                                 {t(uc.postCondition)}
                               </p>
                             </div>
@@ -634,17 +646,17 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                             <button
                               type="button"
                               onClick={() => handleJumpToDiagramFromUc(uc.id, 'sequence')}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D9CE] bg-white px-3 py-1.5 text-xs font-bold text-[#0B4F3A] transition-colors hover:bg-[#EBF6F1]"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D9CE] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-3 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:bg-[#EBF6F1] dark:hover:bg-[#142721]"
                             >
-                              <GitCommitHorizontal className="h-3.5 w-3.5 text-[#10B981]" />
+                              <GitCommitHorizontal className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
                               <span>{t(LABELS.jumpToSeq)}</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => handleJumpToDiagramFromUc(uc.id, 'activity')}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D9CE] bg-white px-3 py-1.5 text-xs font-bold text-[#0B4F3A] transition-colors hover:bg-[#EBF6F1]"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D9CE] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-3 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] transition-colors hover:bg-[#EBF6F1] dark:hover:bg-[#142721]"
                             >
-                              <Workflow className="h-3.5 w-3.5 text-[#10B981]" />
+                              <Workflow className="h-3.5 w-3.5 text-[#10B981] dark:text-[#34D399]" />
                               <span>{t(LABELS.jumpToAct)}</span>
                             </button>
                           </div>
@@ -665,14 +677,14 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
           <div className="p-5 sm:p-7 space-y-6">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {classDiagram.sectionNo}
                 </span>
-                <h3 className="text-lg font-extrabold text-[#0F172A]">
+                <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(classDiagram.title)}
                 </h3>
               </div>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(classDiagram.description)}
               </p>
             </div>
@@ -686,17 +698,17 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
             />
 
             {/* Interactive Relationship Pills */}
-            <div className="rounded-2xl border border-[#DDE9E3] bg-[#F7FAF8] p-4 space-y-3">
+            <div className="rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#0A1612] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A]">
-                  <GitMerge className="h-4 w-4 text-[#10B981]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
+                  <GitMerge className="h-4 w-4 text-[#10B981] dark:text-[#34D399]" />
                   <span>{t(LABELS.relationshipsTitle)}</span>
                 </div>
                 {selectedRelIdx !== null && (
                   <button
                     type="button"
                     onClick={() => setSelectedRelIdx(null)}
-                    className="text-[11px] font-bold text-[#059669] hover:underline"
+                    className="text-[11px] font-bold text-[#059669] dark:text-[#34D399] hover:underline"
                   >
                     {t(LABELS.clearHighlight)}
                   </button>
@@ -713,16 +725,16 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                       onClick={() => setSelectedRelIdx((prev) => (prev === idx ? null : idx))}
                       className={`inline-flex flex-wrap items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition-all ${
                         isSelected
-                          ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-sm'
-                          : 'border-[#DDE9E3] bg-white text-[#0F172A] hover:border-[#10B981]'
+                          ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#12362A] text-white shadow-sm'
+                          : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399]'
                       }`}
                     >
                       <span className="font-mono font-extrabold">{rel.from}</span>
                       <span
                         className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                           isSelected
-                            ? 'bg-[#EAB308] text-[#0F172A]'
-                            : 'bg-[#EBF6F1] text-[#0B4F3A]'
+                            ? 'bg-[#EAB308] dark:bg-[#FBBF24] text-[#0F172A]'
+                            : 'bg-[#EBF6F1] dark:bg-[#10B981]/20 text-[#0B4F3A] dark:text-[#34D399]'
                         }`}
                       >
                         {rel.multiplicity}
@@ -730,7 +742,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                       <span className="font-mono font-extrabold">{rel.to}</span>
                       <span
                         className={`text-[11px] ${
-                          isSelected ? 'text-emerald-200' : 'text-[#64748B]'
+                          isSelected ? 'text-emerald-200' : 'text-[#64748B] dark:text-[#94A3B8]'
                         }`}
                       >
                         ({t(rel.label)} • {rel.type})
@@ -751,18 +763,18 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                     key={cls.name}
                     className={`flex flex-col overflow-hidden rounded-2xl border transition-all ${
                       isHighlighted
-                        ? 'border-[#0B4F3A] bg-white shadow-md ring-2 ring-[#10B981]/50'
+                        ? 'border-[#0B4F3A] dark:border-[#34D399] bg-white dark:bg-[#0E1C18] shadow-md ring-2 ring-[#10B981]/50'
                         : isDimmed
-                          ? 'border-[#DDE9E3] bg-white opacity-55'
-                          : 'border-[#C2D9CE] bg-white shadow-2xs hover:border-[#10B981]'
+                          ? 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] opacity-55'
+                          : 'border-[#C2D9CE] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] shadow-2xs hover:border-[#10B981] dark:hover:border-[#34D399]'
                     }`}
                   >
                     {/* Compartment 1: Class Header */}
                     <div
                       className={`border-b px-4 py-3 ${
                         isHighlighted
-                          ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white'
-                          : 'border-[#DDE9E3] bg-[#EBF6F1]/80 text-[#0B4F3A]'
+                          ? 'border-[#0B4F3A] dark:border-[#34D399]/50 bg-[#0B4F3A] dark:bg-[#12362A] text-white'
+                          : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#EBF6F1]/80 dark:bg-[#142721] text-[#0B4F3A] dark:text-[#34D399]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -770,8 +782,8 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                         <span
                           className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                             isHighlighted
-                              ? 'bg-[#EAB308] text-[#0F172A]'
-                              : 'bg-white text-[#0B4F3A]'
+                              ? 'bg-[#EAB308] dark:bg-[#FBBF24] text-[#0F172A]'
+                              : 'bg-white dark:bg-[#0E1C18] text-[#0B4F3A] dark:text-[#34D399]'
                           }`}
                         >
                           #0{cls.no}
@@ -779,7 +791,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                       </div>
                       <p
                         className={`mt-1 text-[11px] leading-snug ${
-                          isHighlighted ? 'text-emerald-100' : 'text-[#475569]'
+                          isHighlighted ? 'text-emerald-100' : 'text-[#475569] dark:text-[#CBD5E1]'
                         }`}
                       >
                         {t(cls.role)}
@@ -787,23 +799,25 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                     </div>
 
                     {/* Compartment 2: Attributes */}
-                    <div className="flex-1 border-b border-[#DDE9E3] px-4 py-3 space-y-1.5">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                    <div className="flex-1 border-b border-[#DDE9E3] dark:border-[#1F3B32] px-4 py-3 space-y-1.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                         {t(LABELS.attributesLabel)}
                       </div>
                       {cls.attributes.map((attr) => (
                         <div
                           key={attr.name}
-                          className="rounded-lg bg-[#F7FAF8] px-2.5 py-1.5"
+                          className="rounded-lg bg-[#F7FAF8] dark:bg-[#142721] px-2.5 py-1.5"
                           title={t(attr.description)}
                         >
                           <div className="flex items-center justify-between gap-1 font-mono text-[11px]">
-                            <span className="font-bold text-[#0F172A]">- {attr.name}</span>
-                            <span className="rounded bg-[#EBF6F1] px-1.5 py-0.5 text-[10px] font-semibold text-[#0B4F3A]">
+                            <span className="font-bold text-[#0F172A] dark:text-[#ECFDF5]">
+                              - {attr.name}
+                            </span>
+                            <span className="rounded bg-[#EBF6F1] dark:bg-[#10B981]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#0B4F3A] dark:text-[#34D399]">
                               {attr.type}
                             </span>
                           </div>
-                          <div className="mt-0.5 text-[10px] text-[#64748B]">
+                          <div className="mt-0.5 text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                             {t(attr.description)}
                           </div>
                         </div>
@@ -811,15 +825,15 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                     </div>
 
                     {/* Compartment 3: Methods */}
-                    <div className="bg-white px-4 py-3 space-y-1.5">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                    <div className="bg-white dark:bg-[#0E1C18] px-4 py-3 space-y-1.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                         {t(LABELS.methodsLabel)}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {cls.methods.map((method) => (
                           <span
                             key={method}
-                            className="rounded-md border border-[#C2D9CE] bg-[#EBF6F1]/70 px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A]"
+                            className="rounded-md border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1]/70 dark:bg-[#10B981]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B4F3A] dark:text-[#34D399]"
                           >
                             {method}
                           </span>
@@ -850,14 +864,16 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                       onClick={() => setActiveSeqIdx(idx)}
                       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-xs font-bold transition-all ${
                         isActive
-                          ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-sm'
-                          : 'border-[#DDE9E3] bg-[#F7FAF8] text-[#0F172A] hover:border-[#10B981]'
+                          ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219] shadow-sm'
+                          : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399]'
                       }`}
                     >
                       <span>{sd.id}</span>
                       <span
                         className={`text-[10px] ${
-                          isActive ? 'text-emerald-200' : 'text-[#64748B]'
+                          isActive
+                            ? 'text-emerald-200 dark:text-[#052219]/80'
+                            : 'text-[#64748B] dark:text-[#94A3B8]'
                         }`}
                       >
                         ({sd.ucId})
@@ -871,9 +887,11 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 <button
                   type="button"
                   onClick={() =>
-                    setActiveSeqIdx((prev) => (prev - 1 + sequenceDiagrams.length) % sequenceDiagrams.length)
+                    setActiveSeqIdx(
+                      (prev) => (prev - 1 + sequenceDiagrams.length) % sequenceDiagrams.length
+                    )
                   }
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] hover:border-[#10B981]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] hover:border-[#10B981] dark:hover:border-[#34D399]"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   <span>{t(LABELS.prevDiagram)}</span>
@@ -881,7 +899,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 <button
                   type="button"
                   onClick={() => setActiveSeqIdx((prev) => (prev + 1) % sequenceDiagrams.length)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] hover:border-[#10B981]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] hover:border-[#10B981] dark:hover:border-[#34D399]"
                 >
                   <span>{t(LABELS.nextDiagram)}</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -892,29 +910,29 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
             {/* Active Sequence Diagram Details */}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {currentSeq.id} • {currentSeq.ucId}
                 </span>
-                <span className="rounded-md bg-[#EBF6F1] px-2 py-0.5 font-mono text-xs font-bold text-[#0B4F3A]">
+                <span className="rounded-md bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2 py-0.5 font-mono text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   {t(currentSeq.figureNo)}
                 </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(currentSeq.title)}
                 </h3>
               </div>
 
               {/* Participant Lifeline Chips */}
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+                <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">
                   {t(LABELS.participantsTitle)}:
                 </span>
                 {currentSeq.participants.map((part, pIdx) => (
                   <React.Fragment key={pIdx}>
-                    <span className="rounded-lg border border-[#C2D9CE] bg-[#EBF6F1] px-2.5 py-1 text-xs font-bold text-[#0B4F3A]">
+                    <span className="rounded-lg border border-[#C2D9CE] dark:border-[#2E5649] bg-[#EBF6F1] dark:bg-[#142721] px-2.5 py-1 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                       {t(part)}
                     </span>
                     {pIdx < currentSeq.participants.length - 1 && (
-                      <ArrowRight className="h-3.5 w-3.5 text-[#94A3B8]" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#94A3B8] dark:text-[#64748B]" />
                     )}
                   </React.Fragment>
                 ))}
@@ -932,19 +950,19 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 />
               </div>
 
-              <div className="rounded-2xl border border-[#DDE9E3] bg-[#F7FAF8] p-4 sm:p-5 space-y-3 lg:col-span-5">
+              <div className="rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#0A1612] p-4 sm:p-5 space-y-3 lg:col-span-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#0B4F3A]">
+                  <span className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                     {t(LABELS.stepByStepSeq)}
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-[#64748B]">
+                  <span className="font-mono text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                     {currentSeq.steps.length} {t(LABELS.stepsUnit)}
                   </span>
                 </div>
 
                 {currentSeq.hasLoopNote && (
-                  <div className="flex items-start gap-2 rounded-xl border border-[#FDE047] bg-[#FEF9C3]/70 p-3 text-xs font-semibold text-[#854D0E]">
-                    <Repeat className="mt-0.5 h-4 w-4 shrink-0 text-[#CA8A04]" />
+                  <div className="flex items-start gap-2 rounded-xl border border-[#FDE047] dark:border-[#FBBF24]/40 bg-[#FEF9C3]/70 dark:bg-[#FBBF24]/15 p-3 text-xs font-semibold text-[#854D0E] dark:text-[#FDE68A]">
+                    <Repeat className="mt-0.5 h-4 w-4 shrink-0 text-[#CA8A04] dark:text-[#FBBF24]" />
                     <span>{t(currentSeq.hasLoopNote)}</span>
                   </div>
                 )}
@@ -958,15 +976,15 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                         key={sIdx}
                         className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-xs leading-relaxed ${
                           isLoop
-                            ? 'border-[#FDE047] bg-[#FEF9C3]/40 text-[#713F12]'
-                            : 'border-[#DDE9E3] bg-white text-[#334155]'
+                            ? 'border-[#FDE047] dark:border-[#FBBF24]/35 bg-[#FEF9C3]/40 dark:bg-[#FBBF24]/10 text-[#713F12] dark:text-[#FDE68A]'
+                            : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] text-[#334155] dark:text-[#CBD5E1]'
                         }`}
                       >
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
                             isLoop
-                              ? 'bg-[#EAB308] text-[#0F172A]'
-                              : 'bg-[#0B4F3A] text-white'
+                              ? 'bg-[#EAB308] dark:bg-[#FBBF24] text-[#0F172A]'
+                              : 'bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219]'
                           }`}
                         >
                           {sIdx + 1}
@@ -998,14 +1016,16 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                       onClick={() => setActIndex(idx)}
                       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-xs font-bold transition-all ${
                         isActive
-                          ? 'border-[#0B4F3A] bg-[#0B4F3A] text-white shadow-sm'
-                          : 'border-[#DDE9E3] bg-[#F7FAF8] text-[#0F172A] hover:border-[#10B981]'
+                          ? 'border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#10B981] text-white dark:text-[#052219] shadow-sm'
+                          : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] text-[#0F172A] dark:text-[#ECFDF5] hover:border-[#10B981] dark:hover:border-[#34D399]'
                       }`}
                     >
                       <span>{ad.id}</span>
                       <span
                         className={`text-[10px] ${
-                          isActive ? 'text-emerald-200' : 'text-[#64748B]'
+                          isActive
+                            ? 'text-emerald-200 dark:text-[#052219]/80'
+                            : 'text-[#64748B] dark:text-[#94A3B8]'
                         }`}
                       >
                         ({ad.ucId})
@@ -1019,9 +1039,11 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 <button
                   type="button"
                   onClick={() =>
-                    setActIndex((prev) => (prev - 1 + activityDiagrams.length) % activityDiagrams.length)
+                    setActIndex(
+                      (prev) => (prev - 1 + activityDiagrams.length) % activityDiagrams.length
+                    )
                   }
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] hover:border-[#10B981]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] hover:border-[#10B981] dark:hover:border-[#34D399]"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   <span>{t(LABELS.prevDiagram)}</span>
@@ -1029,7 +1051,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 <button
                   type="button"
                   onClick={() => setActIndex((prev) => (prev + 1) % activityDiagrams.length)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] bg-white px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] hover:border-[#10B981]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-2.5 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] hover:border-[#10B981] dark:hover:border-[#34D399]"
                 >
                   <span>{t(LABELS.nextDiagram)}</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -1040,28 +1062,28 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
             {/* Active Activity Diagram Details */}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {currentAct.id} • {currentAct.ucId}
                 </span>
-                <span className="rounded-md bg-[#EBF6F1] px-2 py-0.5 font-mono text-xs font-bold text-[#0B4F3A]">
+                <span className="rounded-md bg-[#EBF6F1] dark:bg-[#10B981]/20 px-2 py-0.5 font-mono text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                   {t(currentAct.figureNo)}
                 </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(currentAct.title)}
                 </h3>
               </div>
 
               {/* Swimlane Badges */}
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+                <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">
                   {t(LABELS.swimlanesTitle)}:
                 </span>
                 {currentAct.swimlanes.map((lane, lIdx) => (
                   <span
                     key={lIdx}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D9CE] bg-[#F7FAF8] px-2.5 py-1 text-xs font-bold text-[#0B4F3A]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D9CE] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#142721] px-2.5 py-1 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]"
                   >
-                    <span className="flex h-4 w-4 items-center justify-center rounded bg-[#0B4F3A] font-mono text-[9px] text-white">
+                    <span className="flex h-4 w-4 items-center justify-center rounded bg-[#0B4F3A] dark:bg-[#10B981] font-mono text-[9px] text-white dark:text-[#052219]">
                       {lIdx + 1}
                     </span>
                     {t(lane)}
@@ -1081,12 +1103,12 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 />
               </div>
 
-              <div className="rounded-2xl border border-[#DDE9E3] bg-[#F7FAF8] p-4 sm:p-5 space-y-3 lg:col-span-5">
+              <div className="rounded-2xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#0A1612] p-4 sm:p-5 space-y-3 lg:col-span-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#0B4F3A]">
+                  <span className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                     {t(LABELS.stepByStepAct)}
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-[#64748B]">
+                  <span className="font-mono text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                     {currentAct.steps.length} {t(LABELS.stepsUnit)}
                   </span>
                 </div>
@@ -1095,9 +1117,9 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                   {currentAct.steps.map((step, sIdx) => (
                     <li
                       key={sIdx}
-                      className="flex items-start gap-2.5 rounded-xl border border-[#DDE9E3] bg-white p-2.5 text-xs leading-relaxed text-[#334155]"
+                      className="flex items-start gap-2.5 rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-2.5 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10B981] font-mono text-[10px] font-bold text-white">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10B981] font-mono text-[10px] font-bold text-white dark:text-[#052219]">
                         {sIdx + 1}
                       </span>
                       <span>{t(step)}</span>
@@ -1116,34 +1138,36 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
           <div className="p-5 sm:p-7 space-y-6">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-lg bg-[#0B4F3A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                <span className="rounded-lg bg-[#0B4F3A] dark:bg-[#10B981] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:text-[#052219]">
                   {stateDiagram.sectionNo}
                 </span>
-                <h3 className="text-lg font-extrabold text-[#0F172A]">
+                <h3 className="text-lg font-extrabold text-[#0F172A] dark:text-[#ECFDF5]">
                   {t(stateDiagram.title)}
                 </h3>
               </div>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                 {t(stateDiagram.description)}
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
               {/* Left: Interactive State Machine Stepper */}
-              <div className="rounded-2xl border border-[#C2D9CE] bg-[#F7FAF8] p-4 sm:p-5 space-y-5 lg:col-span-7">
+              <div className="rounded-2xl border border-[#C2D9CE] dark:border-[#2E5649] bg-[#F7FAF8] dark:bg-[#0A1612] p-4 sm:p-5 space-y-5 lg:col-span-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h4 className="flex items-center gap-2 text-sm sm:text-base font-extrabold text-[#0B4F3A]">
-                      <Sparkles className="h-4 w-4 text-[#EAB308]" />
+                    <h4 className="flex items-center gap-2 text-sm sm:text-base font-extrabold text-[#0B4F3A] dark:text-[#34D399]">
+                      <Sparkles className="h-4 w-4 text-[#EAB308] dark:text-[#FBBF24]" />
                       <span>{t(LABELS.stateStepperTitle)}</span>
                     </h4>
-                    <p className="mt-1 text-xs text-[#475569]">{t(LABELS.stateStepperSub)}</p>
+                    <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
+                      {t(LABELS.stateStepperSub)}
+                    </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleResetStateMachine}
-                    className="no-print inline-flex items-center gap-1.5 rounded-xl border border-[#DDE9E3] bg-white px-3 py-1.5 text-xs font-bold text-[#0B4F3A] hover:border-[#10B981]"
+                    className="no-print inline-flex items-center gap-1.5 rounded-xl border border-[#DDE9E3] dark:border-[#2E5649] bg-white dark:bg-[#0E1C18] px-3 py-1.5 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399] hover:border-[#10B981] dark:hover:border-[#34D399]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>{t(LABELS.resetMachine)}</span>
@@ -1152,26 +1176,30 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
 
                 {/* Live Telemetry Bar (Session Bottles & Simulated Bin Load 148/150) */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-[#DDE9E3] bg-white px-3.5 py-2.5 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#475569]">
+                  <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3.5 py-2.5 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#475569] dark:text-[#CBD5E1]">
                       {t(LABELS.sessionBottles)}
                     </span>
-                    <span className="font-mono text-base font-black text-[#0B4F3A]">
+                    <span className="font-mono text-base font-black text-[#0B4F3A] dark:text-[#34D399]">
                       {simSessionBottles} (+{simSessionBottles * 2} {t(LABELS.ptsUnit)})
                     </span>
                   </div>
-                  <div className="rounded-xl border border-[#DDE9E3] bg-white px-3.5 py-2.5">
+                  <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] px-3.5 py-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#475569]">{t(LABELS.binCapacity)}</span>
+                      <span className="font-semibold text-[#475569] dark:text-[#CBD5E1]">
+                        {t(LABELS.binCapacity)}
+                      </span>
                       <span
                         className={`font-mono font-black ${
-                          simBinCount >= 150 ? 'text-rose-600' : 'text-[#0B4F3A]'
+                          simBinCount >= 150
+                            ? 'text-rose-600 dark:text-rose-400'
+                            : 'text-[#0B4F3A] dark:text-[#34D399]'
                         }`}
                       >
                         {simBinCount} / 150
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EBF6F1]">
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#EBF6F1] dark:bg-[#142721]">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           simBinCount >= 150 ? 'bg-rose-500' : 'bg-[#10B981]'
@@ -1189,7 +1217,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                   } ${STATE_BADGE_MAP[activeStateObj.badgeColor].ring}`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#CBD5E1]">
                       {t(LABELS.currentStateLabel)}
                     </span>
                     <span
@@ -1206,16 +1234,16 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                     </span>
                   </div>
 
-                  <div className="mt-1.5 text-base sm:text-lg font-black text-[#0F172A]">
+                  <div className="mt-1.5 text-base sm:text-lg font-black text-[#0F172A] dark:text-[#ECFDF5]">
                     {t(activeStateObj.label)}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#334155]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
                     {t(activeStateObj.description)}
                   </p>
 
                   {/* Available Clickable Transitions */}
-                  <div className="mt-4 border-t border-black/10 pt-3.5">
-                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#475569]">
+                  <div className="mt-4 border-t border-black/10 dark:border-white/15 pt-3.5">
+                    <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#475569] dark:text-[#CBD5E1]">
                       {t(LABELS.availableTransitions)}
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1239,16 +1267,16 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                                     : tr.event
                                 )
                               }
-                              className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#0B4F3A] bg-[#0B4F3A] px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition-all hover:bg-[#083D2D] active:scale-[0.98]"
+                              className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#0B4F3A] dark:border-[#34D399] bg-[#0B4F3A] dark:bg-[#10B981] px-3.5 py-2 text-xs font-bold text-white dark:text-[#052219] shadow-2xs transition-all hover:bg-[#083D2D] dark:hover:bg-[#34D399] active:scale-[0.98]"
                             >
                               <span>{t(tr.event)}</span>
                               {tr.guard && (
-                                <span className="rounded bg-[#EAB308] px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#0F172A]">
+                                <span className="rounded bg-[#EAB308] dark:bg-[#052219] px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#0F172A] dark:text-[#FBBF24]">
                                   {t(tr.guard)}
                                 </span>
                               )}
-                              <ArrowRight className="h-3.5 w-3.5 text-emerald-300" />
-                              <span className="font-mono text-[11px] text-emerald-200">
+                              <ArrowRight className="h-3.5 w-3.5 text-emerald-300 dark:text-[#052219]" />
+                              <span className="font-mono text-[11px] text-emerald-200 dark:text-[#052219]/85">
                                 {isSelfLoop ? '↺ ' : ''}
                                 {targetState ? t(targetState.label) : tr.target}
                               </span>
@@ -1259,12 +1287,12 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                         <button
                           type="button"
                           onClick={() => handleStateTransition('ready', LABELS.powerOnAction)}
-                          className="inline-flex items-center gap-2 rounded-xl bg-[#0B4F3A] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#083D2D]"
+                          className="inline-flex items-center gap-2 rounded-xl bg-[#0B4F3A] dark:bg-[#10B981] px-4 py-2 text-xs font-bold text-white dark:text-[#052219] shadow-sm hover:bg-[#083D2D] dark:hover:bg-[#34D399]"
                         >
-                          <Power className="h-4 w-4 text-[#EAB308]" />
+                          <Power className="h-4 w-4 text-[#EAB308] dark:text-[#052219]" />
                           <span>{t(LABELS.powerOnAction)}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-emerald-300" />
-                          <span className="font-mono text-emerald-200">
+                          <ArrowRight className="h-3.5 w-3.5 text-emerald-300 dark:text-[#052219]" />
+                          <span className="font-mono text-emerald-200 dark:text-[#052219]/85">
                             {t(stateDiagram.states[0].label)}
                           </span>
                         </button>
@@ -1275,7 +1303,7 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
 
                 {/* All 6 States Interactive Map */}
                 <div>
-                  <div className="mb-2 text-xs font-bold text-[#0B4F3A]">
+                  <div className="mb-2 text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                     {t(LABELS.allStatesMap)}
                   </div>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -1296,16 +1324,16 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                           className={`rounded-xl border p-2.5 text-left transition-all ${
                             isCurrent
                               ? `${style.activeCard} ring-2 ${style.ring}`
-                              : 'border-[#DDE9E3] bg-white hover:border-[#10B981]'
+                              : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] hover:border-[#10B981] dark:hover:border-[#34D399]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1">
                             <span className={`h-2.5 w-2.5 rounded-full ${style.dot}`} />
-                            <span className="font-mono text-[10px] font-bold text-[#64748B]">
+                            <span className="font-mono text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                               S{idx + 1}
                             </span>
                           </div>
-                          <div className="mt-1.5 text-xs font-extrabold text-[#0F172A] leading-snug">
+                          <div className="mt-1.5 text-xs font-extrabold text-[#0F172A] dark:text-[#ECFDF5] leading-snug">
                             {t(st.label)}
                           </div>
                         </button>
@@ -1315,8 +1343,8 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                 </div>
 
                 {/* Live Transition Trail */}
-                <div className="rounded-xl border border-[#DDE9E3] bg-white p-3.5">
-                  <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+                <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-white dark:bg-[#0E1C18] p-3.5">
+                  <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">
                     {t(LABELS.transitionHistory)}
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -1330,12 +1358,14 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
                               isLast && st
                                 ? STATE_BADGE_MAP[st.badgeColor].pill
-                                : 'border-[#DDE9E3] bg-[#F7FAF8] text-[#475569]'
+                                : 'border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] text-[#475569] dark:text-[#CBD5E1]'
                             }`}
                           >
                             {st ? t(st.label) : item.stateId}
                           </span>
-                          {!isLast && <ArrowRight className="h-3 w-3 text-[#94A3B8]" />}
+                          {!isLast && (
+                            <ArrowRight className="h-3 w-3 text-[#94A3B8] dark:text-[#64748B]" />
+                          )}
                         </React.Fragment>
                       );
                     })}
@@ -1352,11 +1382,11 @@ export const UmlDesignHub: React.FC<UmlDesignHubProps> = ({ onOpenLightbox }) =>
                   onOpenLightbox={onOpenLightbox}
                   maxHeightClass="max-h-[460px]"
                 />
-                <div className="rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-4">
-                  <div className="text-xs font-bold text-[#0B4F3A]">
+                <div className="rounded-xl border border-[#DDE9E3] dark:border-[#1F3B32] bg-[#F7FAF8] dark:bg-[#142721] p-4">
+                  <div className="text-xs font-bold text-[#0B4F3A] dark:text-[#34D399]">
                     {t(LABELS.narrativeLabel)}
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
                     {t(stateDiagram.narrative)}
                   </p>
                 </div>

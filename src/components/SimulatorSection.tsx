@@ -13,6 +13,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSettings } from '../context/SettingsContext';
 import { LocalizedText } from '../types/content';
 import { SectionHeader } from './SectionHeader';
 import { SIM_TEXT } from './simulator/simI18n';
@@ -68,6 +69,8 @@ const INITIAL_TELEMETRY: HardwareTelemetry = {
 
 export const SimulatorSection: React.FC = () => {
   const { lang, t } = useLanguage();
+  const { settings, setSoundEnabled } = useSettings();
+  const muted = !settings.soundEnabled;
 
   // Shared Synchronized Ecosystem State
   const [users, setUsers] = useState<SimUser[]>(createInitialUsers);
@@ -99,12 +102,18 @@ export const SimulatorSection: React.FC = () => {
   const [adminRole, setAdminRole] = useState<AdminRole>('Admin');
   const [adminTab, setAdminTab] = useState<AdminSubTab>('dashboard');
 
-  // Global Simulator Controls
-  const [muted, setMuted] = useState(false);
+  // Global Simulator Controls (Audio synced bi-directionally with SettingsContext)
   const [syncPulse, setSyncPulse] = useState<SyncPulseEvent | null>(null);
   const [guidedStep, setGuidedStep] = useState<GuidedStep>(1);
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('studio');
   const [focusedPanel, setFocusedPanel] = useState<FocusedPanel>('hardware');
+
+  // Stop any playing MP3 immediately if muted via Settings Drawer or Ribbon
+  useEffect(() => {
+    if (!settings.soundEnabled) {
+      soundEngine.stop();
+    }
+  }, [settings.soundEnabled]);
 
   // Refs for fresh values inside timers & safe cleanup
   const usersRef = useRef(users);
@@ -1175,8 +1184,8 @@ export const SimulatorSection: React.FC = () => {
       {/* ====================================================================
           GUIDED DEMO SCENARIO RIBBON + AUDIO + SYNC TELEMETRY + LAYOUT MODE
          ==================================================================== */}
-      <div className="eco-card mb-6 overflow-hidden border-[#C2D9CE]">
-        <div className="bg-gradient-to-r from-[#0B4F3A] via-[#0E5E45] to-[#0B4F3A] px-4 py-3 text-white sm:px-5">
+      <div className="eco-card mb-6 overflow-hidden border-[#C2D9CE] dark:border-[#1F3B32]">
+        <div className="bg-gradient-to-r from-[#0B4F3A] via-[#0E5E45] to-[#0B4F3A] dark:from-[#0C2B22] dark:via-[#113D30] dark:to-[#0C2B22] dark:border-b dark:border-[#1F3B32] px-4 py-3 text-white sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#FACC15]" />
@@ -1207,15 +1216,13 @@ export const SimulatorSection: React.FC = () => {
                 </span>
               </div>
 
-              {/* Audio Mute / Unmute Toggle */}
+              {/* Audio Mute / Unmute Toggle (synced with Settings Drawer) */}
               <button
                 type="button"
                 onClick={() => {
-                  setMuted((prev) => {
-                    const next = !prev;
-                    if (next) soundEngine.stop();
-                    return next;
-                  });
+                  const nextSoundEnabled = !settings.soundEnabled;
+                  if (!nextSoundEnabled) soundEngine.stop();
+                  setSoundEnabled(nextSoundEnabled);
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                   muted
@@ -1247,7 +1254,7 @@ export const SimulatorSection: React.FC = () => {
         </div>
 
         {/* 4 Step Quick-Hint Pills + Desktop Layout Switcher */}
-        <div className="bg-white px-4 py-3 sm:px-5 space-y-3">
+        <div className="bg-white dark:bg-[#0E1C18] px-4 py-3 sm:px-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
@@ -1266,8 +1273,8 @@ export const SimulatorSection: React.FC = () => {
                     onClick={() => handleSelectGuidedStep(item.id)}
                     className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
                       active
-                        ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A] shadow-xs'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-[#C2D9CE] hover:bg-[#F7FAF8]'
+                        ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A] shadow-xs dark:border-[#34D399]/60 dark:bg-[#142721] dark:text-[#6EE7B7]'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-[#C2D9CE] hover:bg-[#F7FAF8] dark:border-[#1F3B32] dark:bg-[#0A1612] dark:text-[#94A3B8] dark:hover:border-[#2E5649] dark:hover:bg-[#142721] dark:hover:text-[#ECFDF5]'
                     }`}
                   >
                     {t(item.label)}
@@ -1277,14 +1284,14 @@ export const SimulatorSection: React.FC = () => {
             </div>
 
             {/* Desktop Layout Switcher (hidden on small screens where tabs are automatic) */}
-            <div className="hidden lg:inline-flex items-center rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] p-0.5">
+            <div className="hidden lg:inline-flex items-center rounded-xl border border-[#DDE9E3] bg-[#F7FAF8] dark:border-[#1F3B32] dark:bg-[#0A1612] p-0.5">
               <button
                 type="button"
                 onClick={() => setLayoutMode('studio')}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   layoutMode === 'studio'
-                    ? 'bg-[#0B4F3A] text-white'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-[#0B4F3A] text-white dark:bg-[#10B981] dark:text-[#052219]'
+                    : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#ECFDF5]'
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -1295,8 +1302,8 @@ export const SimulatorSection: React.FC = () => {
                 onClick={() => setLayoutMode('three-col')}
                 className={`hidden xl:inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   layoutMode === 'three-col'
-                    ? 'bg-[#0B4F3A] text-white'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-[#0B4F3A] text-white dark:bg-[#10B981] dark:text-[#052219]'
+                    : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#ECFDF5]'
                 }`}
               >
                 <Columns3 className="h-3.5 w-3.5" />
@@ -1307,8 +1314,8 @@ export const SimulatorSection: React.FC = () => {
                 onClick={() => setLayoutMode('focused')}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   layoutMode === 'focused'
-                    ? 'bg-[#0B4F3A] text-white'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-[#0B4F3A] text-white dark:bg-[#10B981] dark:text-[#052219]'
+                    : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#ECFDF5]'
                 }`}
               >
                 <Square className="h-3.5 w-3.5" />
@@ -1319,8 +1326,8 @@ export const SimulatorSection: React.FC = () => {
 
           {/* Active Guided Hint Strip */}
           {guidedHintText && (
-            <div className="flex items-start gap-2 rounded-xl border border-[#D4EDE2] bg-[#F2FBF6] px-3.5 py-2 text-xs font-medium text-[#0B4F3A]">
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0B4F3A] font-mono text-[10px] font-black text-white">
+            <div className="flex items-start gap-2 rounded-xl border border-[#D4EDE2] bg-[#F2FBF6] dark:border-[#1F3B32] dark:bg-[#122922] px-3.5 py-2 text-xs font-medium text-[#0B4F3A] dark:text-[#A7F3D0]">
+              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0B4F3A] dark:bg-[#34D399] font-mono text-[10px] font-black text-white dark:text-[#052219]">
                 {guidedStep}
               </span>
               <span className="leading-relaxed">{t(guidedHintText)}</span>
@@ -1342,8 +1349,8 @@ export const SimulatorSection: React.FC = () => {
           onClick={() => setFocusedPanel('hardware')}
           className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-extrabold transition ${
             focusedPanel === 'hardware'
-              ? 'border-[#EAB308] bg-[#FEF9C3] text-[#854D0E] shadow-xs'
-              : 'border-[#DDE9E3] bg-white text-slate-600 hover:bg-slate-50'
+              ? 'border-[#EAB308] bg-[#FEF9C3] text-[#854D0E] shadow-xs dark:border-[#FBBF24]/60 dark:bg-[#FBBF24]/15 dark:text-[#FDE68A]'
+              : 'border-[#DDE9E3] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#1F3B32] dark:bg-[#0E1C18] dark:text-[#94A3B8] dark:hover:bg-[#142721]'
           }`}
         >
           <Cpu className="h-4 w-4 shrink-0" />
@@ -1355,8 +1362,8 @@ export const SimulatorSection: React.FC = () => {
           onClick={() => setFocusedPanel('line')}
           className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-extrabold transition ${
             focusedPanel === 'line'
-              ? 'border-[#06C755] bg-[#E8FAEE] text-[#057A34] shadow-xs'
-              : 'border-[#DDE9E3] bg-white text-slate-600 hover:bg-slate-50'
+              ? 'border-[#06C755] bg-[#E8FAEE] text-[#057A34] shadow-xs dark:border-[#06C755]/60 dark:bg-[#06C755]/15 dark:text-[#4ADE80]'
+              : 'border-[#DDE9E3] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#1F3B32] dark:bg-[#0E1C18] dark:text-[#94A3B8] dark:hover:bg-[#142721]'
           }`}
         >
           <Smartphone className="h-4 w-4 shrink-0" />
@@ -1368,8 +1375,8 @@ export const SimulatorSection: React.FC = () => {
           onClick={() => setFocusedPanel('admin')}
           className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-extrabold transition ${
             focusedPanel === 'admin'
-              ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A] shadow-xs'
-              : 'border-[#DDE9E3] bg-white text-slate-600 hover:bg-slate-50'
+              ? 'border-[#0B4F3A] bg-[#EBF6F1] text-[#0B4F3A] shadow-xs dark:border-[#34D399]/60 dark:bg-[#142721] dark:text-[#6EE7B7]'
+              : 'border-[#DDE9E3] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#1F3B32] dark:bg-[#0E1C18] dark:text-[#94A3B8] dark:hover:bg-[#142721]'
           }`}
         >
           <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -1548,7 +1555,7 @@ export const SimulatorSection: React.FC = () => {
       )}
 
       {/* Subtle Synchronized Architecture Footnote */}
-      <p className="mt-4 text-center text-[11px] font-medium text-[#64748B]">
+      <p className="mt-4 text-center text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
         {lang === 'th'
           ? 'ทุกการกระทำในทั้ง 3 หน้าจอเชื่อมโยงกันบน State เดียวแบบเรียลไทม์ — ลองหยอดขวด แลกคูปอง QR สแกนฝั่งร้านค้า และสลับสิทธิ์ Admin/Moderator ได้ทันที'
           : lang === 'jp'

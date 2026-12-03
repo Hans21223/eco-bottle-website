@@ -34,19 +34,20 @@ This interactive trilingual (**Thai / English / Japanese**) web showcase present
 
 ## Interactive Website Features
 
-1. **Instant Trilingual Switcher (`ไทย` / `EN` / `日本語`)**: Dynamically translates all chapters, diagrams, interactive tools, search results, and `<html lang>` (`th` / `en` / `ja`) with shareable `?lang=` URL sync.
-2. **Global Trilingual Search (`Ctrl+K` / `Cmd+K`)**: Instant simultaneous search across Thai, English, and Japanese headings, glossary terms, GPIO pins, UML Use Cases (`UC01`–`UC09`), database tables, and code snippets.
-3. **In-Class Presentation Mode**: 9-slide floating classroom HUD with keyboard (`←` / `→`) stepping and collapsible trilingual presenter talking points.
-4. **Complete Interactive Chapters 1–3**:
+1. **Dark Mode (Deep Botanical Night) & Display Settings Drawer**: 1-click Navbar Light/Dark toggle plus a trilingual slide-over Settings Drawer with `Light` / `Dark` / `System` theme modes (zero-FOUC persistence), 3 accent palettes (`Eco Emerald`, `Botanical Teal`, `Solar Amber`), 4 font size scales (`S` / `M` / `L` / `XL` with live preview), High Contrast mode, Reduce Motion, top Reading Progress Bar, 1-click **Classroom Projector Preset**, and bi-directional Global Sound Effects mute/unmute sync.
+2. **Instant Trilingual Switcher (`ไทย` / `EN` / `日本語`)**: Dynamically translates all chapters, diagrams, interactive tools, settings, search results, and `<html lang>` (`th` / `en` / `ja`) with shareable `?lang=` URL sync.
+3. **Global Trilingual Search (`Ctrl+K` / `Cmd+K`)**: Instant simultaneous search across Thai, English, and Japanese headings, glossary terms, GPIO pins, UML Use Cases (`UC01`–`UC09`), database tables, and code snippets.
+4. **In-Class Presentation Mode**: 9-slide floating classroom HUD with keyboard (`←` / `→`) stepping and collapsible trilingual presenter talking points.
+5. **Complete Interactive Chapters 1–3**:
    - **Chapter 1:** Waste statistics, 4 objectives, 3-role Scope Explorer, 10-month interactive Gantt chart (Table 1.4.1), outcomes, and searchable 7-term Glossary.
    - **Chapter 2:** Interactive Recharts community demographics, Circular Economy & Gamification calculator, clickable 5-node TAM (Davis, 1989) diagram, 3-layer IoT stack, related research benchmarks, hardware & software explorer.
    - **Chapter 3:** 6 Community Analysis Tools (Walking Map to Fishbone Diagram), Dual-ESP32 Schematic & GPIO Pinout Inspector with real MP3 soundboard, 5-tab UML Hub (Use Cases, Class, Sequence, Activity, interactive 6-state FSM), 15-screen I/O gallery, ER Diagram & 6-table Data Dictionary, and Dev Environment specs.
-5. **Live Synchronized 3-Panel Simulator**:
+6. **Live Synchronized 3-Panel Simulator**:
    - **Hardware Bin Panel:** Working `4×3` keypad, TFT LCD states, animated IR beam + anti-cheat Servo lid, and real SPIFFS MP3 voice playback.
    - **LINE OA Smartphone Panel:** Resident Rich Menu, live `QRCodeSVG` 5 THB coupon generation, and Partner Shop LIFF QR scanner with double-use protection.
    - **Eco-Hub Admin Dashboard:** Live Recharts analytics, `Admin` vs `Moderator` RBAC toggle, `ECO-XXXXX` Invite Keys, CSV/PDF export, and 150-bottle Full Alert & Reset workflow.
-6. **Real Prototype Gallery & Open-Source Code**: Exhibition/award/media photography with zoomable Lightbox plus inspectable source snippets from [`Hans21223/Ecobottle`](https://github.com/Hans21223/Ecobottle), [`Hans21223/Ecosound`](https://github.com/Hans21223/Ecosound), [`Hans21223/eco-scanner`](https://github.com/Hans21223/eco-scanner), and [`Hans21223/Ecobottlesound.mp3`](https://github.com/Hans21223/Ecobottlesound.mp3).
-7. **Academic Bibliography**: All 23 APA citations (10 Thai + 13 English) with live search, filters, and 1-click APA copy.
+7. **Real Prototype Gallery & Open-Source Code**: Exhibition/award/media photography with zoomable Lightbox plus inspectable source snippets from [`Hans21223/Ecobottle`](https://github.com/Hans21223/Ecobottle), [`Hans21223/Ecosound`](https://github.com/Hans21223/Ecosound), [`Hans21223/eco-scanner`](https://github.com/Hans21223/eco-scanner), and [`Hans21223/Ecobottlesound.mp3`](https://github.com/Hans21223/Ecobottlesound.mp3).
+8. **Academic Bibliography**: All 23 APA citations (10 Thai + 13 English) with live search, filters, and 1-click APA copy.
 
 ---
 
