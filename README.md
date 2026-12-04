@@ -21,7 +21,7 @@ This interactive trilingual (**Thai / English / Japanese**) web showcase present
 - **Dual-ESP32 IoT Architecture:** ESP32-S3 Main Board (`ILI9341` TFT LCD, `4×3` Keypad, IR optical sensor, anti-cheat PWM Servo gate) paired via wireless `ESP-NOW` with a dedicated ESP32 Audio Board (`SPIFFS` MP3 prompts + `MAX98357A` I2S DAC).
 - **Zero-Download Community UX:** Full resident & partner-shop workflow via **LINE Official Account (LINE OA)**, **LINE LIFF QR Scanner**, and **Google Apps Script + Google Sheets** serverless backend.
 - **Smart Capacity Monitoring:** `150-bottle` capacity tracking with automated **LINE Notify** full/reset alerts and RBAC **Admin / Moderator Dashboard** with PDF/CSV reporting.
-- **Real-World Validation:** Field study with **33 community participants** (30 residents + 3 partner shops), awarded **33,000 THB** in total development grant & pitch prizes, and featured on **Amarin TV 34 HD**.
+- **Real-World Validation:** Field study with **33 community participants** (30 residents + 3 partner shops), awarded **30,000 THB** in total development grant & pitch prizes, and featured on **Amarin TV 34 HD**.
 
 ### Research & Development Team
 | Student ID | Name (TH) | Name (EN) |
